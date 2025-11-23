@@ -55,6 +55,7 @@ export 'src/widgets/banner/acui_banner.dart';
 export 'src/widgets/container/acui_container.dart';
 export 'src/widgets/section/acui_section.dart';
 export 'src/widgets/expansion_panel/acui_expansion_panel.dart';
+export 'src/widgets/toast/acui_toast.dart';
 
 // Animal Crossing Game-Inspired Components
 export 'src/widgets/bell_counter/acui_bell_counter.dart';
