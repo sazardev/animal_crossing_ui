@@ -4,7 +4,10 @@ import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
 
-/// 🗂️ A drawer item for navigation
+/// Navigation item for side drawer menus.
+///
+/// Represents a single tappable item in ACUIDrawer with title, optional subtitle,
+/// icons, and selection state. Use with ACUIDrawerSection to organize items.
 class ACUIDrawerItem {
   const ACUIDrawerItem({
     required this.title,
@@ -23,7 +26,10 @@ class ACUIDrawerItem {
   final bool isSelected;
 }
 
-/// 📑 A section for organizing drawer items
+/// Group of related drawer items with optional section title.
+///
+/// Organizes ACUIDrawerItems into logical groups. Can show dividers between
+/// sections for visual separation.
 class ACUIDrawerSection {
   const ACUIDrawerSection({
     required this.items,
@@ -36,7 +42,10 @@ class ACUIDrawerSection {
   final bool showDivider;
 }
 
-/// 🎨 Header widget for the drawer
+/// Header widget for drawer - like your profile card.
+///
+/// Optional decorative header at the top of ACUIDrawer. Perfect for user info,
+/// app branding, or any emphasized content.
 class ACUIDrawerHeader extends StatelessWidget {
   const ACUIDrawerHeader({
     this.child,
@@ -70,10 +79,75 @@ class ACUIDrawerHeader extends StatelessWidget {
   }
 }
 
-/// 🚪 A beautiful drawer widget with Animal Crossing style!
+/// Side navigation drawer like opening your NookPhone.
 ///
-/// Organized navigation with sections, flat design, and smooth animations.
-/// Perfect for app navigation - just like opening your NookPhone! 📱
+/// ACUIDrawer provides organized side navigation with sections, headers, and
+/// footers. Slides in from the left side of the screen. Perfect for app-wide
+/// navigation, settings access, or user profile.
+///
+/// ## What it does
+///
+/// Displays a vertical navigation panel with optional header, organized sections
+/// of navigation items, and optional footer. Items can show selection state.
+///
+/// ## Contract
+///
+/// **All props optional:**
+/// - `header`: Top widget (usually ACUIDrawerHeader or user profile)
+/// - `sections`: List of ACUIDrawerSection for organized navigation
+/// - `footer`: Bottom widget (version info, logout button, etc.)
+/// - `width`: Drawer width in pixels (default: 280)
+/// - `backgroundColor`: Drawer background (default: theme background)
+/// - `elevation`: Shadow depth (default: 0 - flat design)
+///
+/// ## Quick start
+///
+/// ```dart
+/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+///
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.withDrawer,
+///   drawer: ACUIDrawer(
+///     header: ACUIDrawerHeader(
+///       child: Column(
+///         children: [
+///           Text('My App', style: ACUITextStyles.headlineMedium),
+///           Text('v1.0.0'),
+///         ],
+///       ),
+///     ),
+///     sections: [
+///       ACUIDrawerSection(
+///         items: [
+///           ACUIDrawerItem(
+///             title: 'Home',
+///             leading: Icon(Icons.home),
+///             isSelected: _page == 'home',
+///             onTap: () => _navigateTo('home'),
+///           ),
+///           ACUIDrawerItem(
+///             title: 'Profile',
+///             leading: Icon(Icons.person),
+///             isSelected: _page == 'profile',
+///             onTap: () => _navigateTo('profile'),
+///           ),
+///         ],
+///       ),
+///       ACUIDrawerSection(
+///         title: 'Settings',
+///         items: [
+///           ACUIDrawerItem(
+///             title: 'Preferences',
+///             onTap: () => _navigateTo('settings'),
+///           ),
+///         ],
+///       ),
+///     ],
+///   ),
+/// )
+/// ```
+///
+/// See also: ACUIScaffold.withDrawer for complete drawer integration
 class ACUIDrawer extends StatelessWidget {
   const ACUIDrawer({
     this.header,

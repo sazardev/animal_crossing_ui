@@ -1,8 +1,250 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
 
-/// A slider widget with Animal Crossing style - rounded track and thumb.
-/// Does not use Material or Cupertino dependencies.
+/// A slider like adjusting the volume on your island speaker.
+///
+/// ACUISlider provides continuous value selection by dragging a thumb along
+/// a track. Perfect for volume controls, brightness settings, or any numeric
+/// range selection.
+///
+/// ## What it does
+///
+/// Displays a horizontal track with a draggable circular thumb. The active
+/// portion of the track (left of thumb) shows in the primary color. Supports
+/// tap-to-jump and smooth dragging.
+///
+/// ## Contract
+///
+/// **Required:**
+/// - `value`: Current value (must be between min and max)
+/// - `onChanged`: Callback with new value when dragged/tapped
+///
+/// **Optional:**
+/// - `min`: Minimum value (default: 0.0)
+/// - `max`: Maximum value (default: 1.0)
+/// - `activeColor`: Left portion color (default: theme primary)
+/// - `inactiveColor`: Right portion color (default: theme border color)
+/// - `thumbColor`: Thumb circle color (default: theme surface/white)
+/// - `thumbSize`: Thumb diameter in pixels (default: 24)
+/// - `trackHeight`: Track thickness in pixels (default: 4)
+///
+/// **Behavior:**
+/// - Dragging thumb updates value continuously
+/// - Tapping track jumps thumb to that position
+/// - Value automatically clamped to min/max range
+///
+/// ## Quick start
+///
+/// ```dart
+/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+///
+/// // Basic slider (0.0 to 1.0)
+/// double _volume = 0.5;
+/// ACUISlider(
+///   value: _volume,
+///   onChanged: (val) => setState(() => _volume = val),
+/// )
+///
+/// // Custom range
+/// double _brightness = 50;
+/// ACUISlider(
+///   value: _brightness,
+///   min: 0,
+///   max: 100,
+///   onChanged: (val) => setState(() => _brightness = val),
+/// )
+///
+/// // With label
+/// Column(
+///   children: [
+///     Row(
+///       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+///       children: [
+///         Text('Volume'),
+///         Text('${(_volume * 100).round()}%'),
+///       ],
+///     ),
+///     SizedBox(height: 8),
+///     ACUISlider(
+///       value: _volume,
+///       onChanged: (val) => setState(() => _volume = val),
+///     ),
+///   ],
+/// )
+///
+/// // Custom styling
+/// ACUISlider(
+///   value: _value,
+///   onChanged: _onChange,
+///   activeColor: ACUIColors.leafGreen,
+///   thumbSize: 28,
+///   trackHeight: 6,
+/// )
+///
+/// // Disabled
+/// ACUISlider(
+///   value: 0.7,
+///   onChanged: null, // Null disables
+/// )
+/// ```
+///
+/// ## Developer tips
+///
+/// **Display value:** Show the current value alongside the slider:
+/// ```dart
+/// Row(
+///   children: [
+///     Expanded(
+///       child: ACUISlider(
+///         value: _temperature,
+///         min: 60,
+///         max: 80,
+///         onChanged: (val) => setState(() => _temperature = val),
+///       ),
+///     ),
+///     SizedBox(width: 16),
+///     Text('${_temperature.round()}°F'),
+///   ],
+/// )
+/// ```
+///
+/// **Integer values:** Round to get whole numbers:
+/// ```dart
+/// int _count = 5;
+/// ACUISlider(
+///   value: _count.toDouble(),
+///   min: 1,
+///   max: 10,
+///   onChanged: (val) => setState(() => _count = val.round()),
+/// )
+/// ```
+///
+/// **Discrete steps:** Use onChangeEnd for fewer updates:
+/// ```dart
+/// ACUISlider(
+///   value: _rating,
+///   min: 1,
+///   max: 5,
+///   onChanged: (val) {
+///     // Visual feedback only
+///     setState(() => _rating = val);
+///   },
+///   onChangeEnd: (val) {
+///     // Final value rounded to nearest integer
+///     setState(() => _rating = val.round().toDouble());
+///     _saveRating(_rating.round());
+///   },
+/// )
+/// ```
+///
+/// **Performance:** Dragging calls onChanged frequently. For expensive operations,
+/// debounce or use onChangeEnd:
+/// ```dart
+/// Timer? _debounce;
+///
+/// ACUISlider(
+///   value: _volume,
+///   onChanged: (val) {
+///     setState(() => _volume = val);
+///     _debounce?.cancel();
+///     _debounce = Timer(Duration(milliseconds: 300), () {
+///       _applyVolumeChange(val);
+///     });
+///   },
+/// )
+/// ```
+///
+/// **Accessibility:** Consider adding semantic labels:
+/// ```dart
+/// Semantics(
+///   label: 'Volume slider',
+///   value: '${(_volume * 100).round()} percent',
+///   child: ACUISlider(value: _volume, onChanged: _onChange),
+/// )
+/// ```
+///
+/// ## Common patterns
+///
+/// **Settings control:**
+/// ```dart
+/// ACUICard(
+///   child: Column(
+///     children: [
+///       _buildSliderRow('Volume', _volume, 0, 1, (val) => setState(() => _volume = val)),
+///       Divider(),
+///       _buildSliderRow('Brightness', _brightness, 0, 100, (val) => setState(() => _brightness = val)),
+///     ],
+///   ),
+/// )
+///
+/// Widget _buildSliderRow(String label, double value, double min, double max, ValueChanged<double> onChanged) {
+///   return Padding(
+///     padding: EdgeInsets.all(16),
+///     child: Column(
+///       crossAxisAlignment: CrossAxisAlignment.start,
+///       children: [
+///         Row(
+///           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+///           children: [
+///             Text(label, style: ACUITextStyles.bodyLarge),
+///             Text(value.round().toString()),
+///           ],
+///         ),
+///         SizedBox(height: 8),
+///         ACUISlider(
+///           value: value,
+///           min: min,
+///           max: max,
+///           onChanged: onChanged,
+///         ),
+///       ],
+///     ),
+///   );
+/// }
+/// ```
+///
+/// **Range with min/max labels:**
+/// ```dart
+/// Column(
+///   children: [
+///     Text('Price Range'),
+///     SizedBox(height: 8),
+///     Row(
+///       children: [
+///         Text('\$0'),
+///         Expanded(
+///           child: Padding(
+///             padding: EdgeInsets.symmetric(horizontal: 16),
+///             child: ACUISlider(
+///               value: _maxPrice,
+///               min: 0,
+///               max: 500,
+///               onChanged: (val) => setState(() => _maxPrice = val),
+///             ),
+///           ),
+///         ),
+///         Text('\$500'),
+///       ],
+///     ),
+///     Text('Up to \$${_maxPrice.round()}'),
+///   ],
+/// )
+/// ```
+///
+/// ## Composition
+///
+/// Works beautifully with:
+/// - `ACUICard`: Group sliders in settings cards
+/// - `ACUITextField`: Combine for precise value entry
+/// - `ACUIScaffold`: Build settings screens
+///
+/// ## Platform notes
+///
+/// - **Mobile:** Works with touch - consider larger thumb (28-32px) for easier dragging
+/// - **Desktop:** Mouse drag works smoothly
+/// - **All platforms:** Tap-to-jump supported everywhere
+///
+/// See also: ACUISwitch for on/off toggles, ACUICheckbox for boolean values
 class ACUISlider extends StatefulWidget {
   const ACUISlider({
     required this.value,

@@ -9,55 +9,345 @@ import '../drawer/acui_drawer.dart';
 import '../navigation/acui_bottom_navigation_bar.dart';
 import '../cards/acui_card.dart';
 
-/// 🏗️ Scaffold layout types - different screen architectures!
+/// Predefined screen layout architectures for common use cases.
+///
+/// These scaffold types provide instant structure for your screens without
+/// having to build layout logic from scratch. Like choosing a house layout
+/// from Tom Nook's catalog.
+///
+/// Available layouts:
+/// - `simple`: Basic scrollable content with optional app bar
+/// - `withDrawer`: Side navigation drawer + content
+/// - `dashboard`: Responsive grid for cards/widgets
+/// - `form`: Centered form container
+/// - `list`: Full-height scrollable list
+/// - `split`: Two-column (sidebar + main content)
+/// - `gallery`: Image/item grid layout
+/// - `chat`: Messaging interface
+/// - `feed`: Social media feed style
+/// - `settings`: Settings page with sections
 enum ACUIScaffoldType {
-  /// 📱 Simple - Just content with optional app bar
   simple,
-
-  /// 🗂️ WithDrawer - Content with side drawer navigation
   withDrawer,
-
-  /// 📊 Dashboard - Grid layout for cards and widgets
   dashboard,
-
-  /// 📝 Form - Centered form layout with card container
   form,
-
-  /// 📋 List - Full-height scrollable list
   list,
-
-  /// 🎮 Split - Two-column layout (sidebar + content)
   split,
-
-  /// 🖼️ Gallery - Grid gallery for images/items
   gallery,
-
-  /// 💬 Chat - Chat-like interface with messages
   chat,
-
-  /// 📰 Feed - Social media feed style
   feed,
-
-  /// ⚙️ Settings - Settings page with sections
   settings,
 }
 
-/// 🏗️ A super flexible scaffold widget with Animal Crossing style!
+/// Complete screen layouts with common architectures built-in.
 ///
-/// Pre-built screen layouts that are easy to use and customize.
-/// Perfect for quickly building common screen types! 🎨
+/// ACUIScaffold gives you 10 predefined layout types so you don't have to
+/// build common screen patterns from scratch. Each type automatically handles
+/// responsive behavior, app bar integration, and proper spacing.
 ///
-/// Example:
+/// ## What it does
+///
+/// Provides complete screen structure with optional app bar, drawer, bottom
+/// navigation, and layout-specific configurations. Automatically adapts to
+/// screen size using ACUIResponsive breakpoints.
+///
+/// ## Contract
+///
+/// **Required:**
+/// - `type`: ACUIScaffoldType enum (which layout to use)
+///
+/// **Common optional (work for all types):**
+/// - `title`: Screen title (creates default app bar if showAppBar: true)
+/// - `appBar`: Custom app bar widget (overrides default)
+/// - `drawer`: Side drawer widget
+/// - `bottomNavigationBar`: Bottom navigation widget
+/// - `child`: Single child widget (for simple/form/split types)
+/// - `children`: List of widgets (for dashboard/list/gallery/feed types)
+/// - `floatingActionButton`: FAB widget
+/// - `backgroundColor`: Screen background color
+/// - `padding`: Screen padding
+/// - `showAppBar`: Whether to show app bar (default: true)
+/// - `centerTitle`: Center the title in app bar (default: true)
+/// - `leading`: App bar leading widget
+/// - `actions`: App bar action buttons
+/// - `onDrawerChanged`: Callback when drawer opens/closes
+/// - `drawerWidth`: Custom drawer width
+///
+/// **Type-specific optional:**
+/// - **Dashboard**: `dashboardColumns` (grid columns), `dashboardSpacing`
+/// - **Split**: `sidebarWidth`, `sidebarContent`
+/// - **Gallery**: `galleryColumns`, `gallerySpacing`, `galleryAspectRatio`
+/// - **Form**: `formMaxWidth`, `formPadding`
+/// - **Chat**: `chatInputBuilder`, `chatHeaderBuilder`
+/// - **Feed**: `feedRefreshCallback`, `feedLoadMoreCallback`
+///
+/// ## Quick start
+///
+/// ```dart
+/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+///
+/// // Simple content screen
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.simple,
+///   title: 'About',
+///   child: Text('Welcome to my island!'),
+/// )
+///
+/// // Dashboard with grid
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.dashboard,
+///   title: 'Dashboard',
+///   children: [
+///     ACUICard(child: Text('Card 1')),
+///     ACUICard(child: Text('Card 2')),
+///     ACUICard(child: Text('Card 3')),
+///   ],
+/// )
+///
+/// // List of items
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.list,
+///   title: 'Villagers',
+///   children: villagers.map((v) => ListTile(title: Text(v.name))).toList(),
+/// )
+///
+/// // Form screen
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.form,
+///   title: 'Edit Profile',
+///   child: Column(
+///     children: [
+///       ACUITextField(placeholder: 'Name'),
+///       SizedBox(height: 16),
+///       ACUITextField(placeholder: 'Email'),
+///       SizedBox(height: 24),
+///       ACUIButton(onPressed: _save, child: Text('Save')),
+///     ],
+///   ),
+/// )
+/// ```
+///
+/// ## Scaffold type details
+///
+/// **Simple**: Basic scrollable content. Use for about pages, single articles.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.simple,
+///   title: 'Terms of Service',
+///   child: Text('Long text content...'),
+/// )
+/// ```
+///
+/// **WithDrawer**: Adds side navigation drawer. Good for main navigation.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.withDrawer,
+///   title: 'Home',
+///   drawer: ACUIDrawer(
+///     header: Text('Menu'),
+///     items: [
+///       ACUIDrawerItem(title: 'Home', onTap: () {}),
+///       ACUIDrawerItem(title: 'Settings', onTap: () {}),
+///     ],
+///   ),
+///   child: Center(child: Text('Main content')),
+/// )
+/// ```
+///
+/// **Dashboard**: Responsive grid layout. Perfect for admin panels, overviews.
 /// ```dart
 /// ACUIScaffold(
 ///   type: ACUIScaffoldType.dashboard,
-///   title: 'Mi Isla',
+///   title: 'Dashboard',
+///   dashboardColumns: 3, // On desktop
+///   children: statsCards,
+/// )
+/// ```
+///
+/// **Form**: Centered container for forms. Auto-constrains width on large screens.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.form,
+///   title: 'Login',
+///   formMaxWidth: 400,
+///   child: YourFormWidgets(),
+/// )
+/// ```
+///
+/// **List**: Full-height scrollable list. For any long list of items.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.list,
+///   title: 'Messages',
+///   children: messages.map((m) => MessageTile(m)).toList(),
+/// )
+/// ```
+///
+/// **Split**: Two-column layout with sidebar. Desktop-first, stacks on mobile.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.split,
+///   title: 'Documentation',
+///   sidebarWidth: 250,
+///   sidebarContent: NavigationMenu(),
+///   child: ArticleContent(),
+/// )
+/// ```
+///
+/// **Gallery**: Grid for images or items. Like your inventory display.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.gallery,
+///   title: 'Photos',
+///   galleryColumns: 3,
+///   galleryAspectRatio: 1.0, // Square
+///   children: photos.map((p) => Image.network(p.url)).toList(),
+/// )
+/// ```
+///
+/// **Chat**: Messaging interface with header and input area.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.chat,
+///   title: 'Chat with Raymond',
+///   chatHeaderBuilder: () => ChatHeader(),
+///   chatInputBuilder: () => MessageInput(),
+///   children: messages.map((m) => MessageBubble(m)).toList(),
+/// )
+/// ```
+///
+/// **Feed**: Social feed with optional pull-to-refresh.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.feed,
+///   title: 'Feed',
+///   feedRefreshCallback: _refresh,
+///   children: posts.map((p) => PostCard(p)).toList(),
+/// )
+/// ```
+///
+/// **Settings**: Settings page with sectioned layout.
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.settings,
+///   title: 'Settings',
 ///   children: [
-///     ACUICard(child: Text('Widget 1')),
-///     ACUICard(child: Text('Widget 2')),
+///     SettingsSection(title: 'Account', items: []),
+///     SettingsSection(title: 'Preferences', items: []),
 ///   ],
 /// )
 /// ```
+///
+/// ## Developer tips
+///
+/// **Responsive behavior**: All scaffolds automatically adapt:
+/// - Mobile: Single column, stacked layouts
+/// - Tablet: 2-3 columns for grids
+/// - Desktop: Full multi-column layouts, split views
+///
+/// **Custom app bar**: Override default title app bar:
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.simple,
+///   appBar: ACUIAppBar(
+///     title: Text('Custom'),
+///     actions: [IconButton(...)],
+///   ),
+///   child: Content(),
+/// )
+/// ```
+///
+/// **No app bar**: Hide app bar entirely:
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.simple,
+///   showAppBar: false,
+///   child: FullScreenContent(),
+/// )
+/// ```
+///
+/// **Combining features**: Use drawer + bottom nav together:
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.withDrawer,
+///   title: 'Home',
+///   drawer: ACUIDrawer(...),
+///   bottomNavigationBar: ACUIBottomNavigationBar(...),
+///   child: Content(),
+/// )
+/// ```
+///
+/// **Performance**: Scaffolds use standard Column/Row layouts - no performance
+/// concerns. List-type scaffolds use ListView.builder internally for efficiency.
+///
+/// ## Common patterns
+///
+/// **Main app structure with navigation:**
+/// ```dart
+/// class HomePage extends StatefulWidget {
+///   @override
+///   State<HomePage> createState() => _HomePageState();
+/// }
+///
+/// class _HomePageState extends State<HomePage> {
+///   int _selectedTab = 0;
+///
+///   @override
+///   Widget build(BuildContext context) {
+///     return ACUIScaffold(
+///       type: ACUIScaffoldType.withDrawer,
+///       title: 'My App',
+///       drawer: ACUIDrawer(
+///         header: UserProfile(),
+///         items: drawerItems,
+///       ),
+///       bottomNavigationBar: ACUIBottomNavigationBar(
+///         currentIndex: _selectedTab,
+///         onTap: (index) => setState(() => _selectedTab = index),
+///         items: [
+///           ACUIBottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+///           ACUIBottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+///         ],
+///       ),
+///       child: _buildContent(),
+///     );
+///   }
+/// }
+/// ```
+///
+/// **Admin dashboard:**
+/// ```dart
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.dashboard,
+///   title: 'Admin Dashboard',
+///   dashboardColumns: 4,
+///   children: [
+///     StatCard(title: 'Users', value: '1,234'),
+///     StatCard(title: 'Revenue', value: '\$5,678'),
+///     StatCard(title: 'Orders', value: '890'),
+///     ChartCard(title: 'Growth', data: chartData),
+///   ],
+/// )
+/// ```
+///
+/// ## Composition
+///
+/// Works beautifully with:
+/// - `ACUIAppBar`: Custom navigation bars
+/// - `ACUIDrawer`: Side navigation drawers
+/// - `ACUIBottomNavigationBar`: Bottom tab bars
+/// - `ACUICard`: Dashboard cards and content containers
+/// - `ACUIButton`: Floating action buttons
+/// - All other ACUI widgets for content
+///
+/// ## Platform notes
+///
+/// - **Mobile**: Single-column layouts, drawers slide in
+/// - **Tablet**: 2-3 column grids, split views where appropriate
+/// - **Desktop**: Full multi-column layouts, permanent sidebars for split type
+/// - **All platforms**: Responsive breakpoints at 600px and 900px
+///
+/// See also: SCAFFOLDS_GUIDE.md for detailed examples of each type
 class ACUIScaffold extends StatefulWidget {
   const ACUIScaffold({
     required this.type,

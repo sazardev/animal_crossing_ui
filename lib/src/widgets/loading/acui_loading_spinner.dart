@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
 import '../../theme/acui_text_styles.dart';
 
-/// Loading animation styles inspired by Animal Crossing! 🎮
+/// Animation styles for your loading widgets.
 enum ACUILoadingStyle {
   /// Classic spinning arc
   spinner,
@@ -24,8 +24,249 @@ enum ACUILoadingStyle {
   bells,
 }
 
-/// A loading widget with multiple Animal Crossing-inspired styles! ✨
-/// Choose from spinners, dots, typing animations, and more!
+/// Loading animations that feel right at home on your island.
+///
+/// ## What it does
+///
+/// Displays animated loading indicators with six distinct styles inspired by Animal
+/// Crossing. Each style has custom animation timing and visual flair. Use these to
+/// indicate async operations, data fetching, or processing states.
+///
+/// ## Contract
+///
+/// - **style**: Animation style from ACUILoadingStyle enum (defaults to spinner)
+/// - **size**: Overall size of the loading indicator in logical pixels (defaults to 40.0)
+/// - **color**: Primary color for the animation (defaults to theme primary color)
+/// - **strokeWidth**: Line thickness for spinner style (defaults to 4.0)
+/// - **text**: Optional text to display with typing/fallingLetters styles
+///
+/// Animation durations:
+/// - spinner: 1200ms
+/// - dots: 1400ms
+/// - typing: 2000ms
+/// - fallingLetters: 2500ms
+/// - leaf: 1000ms
+/// - bells: 1600ms
+///
+/// All animations loop infinitely via AnimationController.repeat()
+///
+/// ## Quick start
+///
+/// ```dart
+/// // Default spinner
+/// ACUILoadingSpinner()
+///
+/// // Bouncing dots
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.dots,
+///   size: 48,
+/// )
+///
+/// // Typing animation with custom text
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.typing,
+///   text: 'Loading your profile...',
+///   color: theme.textSecondaryColor,
+/// )
+///
+/// // Large spinner for full-screen loading
+/// Center(
+///   child: ACUILoadingSpinner(
+///     style: ACUILoadingStyle.spinner,
+///     size: 64,
+///     strokeWidth: 6,
+///   ),
+/// )
+///
+/// // Themed bells animation
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.bells,
+///   color: Color(0xFFFFD700), // Gold color for bells
+///   size: 56,
+/// )
+/// ```
+///
+/// ## Developer tips
+///
+/// **Performance**: Each spinner uses SingleTickerProviderStateMixin with one
+/// AnimationController. Dispose happens automatically. Avoid rendering dozens
+/// of spinners simultaneously.
+///
+/// **Choosing styles**:
+/// - `spinner`: Fast, professional, good default
+/// - `dots`: Playful, compact, great for inline loading
+/// - `typing`: Best with text prop, feels conversational
+/// - `fallingLetters`: Whimsical, needs text prop
+/// - `leaf`: Nature theme, pulsing animation
+/// - `bells`: Game-specific, fun for currency/shop contexts
+///
+/// **Centering**: Spinners don't expand to fill space. Wrap in Center:
+/// ```dart
+/// Center(child: ACUILoadingSpinner())
+/// ```
+///
+/// **Accessibility**: Loading states need semantic announcements:
+/// ```dart
+/// Semantics(
+///   label: 'Loading content',
+///   child: ACUILoadingSpinner(),
+/// )
+/// ```
+///
+/// **Custom colors**: Match your theme or context:
+/// ```dart
+/// // Success state
+/// ACUILoadingSpinner(color: theme.successColor)
+///
+/// // Error retry
+/// ACUILoadingSpinner(color: theme.errorColor)
+/// ```
+///
+/// **Sizing**: Size prop controls overall dimensions. For dots, each dot is
+/// size/4. For spinner, size is circle diameter.
+///
+/// ## Common patterns
+///
+/// **Full-screen loading overlay**:
+/// ```dart
+/// if (isLoading)
+///   Container(
+///     color: Colors.black54,
+///     child: Center(
+///       child: ACUICard(
+///         child: Padding(
+///           padding: EdgeInsets.all(ACUISpacing.xl),
+///           child: Column(
+///             mainAxisSize: MainAxisSize.min,
+///             children: [
+///               ACUILoadingSpinner(size: 48),
+///               SizedBox(height: ACUISpacing.md),
+///               Text('Loading...', style: ACUITextStyles.bodyLarge),
+///             ],
+///           ),
+///         ),
+///       ),
+///     ),
+///   )
+/// ```
+///
+/// **Inline button loading state**:
+/// ```dart
+/// ACUIButton(
+///   label: isLoading ? '' : 'Submit',
+///   onPressed: isLoading ? null : handleSubmit,
+///   leading: isLoading
+///     ? ACUILoadingSpinner(
+///         size: 20,
+///         color: theme.surfaceColor,
+///       )
+///     : null,
+/// )
+/// ```
+///
+/// **List loading more items**:
+/// ```dart
+/// ListView.builder(
+///   itemCount: items.length + (isLoadingMore ? 1 : 0),
+///   itemBuilder: (context, index) {
+///     if (index == items.length) {
+///       return Padding(
+///         padding: EdgeInsets.all(ACUISpacing.lg),
+///         child: Center(
+///           child: ACUILoadingSpinner(
+///             style: ACUILoadingStyle.dots,
+///             size: 32,
+///           ),
+///         ),
+///       );
+///     }
+///     return ACUIListTile(...);
+///   },
+/// )
+/// ```
+///
+/// **Conditional content loading**:
+/// ```dart
+/// FutureBuilder<Data>(
+///   future: fetchData(),
+///   builder: (context, snapshot) {
+///     if (snapshot.connectionState == ConnectionState.waiting) {
+///       return Center(
+///         child: ACUILoadingSpinner(
+///           style: ACUILoadingStyle.spinner,
+///         ),
+///       );
+///     }
+///
+///     if (snapshot.hasError) {
+///       return ErrorWidget(snapshot.error);
+///     }
+///
+///     return DataView(data: snapshot.data!);
+///   },
+/// )
+/// ```
+///
+/// **Pull-to-refresh indicator**:
+/// ```dart
+/// RefreshIndicator(
+///   onRefresh: () async {
+///     await fetchNewData();
+///   },
+///   child: ListView(...),
+///   // Or custom indicator:
+///   displacement: 40,
+///   child: Column(
+///     children: [
+///       if (isRefreshing)
+///         ACUILoadingSpinner(
+///           style: ACUILoadingStyle.leaf,
+///           size: 36,
+///         ),
+///       Expanded(child: ListView(...)),
+///     ],
+///   ),
+/// )
+/// ```
+///
+/// **Themed loading for specific contexts**:
+/// ```dart
+/// // Shop/currency context
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.bells,
+///   color: Color(0xFFFFD700),
+/// )
+///
+/// // Chat/messaging context
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.typing,
+///   text: '${user.name} is typing...',
+/// )
+///
+/// // Nature/outdoor theme
+/// ACUILoadingSpinner(
+///   style: ACUILoadingStyle.leaf,
+///   color: Colors.green.shade600,
+/// )
+/// ```
+///
+/// ## Composition
+///
+/// Works great with:
+/// - **ACUICard**: Loading state inside cards
+/// - **ACUIButton**: Inline loading in buttons
+/// - **ACUIDialog**: Loading dialogs for async actions
+/// - **FutureBuilder/StreamBuilder**: Async data loading states
+///
+/// ## Platform notes
+///
+/// - Uses CustomPaint for spinner style (performant vector drawing)
+/// - Dots/bells use Transform.translate for smooth animation
+/// - All animations use SingleTickerProviderStateMixin (one controller)
+/// - No platform-specific behavior - works identically everywhere
+/// - Animations use easeInOut curves for natural motion
+///
+/// See also: [ACUIButton], [ACUIDialog], [FutureBuilder], [StreamBuilder]
 class ACUILoadingSpinner extends StatefulWidget {
   const ACUILoadingSpinner({
     this.style = ACUILoadingStyle.spinner,

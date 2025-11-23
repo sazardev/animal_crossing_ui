@@ -2,8 +2,229 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
 
-/// A circular progress indicator with Animal Crossing style.
-/// Does not use Material or Cupertino dependencies.
+/// Circular progress indicators spinning like a loading leaf.
+///
+/// ## What it does
+///
+/// Displays a circular progress ring with CustomPaint. Supports both determinate
+/// (specific progress arc) and indeterminate (rotating spinner) modes. The arc
+/// draws clockwise from top, filling the circle as progress increases.
+///
+/// ## Contract
+///
+/// - **value**: Progress value 0.0 to 1.0 (null for indeterminate spinner)
+/// - **color**: Arc/spinner color (defaults to theme primary color)
+/// - **backgroundColor**: Circle track color (defaults to border color at 30% opacity)
+/// - **strokeWidth**: Line thickness in logical pixels (defaults to 4.0)
+/// - **size**: Circle diameter in logical pixels (defaults to 40.0)
+///
+/// Visual specs:
+/// - Arc starts at top (-π/2 radians) and sweeps clockwise
+/// - Indeterminate: 270° arc rotates continuously (1500ms per rotation)
+/// - Uses CustomPaint with _CircularProgressPainter
+/// - Animation: SingleTickerProviderStateMixin for rotation
+///
+/// ## Quick start
+///
+/// ```dart
+/// // Determinate progress (75%)
+/// ACUIProgressIndicator(
+///   value: 0.75,
+/// )
+///
+/// // Indeterminate spinner
+/// ACUIProgressIndicator()
+///
+/// // Custom styling
+/// ACUIProgressIndicator(
+///   value: progress,
+///   color: theme.successColor,
+///   strokeWidth: 6,
+///   size: 64,
+/// )
+///
+/// // Thick spinner
+/// ACUIProgressIndicator(
+///   strokeWidth: 8,
+///   size: 80,
+/// )
+/// ```
+///
+/// ## Developer tips
+///
+/// **Determinate vs indeterminate**: Pass value for known progress, omit for spinner:
+/// ```dart
+/// // Known progress
+/// ACUIProgressIndicator(value: downloadProgress)
+///
+/// // Unknown progress (spinner)
+/// ACUIProgressIndicator()
+/// ```
+///
+/// **Performance**: Indeterminate mode uses AnimationController with repeat().
+/// Each indicator has its own controller. Safe for multiple instances but avoid
+/// rendering dozens simultaneously.
+///
+/// **Sizing**: size prop controls both width and height (always square). Stroke
+/// draws inside the circle boundary.
+///
+/// **Accessibility**: Add semantic labels for progress:
+/// ```dart
+/// Semantics(
+///   label: 'Loading progress: ${(progress * 100).toInt()}%',
+///   child: ACUIProgressIndicator(value: progress),
+/// )
+/// ```
+///
+/// **CustomPaint**: The _CircularProgressPainter draws arcs using Canvas.drawArc.
+/// Efficient for rendering but recalculates on every animation frame when indeterminate.
+///
+/// ## Common patterns
+///
+/// **Centered loading state**:
+/// ```dart
+/// Center(
+///   child: Column(
+///     mainAxisSize: MainAxisSize.min,
+///     children: [
+///       ACUIProgressIndicator(size: 64),
+///       SizedBox(height: ACUISpacing.md),
+///       Text('Loading...', style: ACUITextStyles.bodyLarge),
+///     ],
+///   ),
+/// )
+/// ```
+///
+/// **File upload with circular progress**:
+/// ```dart
+/// Stack(
+///   alignment: Alignment.center,
+///   children: [
+///     ACUIProgressIndicator(
+///       value: uploadProgress,
+///       size: 80,
+///       strokeWidth: 6,
+///     ),
+///     Column(
+///       mainAxisSize: MainAxisSize.min,
+///       children: [
+///         Icon(Icons.upload, size: 32),
+///         SizedBox(height: 4),
+///         Text('${(uploadProgress * 100).toInt()}%'),
+///       ],
+///     ),
+///   ],
+/// )
+/// ```
+///
+/// **Button with loading state**:
+/// ```dart
+/// ACUIButton(
+///   label: isLoading ? '' : 'Submit',
+///   onPressed: isLoading ? null : handleSubmit,
+///   leading: isLoading
+///     ? ACUIProgressIndicator(
+///         size: 20,
+///         strokeWidth: 3,
+///         color: theme.surfaceColor,
+///       )
+///     : null,
+/// )
+/// ```
+///
+/// **Multi-task progress**:
+/// ```dart
+/// Row(
+///   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+///   children: tasks.map((task) {
+///     return Column(
+///       mainAxisSize: MainAxisSize.min,
+///       children: [
+///         ACUIProgressIndicator(
+///           value: task.progress,
+///           color: task.isComplete ? theme.successColor : theme.primaryColor,
+///           size: 48,
+///         ),
+///         SizedBox(height: ACUISpacing.xs),
+///         Text(task.name, style: ACUITextStyles.labelSmall),
+///       ],
+///     );
+///   }).toList(),
+/// )
+/// ```
+///
+/// **Refresh indicator**:
+/// ```dart
+/// Column(
+///   children: [
+///     if (isRefreshing)
+///       Padding(
+///         padding: EdgeInsets.all(ACUISpacing.md),
+///         child: ACUIProgressIndicator(size: 32),
+///       ),
+///     Expanded(
+///       child: ListView(...),
+///     ),
+///   ],
+/// )
+/// ```
+///
+/// **Timer countdown**:
+/// ```dart
+/// Stack(
+///   alignment: Alignment.center,
+///   children: [
+///     ACUIProgressIndicator(
+///       value: remainingTime / totalTime,
+///       size: 100,
+///       strokeWidth: 8,
+///       color: remainingTime < 10 ? theme.errorColor : theme.primaryColor,
+///     ),
+///     Text(
+///       '$remainingTime',
+///       style: ACUITextStyles.displayMedium,
+///     ),
+///   ],
+/// )
+/// ```
+///
+/// **Avatar loading placeholder**:
+/// ```dart
+/// Stack(
+///   alignment: Alignment.center,
+///   children: [
+///     if (isLoadingAvatar)
+///       ACUIProgressIndicator(
+///         size: 40,
+///         color: theme.primaryColor.withOpacity(0.5),
+///       )
+///     else
+///       ACUIAvatar(
+///         radius: 20,
+///         image: NetworkImage(user.avatarUrl),
+///       ),
+///   ],
+/// )
+/// ```
+///
+/// ## Composition
+///
+/// Works great with:
+/// - **Center**: Full-screen loading states
+/// - **Stack**: Overlay on content or with text/icons
+/// - **ACUIButton**: Loading buttons
+/// - **Column/Row**: Multiple indicators
+///
+/// ## Platform notes
+///
+/// - Uses CustomPaint with _CircularProgressPainter for drawing
+/// - AnimationController requires vsync (SingleTickerProviderStateMixin)
+/// - Canvas.drawArc for arc rendering (efficient vector graphics)
+/// - No platform-specific behavior
+/// - Works identically everywhere
+/// - Rotation uses AnimationBuilder for smooth 60fps animation
+///
+/// See also: [ACUILinearProgress], [ACUILoadingSpinner]
 class ACUIProgressIndicator extends StatefulWidget {
   const ACUIProgressIndicator({
     this.value,

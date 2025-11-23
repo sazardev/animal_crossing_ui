@@ -3,8 +3,79 @@ import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 
-/// A bottom navigation bar widget with Animal Crossing style.
-/// Does not use Material or Cupertino dependencies.
+/// Bottom tab navigation bar - like switching NookPhone apps.
+///
+/// ACUIBottomNavigationBar provides tab-based navigation at the bottom of the
+/// screen. Perfect for 3-5 top-level navigation destinations that users switch
+/// between frequently.
+///
+/// ## What it does
+///
+/// Displays a horizontal bar with icon+label items. Tapping an item calls onTap
+/// with the index. Selected item shows in accent color, others are muted.
+///
+/// ## Contract
+///
+/// **Required:**
+/// - `items`: List of ACUIBottomNavigationBarItem (2-5 recommended)
+/// - `currentIndex`: Currently selected tab index
+/// - `onTap`: Callback with tapped index
+///
+/// **Optional:**
+/// - `backgroundColor`: Bar background (default: theme surface)
+/// - `selectedColor`: Selected item color (default: theme primary)
+/// - `unselectedColor`: Unselected items color (default: theme secondary text)
+/// - `height`: Bar height in pixels (default: 68)
+///
+/// ## Quick start
+///
+/// ```dart
+/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+///
+/// int _currentTab = 0;
+///
+/// ACUIScaffold(
+///   type: ACUIScaffoldType.simple,
+///   bottomNavigationBar: ACUIBottomNavigationBar(
+///     currentIndex: _currentTab,
+///     onTap: (index) => setState(() => _currentTab = index),
+///     items: [
+///       ACUIBottomNavigationBarItem(
+///         icon: Icon(Icons.home),
+///         label: 'Home',
+///       ),
+///       ACUIBottomNavigationBarItem(
+///         icon: Icon(Icons.search),
+///         label: 'Search',
+///       ),
+///       ACUIBottomNavigationBarItem(
+///         icon: Icon(Icons.settings),
+///         label: 'Settings',
+///       ),
+///     ],
+///   ),
+///   child: _pages[_currentTab],
+/// )
+/// ```
+///
+/// ## Developer tips
+///
+/// **Item limits:** Use 2-5 items. More than 5 gets crowded. Consider drawer
+/// or tabs for more destinations.
+///
+/// **Page state:** Preserve state when switching tabs:
+/// ```dart
+/// IndexedStack(
+///   index: _currentTab,
+///   children: [
+///     HomePage(),
+///     SearchPage(),
+///     SettingsPage(),
+///   ],
+/// )
+/// ```
+///
+/// See also: ACUIDrawer for side navigation, ACUITabs for content-level tabs
 class ACUIBottomNavigationBar extends StatelessWidget {
   const ACUIBottomNavigationBar({
     required this.items,
@@ -89,7 +160,10 @@ class ACUIBottomNavigationBar extends StatelessWidget {
   }
 }
 
-/// A bottom navigation bar item.
+/// Bottom navigation bar tab item with icon and label.
+///
+/// Represents a single tab in ACUIBottomNavigationBar. Must have icon, label,
+/// or both.
 class ACUIBottomNavigationBarItem {
   const ACUIBottomNavigationBarItem({this.icon, this.label})
     : assert(icon != null || label != null);
