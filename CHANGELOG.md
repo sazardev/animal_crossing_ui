@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Enhanced - ACUILoadingSpinner 🎮✨
+- **6 Loading Animation Styles**: Multiple Animal Crossing-inspired loading animations!
+  - `spinner`: Classic rotating arc (original)
+  - `dots`: Three bouncing dots (thinking animation)
+  - `typing`: Typewriter text effect with blinking cursor
+  - `fallingLetters`: Letters falling like autumn leaves
+  - `leaf`: Pulsing leaf icon with rotation
+  - `bells`: Bouncing bells (currency animation)
+- **Text Support**: Add custom loading messages for `typing` and `fallingLetters` styles
+- **Smooth Animations**: Each style has unique timing and easing
+- **Theme Integration**: All styles respect theme colors
+- **Examples Updated**: Comprehensive showcase in Misc page
+
 ## [0.4.0] - 2024-11-23
 
 ### Added - MAJOR: 9 New Essential Components 🎯
