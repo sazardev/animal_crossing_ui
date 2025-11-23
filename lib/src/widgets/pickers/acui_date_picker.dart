@@ -6,8 +6,146 @@ import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
 import '../common/acui_svg_icon.dart';
 
-/// Shows a date picker dialog with Animal Crossing style.
-/// Does not use Material or Cupertino dependencies.
+/// Calendar date picker dialog, like scheduling events with Isabelle.
+///
+/// ## What it does
+///
+/// Shows modal calendar dialog for selecting dates. Month/year navigation with
+/// arrows. Grid of days, selected date highlighted. Returns DateTime or null
+/// if cancelled. Validates against firstDate/lastDate range. Fade+scale animation.
+/// Dark barrier, dismissible by tapping outside.
+///
+/// ## Contract
+///
+/// **showACUIDatePicker()** function:
+/// - **context**: BuildContext (required)
+/// - **initialDate**: Initial selected date (required)
+/// - **firstDate**: Earliest selectable date (defaults to year 1900)
+/// - **lastDate**: Latest selectable date (defaults to year 2100)
+/// - **Returns**: Future<DateTime?> - selected date or null if cancelled
+///
+/// Visual specs:
+/// - Calendar grid: 7 columns (days), rows as needed
+/// - Month/year header with prev/next arrows
+/// - Selected date: Primary color background
+/// - Today: Border highlight
+/// - Out-of-range dates: Disabled/greyed
+/// - Animation: 250ms fade + scale (easeOutBack)
+/// - Barrier: 50% black, dismissible
+///
+/// ## Quick start
+///
+/// ```dart
+/// // Basic date selection
+/// final date = await showACUIDatePicker(
+///   context: context,
+///   initialDate: DateTime.now(),
+/// );
+///
+/// if (date != null) {
+///   print('Selected: $date');
+/// }
+///
+/// // With date range
+/// final birthday = await showACUIDatePicker(
+///   context: context,
+///   initialDate: DateTime(2000, 1, 1),
+///   firstDate: DateTime(1900),
+///   lastDate: DateTime.now(),
+/// );
+///
+/// // Future event only
+/// final eventDate = await showACUIDatePicker(
+///   context: context,
+///   initialDate: DateTime.now().add(Duration(days: 7)),
+///   firstDate: DateTime.now(),
+///   lastDate: DateTime.now().add(Duration(days: 365)),
+/// );
+/// ```
+///
+/// ## Developer tips
+///
+/// **Date validation**: firstDate/lastDate constrain selectable dates. Dates
+/// outside range are disabled in UI.
+///
+/// **Null handling**: Returns null if user dismisses without selecting:
+/// ```dart
+/// final date = await showACUIDatePicker(...);
+/// if (date == null) {
+///   // User cancelled
+///   return;
+/// }
+/// // Use date safely
+/// ```
+///
+/// **Default ranges**: firstDate defaults to 1900, lastDate to 2100. Adjust
+/// for specific use cases (birthdays, future events, etc.).
+///
+/// **Context validity**: Check mounted after awaiting:
+/// ```dart
+/// final date = await showACUIDatePicker(...);
+/// if (!mounted || date == null) return;
+/// setState(() => selectedDate = date);
+/// ```
+///
+/// ## Common patterns
+///
+/// **Birthday picker**:
+/// ```dart
+/// Future<DateTime?> pickBirthday(BuildContext context) {
+///   final now = DateTime.now();
+///   return showACUIDatePicker(
+///     context: context,
+///     initialDate: DateTime(now.year - 25, 1, 1),
+///     firstDate: DateTime(1900),
+///     lastDate: now,
+///   );
+/// }
+/// ```
+///
+/// **Event scheduler**:
+/// ```dart
+/// Future<DateTime?> pickEventDate(BuildContext context) {
+///   final today = DateTime.now();
+///   return showACUIDatePicker(
+///     context: context,
+///     initialDate: today.add(Duration(days: 7)),
+///     firstDate: today,
+///     lastDate: today.add(Duration(days: 365)),
+///   );
+/// }
+/// ```
+///
+/// **Date range start**:
+/// ```dart
+/// DateTime? startDate;
+/// DateTime? endDate;
+///
+/// Future<void> pickDateRange(BuildContext context) async {
+///   startDate = await showACUIDatePicker(
+///     context: context,
+///     initialDate: DateTime.now(),
+///   );
+///   if (startDate == null) return;
+///
+///   endDate = await showACUIDatePicker(
+///     context: context,
+///     initialDate: startDate!.add(Duration(days: 7)),
+///     firstDate: startDate!,
+///   );
+/// }
+/// ```
+///
+/// ## Platform notes
+///
+/// - Uses PopupRoute with Navigator
+/// - Calendar grid: 7-column layout
+/// - Month/year navigation with arrows
+/// - Fade + scale animation (250ms, easeOutBack)
+/// - Dark barrier (50%), dismissible
+/// - No Material/Cupertino dependencies
+///
+/// See also: [showACUITimePicker], [ACUIDialog], [DateTime]
 Future<DateTime?> showACUIDatePicker({
   required BuildContext context,
   required DateTime initialDate,

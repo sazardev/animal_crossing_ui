@@ -6,8 +6,134 @@ import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
 import '../common/acui_svg_icon.dart';
 
-/// Shows a time picker dialog with Animal Crossing style.
-/// Does not use Material or Cupertino dependencies.
+/// Clock time picker dialog, like setting your island time.
+///
+/// ## What it does
+///
+/// Shows modal time selection dialog with hour/minute spinners. Supports 12-hour
+/// (with AM/PM) or 24-hour format. Up/down arrows to adjust values. Returns
+/// TimeOfDay or null if cancelled. Fade+scale animation. Dark barrier, dismissible.
+///
+/// ## Contract
+///
+/// **showACUITimePicker()** function:
+/// - **context**: BuildContext (required)
+/// - **initialTime**: Initial time (required)
+/// - **use24HourFormat**: Use 24-hour vs 12-hour (defaults to false = 12-hour)
+/// - **Returns**: Future<TimeOfDay?> - selected time or null if cancelled
+///
+/// Visual specs:
+/// - Hour and minute columns with up/down arrows
+/// - 12-hour mode: AM/PM selector
+/// - 24-hour mode: 0-23 hours
+/// - Animation: 250ms fade + scale (easeOutBack)
+/// - Barrier: 50% black, dismissible
+///
+/// ## Quick start
+///
+/// ```dart
+/// // Basic time selection
+/// final time = await showACUITimePicker(
+///   context: context,
+///   initialTime: TimeOfDay.now(),
+/// );
+///
+/// if (time != null) {
+///   print('Selected: ${time.hour}:${time.minute}');
+/// }
+///
+/// // 24-hour format
+/// final time24 = await showACUITimePicker(
+///   context: context,
+///   initialTime: TimeOfDay(hour: 14, minute: 30),
+///   use24HourFormat: true,
+/// );
+/// ```
+///
+/// ## Developer tips
+///
+/// **TimeOfDay**: Flutter's time representation (hour 0-23, minute 0-59):
+/// ```dart
+/// final time = TimeOfDay(hour: 14, minute: 30);  // 2:30 PM
+/// print('${time.hour}:${time.minute}');  // "14:30"
+/// print(time.format(context));  // "2:30 PM" (locale-aware)
+/// ```
+///
+/// **Null handling**: Returns null if cancelled:
+/// ```dart
+/// final time = await showACUITimePicker(...);
+/// if (time == null) return;
+/// // Use time safely
+/// ```
+///
+/// **12 vs 24 hour**: Choose based on locale/user preference:
+/// ```dart
+/// final use24Hour = MediaQuery.of(context).alwaysUse24HourFormat;
+/// final time = await showACUITimePicker(
+///   context: context,
+///   initialTime: TimeOfDay.now(),
+///   use24HourFormat: use24Hour,
+/// );
+/// ```
+///
+/// ## Common patterns
+///
+/// **Meeting scheduler**:
+/// ```dart
+/// Future<TimeOfDay?> pickMeetingTime(BuildContext context) {
+///   return showACUITimePicker(
+///     context: context,
+///     initialTime: TimeOfDay(hour: 9, minute: 0),
+///   );
+/// }
+/// ```
+///
+/// **Alarm setter**:
+/// ```dart
+/// Future<TimeOfDay?> setAlarm(BuildContext context) {
+///   return showACUITimePicker(
+///     context: context,
+///     initialTime: TimeOfDay(hour: 7, minute: 0),
+///   );
+/// }
+/// ```
+///
+/// **DateTime combination**:
+/// ```dart
+/// Future<DateTime?> pickDateTime(BuildContext context) async {
+///   final date = await showACUIDatePicker(
+///     context: context,
+///     initialDate: DateTime.now(),
+///   );
+///   if (date == null) return null;
+///
+///   final time = await showACUITimePicker(
+///     context: context,
+///     initialTime: TimeOfDay.now(),
+///   );
+///   if (time == null) return null;
+///
+///   return DateTime(
+///     date.year,
+///     date.month,
+///     date.day,
+///     time.hour,
+///     time.minute,
+///   );
+/// }
+/// ```
+///
+/// ## Platform notes
+///
+/// - Uses PopupRoute with Navigator
+/// - Hour/minute spinners with arrows
+/// - 12-hour: AM/PM toggle
+/// - 24-hour: 0-23 range
+/// - Fade + scale animation (250ms)
+/// - Dark barrier (50%), dismissible
+/// - No Material/Cupertino dependencies
+///
+/// See also: [showACUIDatePicker], [TimeOfDay], [ACUIDialog]
 Future<TimeOfDay?> showACUITimePicker({
   required BuildContext context,
   required TimeOfDay initialTime,

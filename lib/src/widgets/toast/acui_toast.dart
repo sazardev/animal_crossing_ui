@@ -11,8 +11,263 @@ enum ACUIToastType { success, error, warning, info }
 /// Position where the toast appears
 enum ACUIToastPosition { top, center, bottom }
 
-/// A toast notification widget with Animal Crossing style - flat and friendly! 🍞
-/// Shows temporary messages that appear and disappear automatically.
+/// Brief colored notifications that auto-dismiss, like daily announcements.
+///
+/// ## What it does
+///
+/// Shows temporary toast notification with icon, optional title, message, and
+/// type-based color (success/error/warning/info). Auto-dismisses after duration.
+/// Slide+fade animation from position edge. Tap to dismiss early. Global
+/// controller (ACUIToastController) for showing toasts from anywhere without
+/// passing context around. Stacks multiple toasts vertically.
+///
+/// ## Contract
+///
+/// **ACUIToast** widget:
+/// - **message**: Toast text (required)
+/// - **type**: ACUIToastType enum (success/error/warning/info, defaults to info)
+/// - **title**: Optional bold title above message
+/// - **icon**: Custom emoji icon (uses default based on type if not provided)
+/// - **duration**: How long to show (defaults to 3 seconds)
+/// - **position**: ACUIToastPosition enum (top/center/bottom, defaults to bottom)
+/// - **onDismiss**: Callback when toast dismissed
+///
+/// **ACUIToastController** singleton:
+/// - **init(context)**: Initialize with app context (call once in main app)
+/// - **showSuccess(message, ...)**: Show success toast (green, ✓)
+/// - **showError(message, ...)**: Show error toast (red, ✕)
+/// - **showWarning(message, ...)**: Show warning toast (orange, ⚠)
+/// - **showInfo(message, ...)**: Show info toast (primary color, ℹ)
+/// - **clearAll()**: Remove all active toasts
+///
+/// Visual specs:
+/// - Max width: 400px
+/// - Border radius: ACUIBorderRadius.lg
+/// - Icon: 32x32px circle with 20% white background
+/// - Animation: 300ms slide + fade (easeOut/easeIn)
+/// - Colors: Success=#9ACD7B (leaf green), Error=#FF6B6B (coral), Warning=#FFB347 (orange), Info=primary
+/// - Text color: White for contrast
+/// - Tap anywhere on toast to dismiss early
+///
+/// ## Quick start
+///
+/// ```dart
+/// // Initialize in main app (required for controller)
+/// void main() {
+///   runApp(MyApp());
+/// }
+///
+/// class MyApp extends StatelessWidget {
+///   @override
+///   Widget build(BuildContext context) {
+///     return ACUIApp(
+///       builder: (context) {
+///         // Initialize toast controller
+///         ACUIToastController.instance.init(context);
+///         return HomePage();
+///       },
+///     );
+///   }
+/// }
+///
+/// // Show success toast
+/// ACUIToastController.instance.showSuccess('Item saved!');
+///
+/// // Show error toast
+/// ACUIToastController.instance.showError('Failed to load data');
+///
+/// // Show warning toast
+/// ACUIToastController.instance.showWarning('Low battery');
+///
+/// // Show info toast
+/// ACUIToastController.instance.showInfo('New update available');
+///
+/// // With title
+/// ACUIToastController.instance.showSuccess(
+///   'Changes saved successfully',
+///   title: 'Success',
+/// );
+///
+/// // Custom duration and position
+/// ACUIToastController.instance.showError(
+///   'Connection timeout',
+///   duration: Duration(seconds: 5),
+///   position: ACUIToastPosition.top,
+/// );
+/// ```
+///
+/// ## Developer tips
+///
+/// **Initialization**: Must call init() once with context before using controller:
+/// ```dart
+/// // In main app widget
+/// @override
+/// void initState() {
+///   super.initState();
+///   WidgetsBinding.instance.addPostFrameCallback((_) {
+///     ACUIToastController.instance.init(context);
+///   });
+/// }
+/// ```
+///
+/// **Global access**: Controller is singleton, access from anywhere:
+/// ```dart
+/// // No context needed after init
+/// void onSave() {
+///   saveData();
+///   ACUIToastController.instance.showSuccess('Saved!');
+/// }
+/// ```
+///
+/// **Multiple toasts**: Toasts stack vertically. Each maintains its own timer.
+/// To prevent spam, consider debouncing:
+/// ```dart
+/// Timer? _toastDebounce;
+///
+/// void showDebouncedToast(String message) {
+///   _toastDebounce?.cancel();
+///   _toastDebounce = Timer(Duration(milliseconds: 300), () {
+///     ACUIToastController.instance.showInfo(message);
+///   });
+/// }
+/// ```
+///
+/// **Clear all**: Remove all toasts programmatically:
+/// ```dart
+/// ACUIToastController.instance.clearAll();
+/// ```
+///
+/// **Custom icons**: Use emoji or Unicode symbols:
+/// ```dart
+/// ACUIToastController.instance.showSuccess(
+///   'Achievement unlocked!',
+///   icon: '�',
+/// );
+/// ```
+///
+/// **Tap to dismiss**: Toasts dismiss when tapped. This is built-in behavior,
+/// users can dismiss early if they've read the message.
+///
+/// **Position strategy**:
+/// - **bottom**: Default, good for general notifications (doesn't block content)
+/// - **top**: Good for important warnings (more visible)
+/// - **center**: Good for critical alerts (blocks content, forces attention)
+///
+/// **Type colors**: Each type has semantic color:
+/// - Success: Leaf green (#9ACD7B) - natural, positive
+/// - Error: Coral red (#FF6B6B) - urgent, attention
+/// - Warning: Orange (#FFB347) - caution, alert
+/// - Info: Theme primary color - neutral, informative
+///
+/// ## Common patterns
+///
+/// **Form validation success**:
+/// ```dart
+/// Future<void> submitForm() async {
+///   if (!validateForm()) return;
+///
+///   try {
+///     await api.submit(formData);
+///     ACUIToastController.instance.showSuccess(
+///       'Form submitted successfully!',
+///       title: 'Success',
+///     );
+///     Navigator.pop(context);
+///   } catch (e) {
+///     ACUIToastController.instance.showError(
+///       'Failed to submit: $e',
+///       title: 'Error',
+///     );
+///   }
+/// }
+/// ```
+///
+/// **Network status changes**:
+/// ```dart
+/// class NetworkListener {
+///   void init() {
+///     connectivity.onStatusChange.listen((status) {
+///       if (status == ConnectivityStatus.disconnected) {
+///         ACUIToastController.instance.showError(
+///           'No internet connection',
+///           icon: '📡',
+///           duration: Duration(seconds: 10),
+///           position: ACUIToastPosition.top,
+///         );
+///       } else {
+///         ACUIToastController.instance.showSuccess(
+///           'Connected',
+///           duration: Duration(seconds: 2),
+///         );
+///       }
+///     });
+///   }
+/// }
+/// ```
+///
+/// **Copy confirmation**:
+/// ```dart
+/// void copyToClipboard(String text) {
+///   Clipboard.setData(ClipboardData(text: text));
+///   ACUIToastController.instance.showSuccess(
+///     'Copied to clipboard',
+///     icon: '📋',
+///     duration: Duration(seconds: 2),
+///   );
+/// }
+/// ```
+///
+/// **Progress milestones**:
+/// ```dart
+/// void onMilestoneReached(String milestone) {
+///   ACUIToastController.instance.showSuccess(
+///     milestone,
+///     title: 'Achievement',
+///     icon: '🌟',
+///     duration: Duration(seconds: 4),
+///     position: ACUIToastPosition.center,
+///   );
+/// }
+/// ```
+///
+/// **Warning before action**:
+/// ```dart
+/// void warnLowStorage() {
+///   ACUIToastController.instance.showWarning(
+///     'Storage space is running low',
+///     title: 'Warning',
+///     duration: Duration(seconds: 5),
+///     position: ACUIToastPosition.top,
+///   );
+/// }
+/// ```
+///
+/// ## Composition
+///
+/// Works great with:
+/// - **ACUIApp**: Initialize controller in builder
+/// - **Overlay**: Uses overlay system for display
+/// - **Navigator**: Show toasts after navigation
+///
+/// Common flows:
+/// - Save action → Success toast
+/// - API error → Error toast
+/// - Network change → Info/error toast
+/// - Copy action → Success toast
+///
+/// ## Platform notes
+///
+/// - Uses Overlay system (requires initialization with context)
+/// - AnimationController for slide + fade (300ms)
+/// - Max width 400px, wraps to content
+/// - Position: top/center/bottom with Alignment
+/// - Auto-dismisses after duration
+/// - Tap gesture for early dismissal
+/// - No Material or Cupertino dependencies
+/// - Works identically on all platforms
+/// - Multiple toasts stack naturally
+///
+/// See also: [ACUISnackbar], [ACUIBanner], [ACUIAlert]
 class ACUIToast extends StatefulWidget {
   const ACUIToast({
     required this.message,
