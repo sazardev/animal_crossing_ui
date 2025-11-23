@@ -59,3 +59,7 @@ export 'src/widgets/expansion_panel/acui_expansion_panel.dart';
 // Utilities
 export 'src/utils/acui_animations.dart';
 export 'src/utils/acui_border_radius.dart';
+export 'src/utils/acui_responsive.dart';
+export 'src/utils/acui_shadows.dart';
+export 'src/utils/acui_validators.dart';
+export 'src/utils/acui_layouts.dart';
