@@ -1,0 +1,175 @@
+import 'package:flutter/widgets.dart';
+import '../../core/acui_app.dart';
+import '../../theme/acui_spacing.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_theme_data.dart';
+import '../../utils/acui_border_radius.dart';
+
+/// A NookPhone app item
+class ACUINookPhoneApp {
+  const ACUINookPhoneApp({
+    required this.id,
+    required this.name,
+    required this.icon,
+    this.color,
+    this.badge,
+  });
+
+  final String id;
+  final String name;
+  final String icon; // Emoji
+  final Color? color;
+  final int? badge; // Notification badge
+}
+
+/// A NookPhone widget with Animal Crossing style - your island phone! 📱
+class ACUINookPhone extends StatelessWidget {
+  const ACUINookPhone({
+    required this.apps,
+    this.onAppTap,
+    this.columns = 4,
+    super.key,
+  });
+
+  final List<ACUINookPhoneApp> apps;
+  final ValueChanged<ACUINookPhoneApp>? onAppTap;
+  final int columns;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ACUITheme.of(context);
+
+    return Container(
+      padding: const EdgeInsets.all(ACUISpacing.lg),
+      decoration: BoxDecoration(
+        color: theme.backgroundColor,
+        borderRadius: BorderRadius.circular(ACUIBorderRadius.xl),
+        border: Border.all(color: theme.textColor.withOpacity(0.1), width: 8),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Status bar
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '9:41',
+                style: ACUITextStyles.bodySmall.copyWith(
+                  color: theme.textColor.withOpacity(0.6),
+                ),
+              ),
+              Row(
+                children: [
+                  Text('📶', style: const TextStyle(fontSize: 12)),
+                  const SizedBox(width: 4),
+                  Text('🔋', style: const TextStyle(fontSize: 12)),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: ACUISpacing.lg),
+          // App grid
+          _buildAppGrid(theme),
+          const SizedBox(height: ACUISpacing.lg),
+          // Home indicator
+          Container(
+            width: 100,
+            height: 4,
+            decoration: BoxDecoration(
+              color: theme.textColor.withOpacity(0.3),
+              borderRadius: BorderRadius.circular(2),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAppGrid(ACUIThemeData theme) {
+    final rows = (apps.length / columns).ceil();
+
+    return Column(
+      children: List.generate(rows, (rowIndex) {
+        return Padding(
+          padding: EdgeInsets.only(
+            bottom: rowIndex < rows - 1 ? ACUISpacing.md : 0,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: List.generate(columns, (colIndex) {
+              final index = rowIndex * columns + colIndex;
+              if (index >= apps.length) {
+                return const SizedBox(width: 64, height: 80);
+              }
+
+              final app = apps[index];
+              return _buildAppIcon(theme, app);
+            }),
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildAppIcon(ACUIThemeData theme, ACUINookPhoneApp app) {
+    return GestureDetector(
+      onTap: () => onAppTap?.call(app),
+      child: SizedBox(
+        width: 64,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // App icon
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(
+                    color: app.color ?? theme.primaryColor,
+                    borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
+                  ),
+                  child: Center(
+                    child: Text(app.icon, style: const TextStyle(fontSize: 32)),
+                  ),
+                ),
+                // Badge
+                if (app.badge != null && app.badge! > 0)
+                  Positioned(
+                    top: -4,
+                    right: -4,
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE74C3C),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Text(
+                        '${app.badge! > 99 ? '99+' : app.badge}',
+                        style: ACUITextStyles.labelSmall.copyWith(
+                          color: theme.surfaceColor,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: ACUISpacing.xs),
+            // App name
+            Text(
+              app.name,
+              style: ACUITextStyles.labelSmall.copyWith(color: theme.textColor),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

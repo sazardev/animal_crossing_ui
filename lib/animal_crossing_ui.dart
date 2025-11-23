@@ -56,6 +56,23 @@ export 'src/widgets/container/acui_container.dart';
 export 'src/widgets/section/acui_section.dart';
 export 'src/widgets/expansion_panel/acui_expansion_panel.dart';
 
+// Animal Crossing Game-Inspired Components
+export 'src/widgets/bell_counter/acui_bell_counter.dart';
+export 'src/widgets/dialog_box/acui_dialog_box.dart';
+export 'src/widgets/star_rating/acui_star_rating.dart';
+export 'src/widgets/inventory_grid/acui_inventory_grid.dart';
+export 'src/widgets/catalog_card/acui_catalog_card.dart';
+export 'src/widgets/reaction_wheel/acui_reaction_wheel.dart';
+export 'src/widgets/weather/acui_weather_widget.dart';
+export 'src/widgets/fossil_display/acui_fossil_display.dart';
+export 'src/widgets/fruit_counter/acui_fruit_counter.dart';
+export 'src/widgets/message_bottle/acui_message_bottle.dart';
+export 'src/widgets/seasonal_banner/acui_seasonal_banner.dart';
+export 'src/widgets/nook_phone/acui_nook_phone.dart';
+export 'src/widgets/villager_card/acui_villager_card.dart';
+export 'src/widgets/progress_tracker/acui_progress_tracker.dart';
+export 'src/widgets/achievement_badge/acui_achievement_badge.dart';
+
 // Utilities
 export 'src/utils/acui_animations.dart';
 export 'src/utils/acui_border_radius.dart';
