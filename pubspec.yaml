@@ -1,0 +1,28 @@
+name: animal_crossing_ui
+description: A beautiful Flutter UI component library inspired by Animal Crossing. Features 44+ custom widgets, 16+ predefined themes (character & seasonal palettes), dynamic theme builder, and true flat design. Zero Material/Cupertino dependencies.
+version: 0.4.0
+homepage: https://github.com/yourusername/animal_crossing_ui
+repository: https://github.com/yourusername/animal_crossing_ui
+issue_tracker: https://github.com/yourusername/animal_crossing_ui/issues
+documentation: https://pub.dev/documentation/animal_crossing_ui/latest/
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.0.0
+
+flutter:
+  uses-material-design: false
+  assets:
+    - lib/src/assets/icons/
+
