@@ -88,45 +88,47 @@ class ACUIMenu<T> extends StatelessWidget {
           left: position.dx,
           top: position.dy,
           child: Container(
-            constraints: const BoxConstraints(minWidth: 200),
+            constraints: const BoxConstraints(minWidth: 200, maxWidth: 300),
             decoration: BoxDecoration(
               color: theme.surfaceColor,
               borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: items.map((item) {
-                return GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop(item.value);
-                    item.onTap?.call();
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(ACUISpacing.md),
-                    child: Row(
-                      children: [
-                        if (item.leading != null) ...[
-                          item.leading!,
-                          const SizedBox(width: ACUISpacing.sm),
-                        ],
-                        Expanded(
-                          child: Text(
-                            item.label,
-                            style: ACUITextStyles.bodyMedium.copyWith(
-                              color: theme.textColor,
+            child: IntrinsicWidth(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: items.map((item) {
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.of(context).pop(item.value);
+                      item.onTap?.call();
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.all(ACUISpacing.md),
+                      child: Row(
+                        children: [
+                          if (item.leading != null) ...[
+                            item.leading!,
+                            const SizedBox(width: ACUISpacing.sm),
+                          ],
+                          Expanded(
+                            child: Text(
+                              item.label,
+                              style: ACUITextStyles.bodyMedium.copyWith(
+                                color: theme.textColor,
+                              ),
                             ),
                           ),
-                        ),
-                        if (item.trailing != null) ...[
-                          const SizedBox(width: ACUISpacing.sm),
-                          item.trailing!,
+                          if (item.trailing != null) ...[
+                            const SizedBox(width: ACUISpacing.sm),
+                            item.trailing!,
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                );
-              }).toList(),
+                  );
+                }).toList(),
+              ),
             ),
           ),
         ),
