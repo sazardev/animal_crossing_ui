@@ -43,7 +43,9 @@ class _ACUIDropdownState<T> extends State<ACUIDropdown<T>> {
 
   @override
   void dispose() {
-    _closeDropdown();
+    // Remove overlay without calling setState
+    _overlayEntry?.remove();
+    _overlayEntry = null;
     super.dispose();
   }
 
