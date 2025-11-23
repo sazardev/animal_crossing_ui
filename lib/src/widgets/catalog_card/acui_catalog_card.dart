@@ -3,8 +3,10 @@ import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// A catalog card widget with Animal Crossing style - for browsing items! 📖
+/// Flat design without gradients or shadows.
 class ACUICatalogCard extends StatelessWidget {
   const ACUICatalogCard({
     required this.name,
@@ -30,23 +32,31 @@ class ACUICatalogCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final isMobile = ACUIResponsive.isMobile(context);
+    final cardWidth = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 130.0,
+      tablet: 140.0,
+      desktop: 150.0,
+    );
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 140,
+        width: cardWidth,
         decoration: BoxDecoration(
           color: backgroundColor ?? theme.surfaceColor,
           borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             // Image/Icon area
             Stack(
               children: [
                 Container(
-                  height: 120,
+                  height: cardWidth * 0.85,
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: theme.backgroundColor,
@@ -64,10 +74,9 @@ class ACUICatalogCard extends StatelessWidget {
                           child: image,
                         )
                       : Center(
-                          child: Icon(
-                            IconData(0xe047, fontFamily: 'MaterialIcons'),
-                            size: 48,
-                            color: theme.textColor.withOpacity(0.3),
+                          child: Text(
+                            '📦',
+                            style: TextStyle(fontSize: isMobile ? 32.0 : 40.0),
                           ),
                         ),
                 ),
@@ -103,6 +112,7 @@ class ACUICatalogCard extends StatelessWidget {
               padding: const EdgeInsets.all(ACUISpacing.sm),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (category != null) ...[
                     Text(
@@ -117,10 +127,14 @@ class ACUICatalogCard extends StatelessWidget {
                   ],
                   Text(
                     name,
-                    style: ACUITextStyles.bodyMedium.copyWith(
-                      color: theme.textColor,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style:
+                        (isMobile
+                                ? ACUITextStyles.bodySmall
+                                : ACUITextStyles.bodyMedium)
+                            .copyWith(
+                              color: theme.textColor,
+                              fontWeight: FontWeight.w600,
+                            ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -133,11 +147,18 @@ class ACUICatalogCard extends StatelessWidget {
                         painter: _SimpleBellPainter(theme.primaryColor),
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        '$price',
-                        style: ACUITextStyles.bodyMedium.copyWith(
-                          color: theme.primaryColor,
-                          fontWeight: FontWeight.w700,
+                      Flexible(
+                        child: Text(
+                          '$price',
+                          style:
+                              (isMobile
+                                      ? ACUITextStyles.bodySmall
+                                      : ACUITextStyles.bodyMedium)
+                                  .copyWith(
+                                    color: theme.primaryColor,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],

@@ -4,11 +4,13 @@ import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// Weather condition types
 enum WeatherCondition { sunny, cloudy, rainy, snowy, clear }
 
 /// A weather widget with Animal Crossing style - show the island forecast! ☀️
+/// Flat design without gradients or shadows.
 class ACUIWeatherWidget extends StatelessWidget {
   const ACUIWeatherWidget({
     required this.condition,
@@ -28,9 +30,24 @@ class ACUIWeatherWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final isMobile = ACUIResponsive.isMobile(context);
+    final iconSize = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 48.0,
+      tablet: 56.0,
+      desktop: 64.0,
+    );
 
     return Container(
-      padding: const EdgeInsets.all(ACUISpacing.md),
+      constraints: BoxConstraints(
+        maxWidth: ACUIResponsive.value<double>(
+          context: context,
+          mobile: double.infinity,
+          tablet: 300.0,
+          desktop: 350.0,
+        ),
+      ),
+      padding: EdgeInsets.all(isMobile ? ACUISpacing.md : ACUISpacing.lg),
       decoration: BoxDecoration(
         color: backgroundColor ?? _getWeatherColor(theme),
         borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
@@ -39,29 +56,31 @@ class ACUIWeatherWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           // Weather icon
-          Text(_getWeatherEmoji(), style: const TextStyle(fontSize: 64)),
-          const SizedBox(height: ACUISpacing.sm),
+          Text(_getWeatherEmoji(), style: TextStyle(fontSize: iconSize)),
+          SizedBox(height: isMobile ? ACUISpacing.xs : ACUISpacing.sm),
           // Temperature
           Text(
             '$temperature°C',
-            style: ACUITextStyles.headlineLarge.copyWith(
-              color: theme.surfaceColor,
-              fontWeight: FontWeight.w700,
-            ),
+            style:
+                (isMobile
+                        ? ACUITextStyles.headlineMedium
+                        : ACUITextStyles.headlineLarge)
+                    .copyWith(
+                      color: theme.surfaceColor,
+                      fontWeight: FontWeight.w700,
+                    ),
           ),
           // Condition name
           Text(
             _getConditionName(),
-            style: ACUITextStyles.bodyLarge.copyWith(
-              color: theme.surfaceColor.withOpacity(0.9),
-            ),
+            style: ACUITextStyles.bodyLarge.copyWith(color: theme.surfaceColor),
           ),
           if (showDetails && location != null) ...[
             const SizedBox(height: ACUISpacing.xs),
             Text(
               location!,
               style: ACUITextStyles.bodySmall.copyWith(
-                color: theme.surfaceColor.withOpacity(0.8),
+                color: theme.surfaceColor.withOpacity(0.9),
               ),
             ),
           ],

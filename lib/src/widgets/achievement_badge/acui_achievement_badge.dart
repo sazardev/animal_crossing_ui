@@ -3,11 +3,13 @@ import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// Achievement badge types
 enum AchievementTier { bronze, silver, gold, platinum }
 
 /// An achievement badge widget with Animal Crossing style - earn your Nook Miles! 🏆
+/// Flat design without gradients or shadows.
 class ACUIAchievementBadge extends StatelessWidget {
   const ACUIAchievementBadge({
     required this.title,
@@ -35,11 +37,24 @@ class ACUIAchievementBadge extends StatelessWidget {
     final theme = ACUITheme.of(context);
     final tierColor = _getTierColor();
     final showProgress = progress != null && maxProgress != null;
+    final isMobile = ACUIResponsive.isMobile(context);
+    final iconSize = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 56.0,
+      tablet: 64.0,
+      desktop: 64.0,
+    );
+    final emojiSize = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 28.0,
+      tablet: 32.0,
+      desktop: 32.0,
+    );
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(ACUISpacing.md),
+        padding: EdgeInsets.all(isMobile ? ACUISpacing.sm : ACUISpacing.md),
         decoration: BoxDecoration(
           color: isUnlocked ? tierColor.withOpacity(0.1) : theme.surfaceColor,
           borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
@@ -52,8 +67,8 @@ class ACUIAchievementBadge extends StatelessWidget {
           children: [
             // Badge icon
             Container(
-              width: 64,
-              height: 64,
+              width: iconSize,
+              height: iconSize,
               decoration: BoxDecoration(
                 color: isUnlocked ? tierColor : theme.backgroundColor,
                 shape: BoxShape.circle,
@@ -61,11 +76,11 @@ class ACUIAchievementBadge extends StatelessWidget {
               child: Center(
                 child: Text(
                   isUnlocked ? _getTierEmoji() : '🔒',
-                  style: const TextStyle(fontSize: 32),
+                  style: TextStyle(fontSize: emojiSize),
                 ),
               ),
             ),
-            const SizedBox(width: ACUISpacing.md),
+            SizedBox(width: isMobile ? ACUISpacing.sm : ACUISpacing.md),
             // Info
             Expanded(
               child: Column(
@@ -78,10 +93,14 @@ class ACUIAchievementBadge extends StatelessWidget {
                       Expanded(
                         child: Text(
                           title,
-                          style: ACUITextStyles.bodyLarge.copyWith(
-                            color: theme.textColor,
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style:
+                              (isMobile
+                                      ? ACUITextStyles.bodyMedium
+                                      : ACUITextStyles.bodyLarge)
+                                  .copyWith(
+                                    color: theme.textColor,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                         ),
                       ),
                       Container(

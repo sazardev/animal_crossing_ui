@@ -3,8 +3,10 @@ import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// A message bottle widget with Animal Crossing style - wash ashore messages! 📜
+/// Flat design without gradients or shadows.
 class ACUIMessageBottle extends StatefulWidget {
   const ACUIMessageBottle({
     required this.message,
@@ -50,6 +52,13 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final isMobile = ACUIResponsive.isMobile(context);
+    final cardWidth = ACUIResponsive.value<double>(
+      context: context,
+      mobile: double.infinity,
+      tablet: 280.0,
+      desktop: 300.0,
+    );
 
     return GestureDetector(
       onTapDown: (_) => _controller.forward(),
@@ -63,8 +72,8 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
       child: ScaleTransition(
         scale: _scaleAnimation,
         child: Container(
-          width: 280,
-          padding: const EdgeInsets.all(ACUISpacing.lg),
+          constraints: BoxConstraints(maxWidth: cardWidth),
+          padding: EdgeInsets.all(isMobile ? ACUISpacing.md : ACUISpacing.lg),
           decoration: BoxDecoration(
             color: theme.surfaceColor,
             borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
@@ -76,20 +85,29 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
                   children: [
                     Row(
                       children: [
-                        Text('📜', style: const TextStyle(fontSize: 24)),
+                        Text(
+                          '📜',
+                          style: TextStyle(fontSize: isMobile ? 20.0 : 24.0),
+                        ),
                         const SizedBox(width: ACUISpacing.sm),
                         Expanded(
                           child: Text(
                             'Message in a Bottle',
-                            style: ACUITextStyles.bodyLarge.copyWith(
-                              color: theme.textColor,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style:
+                                (isMobile
+                                        ? ACUITextStyles.bodyMedium
+                                        : ACUITextStyles.bodyLarge)
+                                    .copyWith(
+                                      color: theme.textColor,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: ACUISpacing.md),
+                    SizedBox(
+                      height: isMobile ? ACUISpacing.sm : ACUISpacing.md,
+                    ),
                     Container(
                       padding: const EdgeInsets.all(ACUISpacing.md),
                       decoration: BoxDecoration(
@@ -125,25 +143,34 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Bottle icon
+                    // Bottle icon - flat circle
                     Container(
-                      width: 80,
-                      height: 80,
+                      width: isMobile ? 70.0 : 80.0,
+                      height: isMobile ? 70.0 : 80.0,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF87CEEB).withOpacity(0.3),
+                        color: theme.primaryColor.withOpacity(0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
-                        child: Text('🍾', style: const TextStyle(fontSize: 48)),
+                        child: Text(
+                          '🍾',
+                          style: TextStyle(fontSize: isMobile ? 40.0 : 48.0),
+                        ),
                       ),
                     ),
-                    const SizedBox(height: ACUISpacing.md),
+                    SizedBox(
+                      height: isMobile ? ACUISpacing.sm : ACUISpacing.md,
+                    ),
                     Text(
                       'Message Bottle',
-                      style: ACUITextStyles.bodyLarge.copyWith(
-                        color: theme.textColor,
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style:
+                          (isMobile
+                                  ? ACUITextStyles.bodyMedium
+                                  : ACUITextStyles.bodyLarge)
+                              .copyWith(
+                                color: theme.textColor,
+                                fontWeight: FontWeight.w600,
+                              ),
                     ),
                     const SizedBox(height: ACUISpacing.xs),
                     Text(

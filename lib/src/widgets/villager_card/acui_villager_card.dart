@@ -3,6 +3,7 @@ import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// Villager personality types
 enum VillagerPersonality {
@@ -17,6 +18,7 @@ enum VillagerPersonality {
 }
 
 /// A villager card widget with Animal Crossing style - meet your neighbors! 🏘️
+/// Flat design without gradients or shadows.
 class ACUIVillagerCard extends StatelessWidget {
   const ACUIVillagerCard({
     required this.name,
@@ -40,12 +42,31 @@ class ACUIVillagerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final isMobile = ACUIResponsive.isMobile(context);
+    final cardWidth = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 160.0,
+      tablet: 180.0,
+      desktop: 190.0,
+    );
+    final photoSize = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 90.0,
+      tablet: 100.0,
+      desktop: 100.0,
+    );
+    final emojiSize = ACUIResponsive.value<double>(
+      context: context,
+      mobile: 42.0,
+      tablet: 48.0,
+      desktop: 48.0,
+    );
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 180,
-        padding: const EdgeInsets.all(ACUISpacing.md),
+        width: cardWidth,
+        padding: EdgeInsets.all(isMobile ? ACUISpacing.sm : ACUISpacing.md),
         decoration: BoxDecoration(
           color: theme.surfaceColor,
           borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
@@ -58,8 +79,8 @@ class ACUIVillagerCard extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 100,
-                  height: 100,
+                  width: photoSize,
+                  height: photoSize,
                   decoration: BoxDecoration(
                     color: _getPersonalityColor().withOpacity(0.2),
                     shape: BoxShape.circle,
@@ -67,7 +88,10 @@ class ACUIVillagerCard extends StatelessWidget {
                   child:
                       photo ??
                       Center(
-                        child: Text('🦝', style: const TextStyle(fontSize: 48)),
+                        child: Text(
+                          '🦝',
+                          style: TextStyle(fontSize: emojiSize),
+                        ),
                       ),
                 ),
                 // Favorite star
@@ -89,14 +113,18 @@ class ACUIVillagerCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: ACUISpacing.sm),
+            SizedBox(height: isMobile ? ACUISpacing.xs : ACUISpacing.sm),
             // Name
             Text(
               name,
-              style: ACUITextStyles.bodyLarge.copyWith(
-                color: theme.textColor,
-                fontWeight: FontWeight.w700,
-              ),
+              style:
+                  (isMobile
+                          ? ACUITextStyles.bodyMedium
+                          : ACUITextStyles.bodyLarge)
+                      .copyWith(
+                        color: theme.textColor,
+                        fontWeight: FontWeight.w700,
+                      ),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: ACUISpacing.xxs),
@@ -128,7 +156,7 @@ class ACUIVillagerCard extends StatelessWidget {
               ),
             ],
             if (catchphrase != null) ...[
-              const SizedBox(height: ACUISpacing.sm),
+              SizedBox(height: isMobile ? ACUISpacing.xs : ACUISpacing.sm),
               Container(
                 padding: const EdgeInsets.all(ACUISpacing.sm),
                 decoration: BoxDecoration(

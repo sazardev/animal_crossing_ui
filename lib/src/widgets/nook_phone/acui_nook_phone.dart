@@ -4,6 +4,7 @@ import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_responsive.dart';
 
 /// A NookPhone app item
 class ACUINookPhoneApp {
@@ -23,6 +24,7 @@ class ACUINookPhoneApp {
 }
 
 /// A NookPhone widget with Animal Crossing style - your island phone! 📱
+/// Flat design without gradients or shadows.
 class ACUINookPhone extends StatelessWidget {
   const ACUINookPhone({
     required this.apps,
@@ -38,13 +40,25 @@ class ACUINookPhone extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final isMobile = ACUIResponsive.isMobile(context);
 
     return Container(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+      constraints: BoxConstraints(
+        maxWidth: ACUIResponsive.value<double>(
+          context: context,
+          mobile: double.infinity,
+          tablet: 350.0,
+          desktop: 380.0,
+        ),
+      ),
+      padding: EdgeInsets.all(isMobile ? ACUISpacing.md : ACUISpacing.lg),
       decoration: BoxDecoration(
         color: theme.backgroundColor,
         borderRadius: BorderRadius.circular(ACUIBorderRadius.xl),
-        border: Border.all(color: theme.textColor.withOpacity(0.1), width: 8),
+        border: Border.all(
+          color: theme.textColor.withOpacity(0.1),
+          width: isMobile ? 6.0 : 8.0,
+        ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -68,13 +82,13 @@ class ACUINookPhone extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: ACUISpacing.lg),
+          SizedBox(height: isMobile ? ACUISpacing.md : ACUISpacing.lg),
           // App grid
-          _buildAppGrid(theme),
-          const SizedBox(height: ACUISpacing.lg),
+          _buildAppGrid(theme, isMobile),
+          SizedBox(height: isMobile ? ACUISpacing.md : ACUISpacing.lg),
           // Home indicator
           Container(
-            width: 100,
+            width: isMobile ? 80.0 : 100.0,
             height: 4,
             decoration: BoxDecoration(
               color: theme.textColor.withOpacity(0.3),
@@ -86,25 +100,30 @@ class ACUINookPhone extends StatelessWidget {
     );
   }
 
-  Widget _buildAppGrid(ACUIThemeData theme) {
+  Widget _buildAppGrid(ACUIThemeData theme, bool isMobile) {
     final rows = (apps.length / columns).ceil();
 
     return Column(
       children: List.generate(rows, (rowIndex) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: rowIndex < rows - 1 ? ACUISpacing.md : 0,
+            bottom: rowIndex < rows - 1
+                ? (isMobile ? ACUISpacing.sm : ACUISpacing.md)
+                : 0,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: List.generate(columns, (colIndex) {
               final index = rowIndex * columns + colIndex;
               if (index >= apps.length) {
-                return const SizedBox(width: 64, height: 80);
+                return SizedBox(
+                  width: isMobile ? 56.0 : 64.0,
+                  height: isMobile ? 72.0 : 80.0,
+                );
               }
 
               final app = apps[index];
-              return _buildAppIcon(theme, app);
+              return _buildAppIcon(theme, app, isMobile);
             }),
           ),
         );
@@ -112,11 +131,18 @@ class ACUINookPhone extends StatelessWidget {
     );
   }
 
-  Widget _buildAppIcon(ACUIThemeData theme, ACUINookPhoneApp app) {
+  Widget _buildAppIcon(
+    ACUIThemeData theme,
+    ACUINookPhoneApp app,
+    bool isMobile,
+  ) {
+    final iconContainerSize = isMobile ? 48.0 : 56.0;
+    final iconSize = isMobile ? 28.0 : 32.0;
+
     return GestureDetector(
       onTap: () => onAppTap?.call(app),
       child: SizedBox(
-        width: 64,
+        width: isMobile ? 56.0 : 64.0,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -125,14 +151,14 @@ class ACUINookPhone extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 Container(
-                  width: 56,
-                  height: 56,
+                  width: iconContainerSize,
+                  height: iconContainerSize,
                   decoration: BoxDecoration(
                     color: app.color ?? theme.primaryColor,
                     borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
                   ),
                   child: Center(
-                    child: Text(app.icon, style: const TextStyle(fontSize: 32)),
+                    child: Text(app.icon, style: TextStyle(fontSize: iconSize)),
                   ),
                 ),
                 // Badge
