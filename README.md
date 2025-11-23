@@ -423,7 +423,7 @@ We welcome contributions! Whether it's:
 - 📝 Documentation improvements
 - 🎨 New themes or components
 
-Please open an issue or pull request on [GitHub](https://github.com/yourusername/animal_crossing_ui)!
+Please open an issue or pull request on [GitHub](https://github.com/sazardev/animal_crossing_ui)!
 
 ## 📄 License
 

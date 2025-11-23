@@ -363,4 +363,4 @@ Animal Crossing UI now truly embraces the flat, friendly design of the game seri
 - Responsive and accessible
 - Easy to customize and extend
 
-[0.1.0]: https://github.com/yourusername/animal_crossing_ui/releases/tag/v0.1.0
+[0.1.0]: https://github.com/sazardev/animal_crossing_ui/releases/tag/v0.1.0
