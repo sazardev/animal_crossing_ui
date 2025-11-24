@@ -76,6 +76,11 @@ export 'src/widgets/villager_card/acui_villager_card.dart';
 export 'src/widgets/progress_tracker/acui_progress_tracker.dart';
 export 'src/widgets/achievement_badge/acui_achievement_badge.dart';
 
+// Data Display Components
+export 'src/widgets/table/acui_table.dart';
+export 'src/widgets/table/acui_data_table.dart';
+export 'src/widgets/table/acui_table_utils.dart';
+
 // Utilities
 export 'src/utils/acui_animations.dart';
 export 'src/utils/acui_border_radius.dart';

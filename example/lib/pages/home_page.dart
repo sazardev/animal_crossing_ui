@@ -14,6 +14,7 @@ import 'layout_examples_page.dart';
 import 'ac_game_components_page.dart';
 import 'navigation_transitions_page.dart';
 import 'scaffolds_page.dart';
+import 'data_tables_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({
@@ -50,6 +51,7 @@ class _HomePageState extends State<HomePage> {
     const ACGameComponentsPage(),
     const NavigationTransitionsPage(),
     const ScaffoldsPage(),
+    const DataTablesPage(),
   ];
 
   final List<String> _pageTitles = const [
@@ -67,6 +69,7 @@ class _HomePageState extends State<HomePage> {
     'AC Game 🎮',
     'Nav & Transitions 🎬',
     'Scaffolds 🏗️',
+    'Data Tables 📊',
   ];
 
   @override
@@ -147,6 +150,10 @@ class _HomePageState extends State<HomePage> {
               ACUIBottomNavigationBarItem(
                 icon: const _IconWrapper(HugeIcons.strokeRoundedGrid),
                 label: 'Scaffolds',
+              ),
+              ACUIBottomNavigationBarItem(
+                icon: const _IconWrapper(HugeIcons.strokeRoundedTable01),
+                label: 'Tables',
               ),
             ],
           ),
