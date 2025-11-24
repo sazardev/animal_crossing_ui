@@ -119,7 +119,7 @@ class ThemesPage extends StatelessWidget {
       onTap: () => onThemeChanged(themeName),
       child: ACUICard(
         padding: const EdgeInsets.all(ACUISpacing.md),
-        color: isSelected ? theme.primaryColor.withOpacity(0.1) : null,
+        color: isSelected ? theme.primaryColor.withValues(alpha: 0.1) : null,
         borderColor: isSelected ? theme.primaryColor : theme.borderColor,
         child: SizedBox(
           width: 140,

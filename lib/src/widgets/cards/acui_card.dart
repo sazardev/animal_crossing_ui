@@ -84,7 +84,7 @@ import '../../utils/acui_border_radius.dart';
 /// **Custom colors:**
 /// ```dart
 /// ACUICard(
-///   color: ACUIColors.leafGreen.withOpacity(0.1),
+///   color: ACUIColors.leafGreen.withValues(alpha: 0.1),
 ///   borderColor: ACUIColors.leafGreen,
 ///   child: Text('Highlighted card'),
 /// )

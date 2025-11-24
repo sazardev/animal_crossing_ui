@@ -580,7 +580,7 @@ class _LeafPainter extends CustomPainter {
 
     // Draw leaf vein
     final veinPaint = Paint()
-      ..color = color.withOpacity(0.6)
+      ..color = color.withValues(alpha: 0.6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
 
@@ -631,7 +631,7 @@ class _BellPainter extends CustomPainter {
 
     // Draw shine effect
     final shinePaint = Paint()
-      ..color = color.withOpacity(0.3)
+      ..color = color.withValues(alpha: 0.3)
       ..style = PaintingStyle.fill;
 
     canvas.drawCircle(

@@ -56,7 +56,7 @@ class ACUIFruitCounter extends StatelessWidget {
           Text(
             _getFruitName(),
             style: ACUITextStyles.bodyMedium.copyWith(
-              color: theme.textColor.withOpacity(0.8),
+              color: theme.textColor.withValues(alpha: 0.8),
             ),
           ),
           // Controls

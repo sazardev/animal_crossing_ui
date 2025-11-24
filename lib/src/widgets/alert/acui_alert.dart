@@ -23,7 +23,7 @@ import '../../utils/acui_border_radius.dart';
 /// - **cancelText**: Cancel button label (optional, shows 2 buttons if provided)
 /// - **confirmColor**: Confirm button color (defaults to theme primaryColor)
 /// - **cancelColor**: Cancel button color (defaults to theme textSecondaryColor)
-/// - **Returns**: Future<bool?> - true for confirm, false for cancel, null if dismissed
+/// - **Returns**: `Future<bool?>` - true for confirm, false for cancel, null if dismissed
 ///
 /// Visual specs:
 /// - Width: 300px fixed
@@ -266,7 +266,7 @@ import '../../utils/acui_border_radius.dart';
 /// - No Material or Cupertino dependencies
 /// - Works identically on all platforms
 /// - Buttons use GestureDetector (no platform-specific styling)
-/// - Returns Future<bool?> for async handling
+/// - Returns `Future<bool?>` for async handling
 ///
 /// See also: [ACUIDialog], [showACUISnackbar], [ACUIButton]
 Future<bool?> showACUIAlert({
@@ -420,7 +420,7 @@ class ACUIAlert extends StatelessWidget {
                           vertical: ACUISpacing.sm,
                         ),
                         decoration: BoxDecoration(
-                          color: effectiveCancelColor.withOpacity(0.2),
+                          color: effectiveCancelColor.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(
                             ACUIBorderRadius.md,
                           ),

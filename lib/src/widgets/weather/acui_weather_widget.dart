@@ -80,7 +80,7 @@ class ACUIWeatherWidget extends StatelessWidget {
             Text(
               location!,
               style: ACUITextStyles.bodySmall.copyWith(
-                color: theme.surfaceColor.withOpacity(0.9),
+                color: theme.surfaceColor.withValues(alpha: 0.9),
               ),
             ),
           ],

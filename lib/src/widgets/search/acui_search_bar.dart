@@ -52,7 +52,7 @@ import '../common/acui_svg_icon.dart';
 ///
 /// // Custom styling
 /// ACUISearchBar(
-///   backgroundColor: theme.primaryColor.withOpacity(0.1),
+///   backgroundColor: theme.primaryColor.withValues(alpha: 0.1),
 ///   textColor: theme.primaryColor,
 ///   iconColor: theme.primaryColor,
 ///   placeholder: 'Find items...',
@@ -373,7 +373,7 @@ class _ACUISearchBarState extends State<ACUISearchBar> {
               focusNode: FocusNode(),
               style: ACUITextStyles.bodyMedium.copyWith(color: textColor),
               cursorColor: theme.primaryColor,
-              backgroundCursorColor: theme.primaryColor.withOpacity(0.3),
+              backgroundCursorColor: theme.primaryColor.withValues(alpha: 0.3),
               onSubmitted: widget.onSubmitted,
               textAlign: TextAlign.left,
             ),

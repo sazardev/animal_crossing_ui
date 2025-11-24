@@ -55,7 +55,7 @@ import '../../utils/acui_border_radius.dart';
 /// ACUIBellCounter(
 ///   amount: nookMiles,
 ///   color: Colors.green,
-///   backgroundColor: Colors.green.withOpacity(0.1),
+///   backgroundColor: Colors.green.withValues(alpha: 0.1),
 /// )
 ///
 /// // No animation (instant updates)
@@ -237,7 +237,7 @@ import '../../utils/acui_border_radius.dart';
 /// - AnimationController requires vsync (provided by SingleTickerProviderStateMixin)
 /// - CustomPaint used for bell icon (performant vector drawing)
 /// - No platform-specific rendering - looks identical everywhere
-/// - Tween<double> for smooth interpolation between values
+/// - `Tween<double>` for smooth interpolation between values
 /// - Number formatting uses Dart's RegExp (no platform dependencies)
 ///
 /// See also: [ACUIStarRating], [ACUICard], [AnimationController]
@@ -321,7 +321,7 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
     final theme = ACUITheme.of(context);
     final effectiveColor = widget.color ?? theme.warningColor;
     final effectiveBackgroundColor =
-        widget.backgroundColor ?? theme.surfaceColor.withOpacity(0.5);
+        widget.backgroundColor ?? theme.surfaceColor.withValues(alpha: 0.5);
 
     return Container(
       padding: widget.padding,
@@ -403,7 +403,7 @@ class _BellIconPainter extends CustomPainter {
 
     // Draw shine
     final shinePaint = Paint()
-      ..color = color.withOpacity(0.4)
+      ..color = color.withValues(alpha: 0.4)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(
       Offset(size.width * 0.55, size.height * 0.3),

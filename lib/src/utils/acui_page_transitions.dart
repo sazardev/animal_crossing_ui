@@ -260,9 +260,11 @@ class ACUIPageTransition<T> extends PageRouteBuilder<T> {
           child: Transform(
             alignment: Alignment.center,
             transform: Matrix4.identity()
-              ..translate(
+              ..translateByDouble(
                 0.0,
                 math.sin((1 - animation.value) * math.pi * 2) * 20,
+                0.0,
+                0.0,
               ),
             child: child,
           ),
@@ -374,9 +376,11 @@ class ACUIPageTransition<T> extends PageRouteBuilder<T> {
         return Transform(
           alignment: Alignment.center,
           transform: Matrix4.identity()
-            ..translate(
+            ..translateByDouble(
               math.sin((1 - animation.value) * math.pi * 4) * 30, // Rebote X
               math.cos((1 - animation.value) * math.pi * 4) * 30, // Rebote Y
+              0.0,
+              0.0,
             ),
           child: ScaleTransition(
             scale: Tween<double>(begin: 0.2, end: 1.0).animate(partyAnimation),
@@ -425,9 +429,11 @@ class ACUIPageTransition<T> extends PageRouteBuilder<T> {
         return Transform(
           alignment: Alignment.center,
           transform: Matrix4.identity()
-            ..scale(
+            ..scaleByDouble(
               1.0 + math.sin((1 - animation.value) * math.pi * 3) * 0.1,
               1.0 + math.cos((1 - animation.value) * math.pi * 3) * 0.1,
+              1.0,
+              1.0,
             ),
           child: ScaleTransition(
             scale: Tween<double>(

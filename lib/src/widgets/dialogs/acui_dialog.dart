@@ -25,7 +25,7 @@ import '../../utils/acui_border_radius.dart';
 /// - `barrierDismissible`: Allow tapping outside to close (default: true)
 /// - `barrierColor`: Overlay color (default: black at 50% opacity)
 ///
-/// **Returns:** Future<T?> that completes with the pop result
+/// **Returns:** `Future<T?>` that completes with the pop result
 ///
 /// ## Quick start
 ///
@@ -97,7 +97,7 @@ import '../../utils/acui_border_radius.dart';
 /// ```dart
 /// await showACUIDialog(
 ///   context: context,
-///   barrierColor: Colors.black.withOpacity(0.8), // Darker overlay
+///   barrierColor: Colors.black.withValues(alpha: 0.8), // Darker overlay
 ///   builder: (context) => ACUIDialog(...),
 /// );
 /// ```
@@ -245,7 +245,7 @@ class _ACUIDialogRoute<T> extends PopupRoute<T> {
 /// **Custom styling:**
 /// ```dart
 /// ACUIDialog(
-///   backgroundColor: ACUIColors.leafGreen.withOpacity(0.1),
+///   backgroundColor: ACUIColors.leafGreen.withValues(alpha: 0.1),
 ///   padding: EdgeInsets.all(32),
 ///   title: Text('Special Event'),
 ///   content: Text('A rare fish has appeared!'),

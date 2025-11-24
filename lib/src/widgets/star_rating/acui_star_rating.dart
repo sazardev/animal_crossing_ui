@@ -324,7 +324,7 @@ class ACUIStarRating extends StatelessWidget {
     final theme = ACUITheme.of(context);
     final effectiveActiveColor = activeColor ?? theme.warningColor;
     final effectiveInactiveColor =
-        inactiveColor ?? theme.textSecondaryColor.withOpacity(0.3);
+        inactiveColor ?? theme.textSecondaryColor.withValues(alpha: 0.3);
 
     return Row(
       mainAxisSize: MainAxisSize.min,

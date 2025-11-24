@@ -227,7 +227,7 @@ import '../../theme/acui_spacing.dart';
 ///       child: ACUIContainer(
 ///         padding: EdgeInsets.all(ACUISpacing.md),
 ///         backgroundColor: isSelected
-///           ? theme.primaryColor.withOpacity(0.2)
+///           ? theme.primaryColor.withValues(alpha: 0.2)
 ///           : theme.surfaceColor,
 ///         child: ACUIIcon(
 ///           icon: icon,

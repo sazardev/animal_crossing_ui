@@ -43,7 +43,7 @@ class ACUIFossilDisplay extends StatelessWidget {
               height: size - 32,
               decoration: BoxDecoration(
                 color: isDonated
-                    ? theme.successColor.withOpacity(0.1)
+                    ? theme.successColor.withValues(alpha: 0.1)
                     : theme.backgroundColor,
                 borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
               ),
@@ -57,7 +57,7 @@ class ACUIFossilDisplay extends StatelessWidget {
                           fontSize: size * 0.4,
                           color: isDonated
                               ? theme.successColor
-                              : theme.textColor.withOpacity(0.3),
+                              : theme.textColor.withValues(alpha: 0.3),
                         ),
                       ),
                   // Donated checkmark

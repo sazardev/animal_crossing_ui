@@ -259,7 +259,7 @@ class ACUIBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: bannerColor.withOpacity(0.15),
+        color: bannerColor.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -294,7 +294,7 @@ class ACUIBanner extends StatelessWidget {
                   message,
                   style: TextStyle(
                     fontSize: 14,
-                    color: themeData.textColor.withOpacity(0.8),
+                    color: themeData.textColor.withValues(alpha: 0.8),
                   ),
                 ),
               ],
@@ -313,7 +313,7 @@ class ACUIBanner extends StatelessWidget {
                 width: 24,
                 height: 24,
                 decoration: BoxDecoration(
-                  color: themeData.textColor.withOpacity(0.1),
+                  color: themeData.textColor.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -322,7 +322,7 @@ class ACUIBanner extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: themeData.textColor.withOpacity(0.6),
+                      color: themeData.textColor.withValues(alpha: 0.6),
                       height: 1.0,
                     ),
                   ),

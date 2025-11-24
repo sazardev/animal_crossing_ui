@@ -229,7 +229,7 @@ class _ACUITooltipState extends State<ACUITooltip> {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
     final effectiveBackgroundColor =
-        widget.backgroundColor ?? theme.textColor.withOpacity(0.9);
+        widget.backgroundColor ?? theme.textColor.withValues(alpha: 0.9);
     final effectiveTextColor = widget.textColor ?? theme.surfaceColor;
 
     return MouseRegion(

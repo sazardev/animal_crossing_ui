@@ -118,7 +118,7 @@ class ACUICatalogCard extends StatelessWidget {
                     Text(
                       category!,
                       style: ACUITextStyles.labelSmall.copyWith(
-                        color: theme.textColor.withOpacity(0.6),
+                        color: theme.textColor.withValues(alpha: 0.6),
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,

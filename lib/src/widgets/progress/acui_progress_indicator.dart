@@ -196,7 +196,7 @@ import '../../core/acui_app.dart';
 ///     if (isLoadingAvatar)
 ///       ACUIProgressIndicator(
 ///         size: 40,
-///         color: theme.primaryColor.withOpacity(0.5),
+///         color: theme.primaryColor.withValues(alpha: 0.5),
 ///       )
 ///     else
 ///       ACUIAvatar(
@@ -282,7 +282,7 @@ class _ACUIProgressIndicatorState extends State<ACUIProgressIndicator>
     final theme = ACUITheme.of(context);
     final effectiveColor = widget.color ?? theme.primaryColor;
     final effectiveBackgroundColor =
-        widget.backgroundColor ?? theme.borderColor.withOpacity(0.3);
+        widget.backgroundColor ?? theme.borderColor.withValues(alpha: 0.3);
 
     return SizedBox(
       width: widget.size,

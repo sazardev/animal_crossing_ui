@@ -224,7 +224,7 @@ class ACUILinearProgress extends StatelessWidget {
     final theme = ACUITheme.of(context);
     final effectiveColor = color ?? theme.primaryColor;
     final effectiveBackgroundColor =
-        backgroundColor ?? theme.borderColor.withOpacity(0.3);
+        backgroundColor ?? theme.borderColor.withValues(alpha: 0.3);
 
     return SizedBox(
       height: height,

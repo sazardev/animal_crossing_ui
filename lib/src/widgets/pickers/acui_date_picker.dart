@@ -22,7 +22,7 @@ import '../common/acui_svg_icon.dart';
 /// - **initialDate**: Initial selected date (required)
 /// - **firstDate**: Earliest selectable date (defaults to year 1900)
 /// - **lastDate**: Latest selectable date (defaults to year 2100)
-/// - **Returns**: Future<DateTime?> - selected date or null if cancelled
+/// - **Returns**: `Future<DateTime?>` - selected date or null if cancelled
 ///
 /// Visual specs:
 /// - Calendar grid: 7 columns (days), rows as needed
@@ -307,7 +307,7 @@ class _ACUIDatePickerState extends State<ACUIDatePicker> {
                   child: Container(
                     padding: const EdgeInsets.all(ACUISpacing.xs),
                     decoration: BoxDecoration(
-                      color: theme.primaryColor.withOpacity(0.1),
+                      color: theme.primaryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
                     ),
                     child: ACUISvgIcon(
@@ -328,7 +328,7 @@ class _ACUIDatePickerState extends State<ACUIDatePicker> {
                   child: Container(
                     padding: const EdgeInsets.all(ACUISpacing.xs),
                     decoration: BoxDecoration(
-                      color: theme.primaryColor.withOpacity(0.1),
+                      color: theme.primaryColor.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
                     ),
                     child: ACUISvgIcon(
@@ -457,7 +457,9 @@ class _ACUIDatePickerState extends State<ACUIDatePicker> {
             decoration: BoxDecoration(
               color: isSelected
                   ? theme.primaryColor
-                  : (isToday ? theme.primaryColor.withOpacity(0.2) : null),
+                  : (isToday
+                        ? theme.primaryColor.withValues(alpha: 0.2)
+                        : null),
               borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
             ),
             child: Center(

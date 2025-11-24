@@ -100,7 +100,7 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
                           setState(() => _selectedScaffoldIndex = index),
                       child: ACUICard(
                         color: isSelected
-                            ? theme.primaryColor.withOpacity(0.2)
+                            ? theme.primaryColor.withValues(alpha: 0.2)
                             : theme.surfaceColor,
                         borderColor: isSelected ? theme.primaryColor : null,
                         padding: const EdgeInsets.all(ACUISpacing.md),
@@ -120,7 +120,7 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
                               example['description'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: theme.textColor.withOpacity(0.7),
+                                color: theme.textColor.withValues(alpha: 0.7),
                               ),
                             ),
                           ],
@@ -434,7 +434,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           title: widget.title,
           drawer: _buildExampleDrawer(theme),
           onDrawerChanged: (isOpen) {
-            print('Drawer is ${isOpen ? 'open' : 'closed'}');
+            debugPrint('Drawer is ${isOpen ? 'open' : 'closed'}');
           },
           children: _buildDashboardContent(theme),
         );
@@ -501,7 +501,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           leading: _buildBackButton(context),
           feedLoadMoreCallback: () async {
             await Future.delayed(const Duration(seconds: 1));
-            print('Loading more...');
+            debugPrint('Loading more...');
           },
           children: _buildFeedContent(theme),
         );
@@ -625,7 +625,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: theme.primaryColor.withOpacity(0.2),
+                color: theme.primaryColor.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
               ),
               alignment: Alignment.center,
@@ -650,7 +650,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                     'Descripción del item',
                     style: TextStyle(
                       fontSize: 12,
-                      color: theme.textColor.withOpacity(0.7),
+                      color: theme.textColor.withValues(alpha: 0.7),
                     ),
                   ),
                 ],
@@ -660,7 +660,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
               '→',
               style: TextStyle(
                 fontSize: 20,
-                color: theme.textColor.withOpacity(0.5),
+                color: theme.textColor.withValues(alpha: 0.5),
               ),
             ),
           ],
@@ -701,7 +701,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
   List<Widget> _buildGalleryContent(ACUIThemeData theme) {
     return List.generate(24, (index) {
       return ACUICard(
-        color: theme.primaryColor.withOpacity(0.1),
+        color: theme.primaryColor.withValues(alpha: 0.1),
         child: Center(
           child: Text(
             ['🖼️', '🌅', '🎨', '📸', '🏞️', '🌈'][index % 6],
@@ -753,7 +753,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           constraints: const BoxConstraints(maxWidth: 300),
           child: ACUICard(
             color: isMe
-                ? theme.primaryColor.withOpacity(0.2)
+                ? theme.primaryColor.withValues(alpha: 0.2)
                 : theme.surfaceColor,
             child: Text(
               msg['text'] as String,
@@ -777,7 +777,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(
-                    color: theme.primaryColor.withOpacity(0.2),
+                    color: theme.primaryColor.withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
                   ),
                   alignment: Alignment.center,
@@ -798,7 +798,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                       'Hace ${index + 1}h',
                       style: TextStyle(
                         fontSize: 12,
-                        color: theme.textColor.withOpacity(0.6),
+                        color: theme.textColor.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -857,7 +857,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
               '→',
               style: TextStyle(
                 fontSize: 20,
-                color: theme.textColor.withOpacity(0.5),
+                color: theme.textColor.withValues(alpha: 0.5),
               ),
             ),
           ],

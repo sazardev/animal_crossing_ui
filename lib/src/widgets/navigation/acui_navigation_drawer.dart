@@ -187,7 +187,7 @@ class ACUINavigationDrawerItem extends StatelessWidget {
         margin: const EdgeInsets.only(bottom: ACUISpacing.xs),
         decoration: BoxDecoration(
           color: selected
-              ? theme.primaryColor.withOpacity(0.2)
+              ? theme.primaryColor.withValues(alpha: 0.2)
               : const Color(0x00000000),
           borderRadius: BorderRadius.circular(8),
         ),

@@ -71,7 +71,7 @@ class ACUIDrawerHeader extends StatelessWidget {
       decoration:
           decoration ??
           BoxDecoration(
-            color: theme.primaryColor.withOpacity(0.1),
+            color: theme.primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
           ),
       child: child,
@@ -177,7 +177,7 @@ class ACUIDrawer extends StatelessWidget {
         boxShadow: elevation > 0
             ? [
                 BoxShadow(
-                  color: const Color(0x00000000).withOpacity(0.1),
+                  color: const Color(0x00000000).withValues(alpha: 0.1),
                   blurRadius: elevation,
                   offset: const Offset(2, 0),
                 ),
@@ -207,7 +207,7 @@ class ACUIDrawer extends StatelessWidget {
                           ),
                           child: Container(
                             height: 1,
-                            color: theme.textColor.withOpacity(0.1),
+                            color: theme.textColor.withValues(alpha: 0.1),
                           ),
                         ),
                     ],
@@ -241,7 +241,7 @@ class ACUIDrawer extends StatelessWidget {
             child: Text(
               section.title!,
               style: ACUITextStyles.labelSmall.copyWith(
-                color: theme.textColor.withOpacity(0.6),
+                color: theme.textColor.withValues(alpha: 0.6),
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.2,
               ),
@@ -267,7 +267,7 @@ class ACUIDrawer extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: item.isSelected
-              ? theme.primaryColor.withOpacity(0.15)
+              ? theme.primaryColor.withValues(alpha: 0.15)
               : const Color(0x00000000),
           borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
         ),
@@ -297,7 +297,7 @@ class ACUIDrawer extends StatelessWidget {
                     Text(
                       item.subtitle!,
                       style: ACUITextStyles.bodySmall.copyWith(
-                        color: theme.textColor.withOpacity(0.6),
+                        color: theme.textColor.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -326,7 +326,7 @@ Future<void> showACUIDrawer({
     PageRouteBuilder(
       opaque: false,
       barrierDismissible: barrierDismissible,
-      barrierColor: barrierColor ?? const Color(0x00000000).withOpacity(0.5),
+      barrierColor: barrierColor ?? const Color(0x00000000).withValues(alpha: 0.5),
       pageBuilder: (context, animation, secondaryAnimation) {
         return _DrawerOverlay(animation: animation, child: drawer);
       },

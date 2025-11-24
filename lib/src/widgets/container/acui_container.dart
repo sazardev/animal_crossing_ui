@@ -44,7 +44,7 @@ import '../../core/acui_app.dart';
 ///
 /// // Custom color and radius
 /// ACUIContainer(
-///   color: ACUIColors.leafGreen.withOpacity(0.1),
+///   color: ACUIColors.leafGreen.withValues(alpha: 0.1),
 ///   borderRadius: BorderRadius.circular(20),
 ///   padding: EdgeInsets.all(24),
 ///   child: Text('Custom styled'),
@@ -75,7 +75,7 @@ import '../../core/acui_app.dart';
 /// **Color accent:**
 /// ```dart
 /// ACUIContainer(
-///   color: ACUIColors.skyBlue.withOpacity(0.2),
+///   color: ACUIColors.skyBlue.withValues(alpha: 0.2),
 ///   padding: EdgeInsets.all(12),
 ///   child: Row(
 ///     children: [

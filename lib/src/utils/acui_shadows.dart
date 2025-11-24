@@ -12,7 +12,7 @@ class ACUIShadows {
   /// Perfect for cards that need just a hint of depth.
   static List<BoxShadow> get sm => [
     BoxShadow(
-      color: const Color(0x00000000).withOpacity(0.03),
+      color: const Color(0x00000000).withValues(alpha: 0.03),
       blurRadius: 4,
       offset: const Offset(0, 2),
     ),
@@ -22,7 +22,7 @@ class ACUIShadows {
   /// Great for buttons and interactive elements.
   static List<BoxShadow> get md => [
     BoxShadow(
-      color: const Color(0x00000000).withOpacity(0.05),
+      color: const Color(0x00000000).withValues(alpha: 0.05),
       blurRadius: 8,
       offset: const Offset(0, 4),
     ),
@@ -32,7 +32,7 @@ class ACUIShadows {
   /// Nice for modals and overlays.
   static List<BoxShadow> get lg => [
     BoxShadow(
-      color: const Color(0x00000000).withOpacity(0.08),
+      color: const Color(0x00000000).withValues(alpha: 0.08),
       blurRadius: 16,
       offset: const Offset(0, 8),
     ),
@@ -42,7 +42,7 @@ class ACUIShadows {
   /// Use sparingly, like finding a rare fish!
   static List<BoxShadow> get xl => [
     BoxShadow(
-      color: const Color(0x00000000).withOpacity(0.12),
+      color: const Color(0x00000000).withValues(alpha: 0.12),
       blurRadius: 24,
       offset: const Offset(0, 12),
     ),
@@ -66,7 +66,7 @@ class ACUIShadows {
   }) {
     return [
       BoxShadow(
-        color: const Color(0x00000000).withOpacity(opacity),
+        color: const Color(0x00000000).withValues(alpha: opacity),
         blurRadius: blurRadius,
         offset: Offset(offsetX, offsetY),
       ),

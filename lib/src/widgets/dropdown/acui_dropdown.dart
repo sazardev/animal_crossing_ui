@@ -20,8 +20,8 @@ import '../common/acui_svg_icon.dart';
 /// ## Contract
 ///
 /// **Required:**
-/// - `value`: Currently selected value (type T?, null if nothing selected)
-/// - `items`: List of ACUIDropdownItem<T> options
+/// - `value`: Currently selected value (type `T?`, null if nothing selected)
+/// - `items`: List of `ACUIDropdownItem<T>` options
 /// - `onChanged`: Callback with selected value when changed
 ///
 /// **Optional:**
@@ -77,7 +77,7 @@ import '../common/acui_svg_icon.dart';
 ///     return ACUIDropdownItem(value: r, child: Text('$r stars'));
 ///   }).toList(),
 ///   onChanged: (val) => setState(() => _rating = val),
-///   backgroundColor: ACUIColors.leafGreen.withOpacity(0.1),
+///   backgroundColor: ACUIColors.leafGreen.withValues(alpha: 0.1),
 ///   textColor: ACUIColors.leafGreen,
 /// )
 /// ```
@@ -362,7 +362,7 @@ class _ACUIDropdownState<T> extends State<ACUIDropdown<T>> {
                 ),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? theme.primaryColor.withOpacity(0.1)
+                      ? theme.primaryColor.withValues(alpha: 0.1)
                       : const Color(0x00000000),
                 ),
                 child: DefaultTextStyle(

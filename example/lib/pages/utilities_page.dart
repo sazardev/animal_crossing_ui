@@ -54,7 +54,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
             'Powerful tools to make development easier!',
             style: TextStyle(
               fontSize: 16,
-              color: theme.textColor.withOpacity(0.7),
+              color: theme.textColor.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: ACUISpacing.xl),
@@ -81,11 +81,11 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                 const SizedBox(height: ACUISpacing.md),
                 Text(
                   'Helps your app adapt to different screen sizes!',
-                  style: TextStyle(color: theme.textColor.withOpacity(0.7)),
+                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: ACUISpacing.md),
                 ACUIContainer(
-                  color: theme.primaryColor.withOpacity(0.1),
+                  color: theme.primaryColor.withValues(alpha: 0.1),
                   padding: const EdgeInsets.all(ACUISpacing.md),
                   borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
                   child: Column(
@@ -144,7 +144,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                 const SizedBox(height: ACUISpacing.md),
                 Text(
                   'Validate forms with friendly error messages!',
-                  style: TextStyle(color: theme.textColor.withOpacity(0.7)),
+                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: ACUISpacing.md),
 
@@ -270,7 +270,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                 const SizedBox(height: ACUISpacing.md),
                 Text(
                   'Pre-built layout patterns for common scenarios!',
-                  style: TextStyle(color: theme.textColor.withOpacity(0.7)),
+                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: ACUISpacing.md),
                 Wrap(
@@ -291,7 +291,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                   style: TextStyle(
                     fontSize: 14,
                     fontStyle: FontStyle.italic,
-                    color: theme.textColor.withOpacity(0.6),
+                    color: theme.textColor.withValues(alpha: 0.6),
                   ),
                 ),
               ],
@@ -321,7 +321,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                 const SizedBox(height: ACUISpacing.md),
                 Text(
                   'Subtle shadows for when you need depth (use sparingly!)',
-                  style: TextStyle(color: theme.textColor.withOpacity(0.7)),
+                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
                 ),
                 const SizedBox(height: ACUISpacing.md),
                 Row(
@@ -446,7 +446,7 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
         vertical: ACUISpacing.xs,
       ),
       decoration: BoxDecoration(
-        color: theme.primaryColor.withOpacity(0.1),
+        color: theme.primaryColor.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
       ),
       child: Text(

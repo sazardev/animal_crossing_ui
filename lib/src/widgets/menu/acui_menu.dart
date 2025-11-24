@@ -15,13 +15,13 @@ import '../../utils/acui_border_radius.dart';
 ///
 /// ## Contract
 ///
-/// **showACUIMenu<T>()** function:
+/// `showACUIMenu<T>()` function:
 /// - **context**: BuildContext (required)
-/// - **items**: List of ACUIMenuItem<T> (required)
+/// - **items**: List of `ACUIMenuItem<T>` (required)
 /// - **position**: Offset for menu top-left corner (required)
-/// - **Returns**: Future<T?> with selected item value (null if dismissed)
+/// - **Returns**: `Future<T?>` with selected item value (null if dismissed)
 ///
-/// **ACUIMenuItem<T>** class:
+/// `ACUIMenuItem<T>` class:
 /// - **label**: Item text (required)
 /// - **value**: Value returned when selected (required)
 /// - **onTap**: Optional callback when tapped

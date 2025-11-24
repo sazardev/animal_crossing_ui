@@ -43,7 +43,7 @@ import '../../theme/acui_text_styles.dart';
 /// // Icon placeholder
 /// ACUIAvatar(
 ///   radius: 18,
-///   backgroundColor: theme.primaryColor.withOpacity(0.2),
+///   backgroundColor: theme.primaryColor.withValues(alpha: 0.2),
 ///   foregroundColor: theme.primaryColor,
 ///   child: Icon(Icons.person, size: 24),
 /// )

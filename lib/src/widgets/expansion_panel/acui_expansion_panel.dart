@@ -301,7 +301,7 @@ class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
                             widget.subtitle!,
                             style: TextStyle(
                               fontSize: 14,
-                              color: themeData.textColor.withOpacity(0.7),
+                              color: themeData.textColor.withValues(alpha: 0.7),
                             ),
                           ),
                         ],

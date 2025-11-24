@@ -62,7 +62,7 @@ class ACUIProgressTracker extends StatelessWidget {
                     vertical: ACUISpacing.xxs,
                   ),
                   decoration: BoxDecoration(
-                    color: (color ?? theme.primaryColor).withOpacity(0.2),
+                    color: (color ?? theme.primaryColor).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
                   ),
                   child: Text(

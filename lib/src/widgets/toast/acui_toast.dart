@@ -411,7 +411,7 @@ class _ACUIToastState extends State<ACUIToast>
                 width: 32,
                 height: 32,
                 decoration: BoxDecoration(
-                  color: textColor.withOpacity(0.2),
+                  color: textColor.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
                 ),
                 alignment: Alignment.center,

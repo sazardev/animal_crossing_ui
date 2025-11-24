@@ -35,7 +35,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
             '¡Drawer personalizado y transiciones divertidas entre pantallas!',
             style: TextStyle(
               fontSize: 16,
-              color: theme.textColor.withOpacity(0.7),
+              color: theme.textColor.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: ACUISpacing.xl),
@@ -104,7 +104,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Desliza desde la derecha - la transición clásica',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -144,7 +144,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Aparece suavemente con fade in/out',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -184,7 +184,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Crece desde el centro con efecto zoom',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -224,7 +224,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Gira ligeramente mientras aparece - ¡divertido!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -264,7 +264,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Sube desde abajo como un modal',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -304,7 +304,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Zoom dramático desde muy pequeño - ¡impactante!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -344,7 +344,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Combina deslizado con desvanecimiento - elegante',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -384,7 +384,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         'Se revela en círculo - ¡como descubrir nueva área!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -420,7 +420,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                   '¡Las más divertidas y creativas al estilo Animal Crossing!',
                   style: TextStyle(
                     fontSize: 14,
-                    color: theme.textColor.withOpacity(0.7),
+                    color: theme.textColor.withValues(alpha: 0.7),
                   ),
                 ),
                 const SizedBox(height: ACUISpacing.lg),
@@ -443,7 +443,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Rebote súper juguetón como saltar en la isla!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -484,7 +484,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Gira como una estrella mágica de Animal Crossing!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -525,7 +525,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Flota desde abajo rebotando como un globo!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -566,7 +566,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Cae y gira como una hoja en otoño!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -607,7 +607,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Se abre como una caja sorpresa en 3D!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -648,7 +648,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Ondula como las olas del mar en la playa!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -689,7 +689,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Zoom súper elástico con rebote giratorio!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -730,7 +730,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Gira en 3D como un carrusel mágico!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -782,7 +782,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡El rebote más exagerado! Como saltar en un trampolín',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -823,7 +823,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Rebota de lado a lado como una pelota!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -864,7 +864,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Aparece con efecto de resorte desde el centro!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -905,7 +905,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Rebota en múltiples direcciones como confeti!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -946,7 +946,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡Entra deslizándose con rebote!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -987,7 +987,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
                         '¡La escala más elástica con oscilaciones!',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),
@@ -1062,7 +1062,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
             Text(
               'Animal Crossing UI',
               style: ACUITextStyles.bodySmall.copyWith(
-                color: theme.textColor.withOpacity(0.7),
+                color: theme.textColor.withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -1175,7 +1175,7 @@ class _NavigationTransitionsPageState extends State<NavigationTransitionsPage> {
       ],
       footer: Column(
         children: [
-          Container(height: 1, color: theme.textColor.withOpacity(0.1)),
+          Container(height: 1, color: theme.textColor.withValues(alpha: 0.1)),
           const SizedBox(height: ACUISpacing.sm),
           ACUIButton(
             onPressed: () {
@@ -1235,7 +1235,7 @@ class _DemoPage extends StatelessWidget {
                       '¡Esta es una página de demostración!',
                       style: TextStyle(
                         fontSize: 16,
-                        color: const Color(0xFF000000).withOpacity(0.7),
+                        color: const Color(0xFF000000).withValues(alpha: 0.7),
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -1244,7 +1244,7 @@ class _DemoPage extends StatelessWidget {
                       'Observa cómo entró con la transición $title',
                       style: TextStyle(
                         fontSize: 14,
-                        color: const Color(0xFF000000).withOpacity(0.5),
+                        color: const Color(0xFF000000).withValues(alpha: 0.5),
                       ),
                       textAlign: TextAlign.center,
                     ),

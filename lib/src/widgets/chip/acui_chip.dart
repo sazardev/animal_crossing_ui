@@ -56,7 +56,7 @@ import '../common/acui_icon.dart';
 ///   label: Text('Active Projects'),
 ///   backgroundColor: isSelected
 ///     ? theme.primaryColor
-///     : theme.primaryColor.withOpacity(0.2),
+///     : theme.primaryColor.withValues(alpha: 0.2),
 ///   textColor: isSelected ? theme.surfaceColor : theme.textColor,
 /// )
 ///
@@ -114,7 +114,7 @@ import '../common/acui_icon.dart';
 ///   label: Text(filter),
 ///   backgroundColor: selectedFilters.contains(filter)
 ///     ? theme.primaryColor
-///     : theme.primaryColor.withOpacity(0.2),
+///     : theme.primaryColor.withValues(alpha: 0.2),
 ///   textColor: selectedFilters.contains(filter)
 ///     ? theme.surfaceColor
 ///     : theme.textColor,
@@ -307,7 +307,7 @@ class ACUIChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
     final effectiveBackgroundColor =
-        backgroundColor ?? theme.primaryColor.withOpacity(0.2);
+        backgroundColor ?? theme.primaryColor.withValues(alpha: 0.2);
     final effectiveTextColor = textColor ?? theme.textColor;
     final effectiveDeleteIconColor = deleteIconColor ?? theme.textColor;
 

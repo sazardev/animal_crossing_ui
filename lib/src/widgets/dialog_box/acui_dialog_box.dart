@@ -65,7 +65,7 @@ enum TextSpeed { slow, normal, fast }
 ///   character: 'Isabelle',
 ///   characterColor: Colors.orange,
 ///   message: 'Your island rating has improved!',
-///   backgroundColor: theme.primaryColor.withOpacity(0.1),
+///   backgroundColor: theme.primaryColor.withValues(alpha: 0.1),
 ///   textSpeed: TextSpeed.slow,
 /// )
 /// ```
@@ -401,7 +401,7 @@ class _ACUIDialogBoxState extends State<ACUIDialogBox>
         color: effectiveBackgroundColor,
         borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
         border: Border.all(
-          color: theme.primaryColor.withOpacity(0.3),
+          color: theme.primaryColor.withValues(alpha: 0.3),
           width: 2,
         ),
       ),

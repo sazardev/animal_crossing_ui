@@ -100,7 +100,7 @@ class _ACUIInventoryGridState extends State<ACUIInventoryGrid> {
     final isEmpty = item == null;
     final slotColor = isEmpty
         ? (widget.emptySlotColor ?? theme.surfaceColor)
-        : (widget.itemSlotColor ?? theme.primaryColor.withOpacity(0.1));
+        : (widget.itemSlotColor ?? theme.primaryColor.withValues(alpha: 0.1));
 
     return GestureDetector(
       onTap: () => widget.onItemTap?.call(index),

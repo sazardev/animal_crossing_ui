@@ -56,7 +56,7 @@ class ACUINookPhone extends StatelessWidget {
         color: theme.backgroundColor,
         borderRadius: BorderRadius.circular(ACUIBorderRadius.xl),
         border: Border.all(
-          color: theme.textColor.withOpacity(0.1),
+          color: theme.textColor.withValues(alpha: 0.1),
           width: isMobile ? 6.0 : 8.0,
         ),
       ),
@@ -70,7 +70,7 @@ class ACUINookPhone extends StatelessWidget {
               Text(
                 '9:41',
                 style: ACUITextStyles.bodySmall.copyWith(
-                  color: theme.textColor.withOpacity(0.6),
+                  color: theme.textColor.withValues(alpha: 0.6),
                 ),
               ),
               Row(
@@ -91,7 +91,7 @@ class ACUINookPhone extends StatelessWidget {
             width: isMobile ? 80.0 : 100.0,
             height: 4,
             decoration: BoxDecoration(
-              color: theme.textColor.withOpacity(0.3),
+              color: theme.textColor.withValues(alpha: 0.3),
               borderRadius: BorderRadius.circular(2),
             ),
           ),

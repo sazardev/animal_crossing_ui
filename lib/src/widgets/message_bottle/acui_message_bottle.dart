@@ -130,7 +130,7 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
                             Text(
                               '- ${widget.author}',
                               style: ACUITextStyles.bodySmall.copyWith(
-                                color: theme.textColor.withOpacity(0.7),
+                                color: theme.textColor.withValues(alpha: 0.7),
                                 fontStyle: FontStyle.italic,
                               ),
                             ),
@@ -148,7 +148,7 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
                       width: isMobile ? 70.0 : 80.0,
                       height: isMobile ? 70.0 : 80.0,
                       decoration: BoxDecoration(
-                        color: theme.primaryColor.withOpacity(0.1),
+                        color: theme.primaryColor.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Center(
@@ -176,7 +176,7 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
                     Text(
                       'Tap to open',
                       style: ACUITextStyles.bodySmall.copyWith(
-                        color: theme.textColor.withOpacity(0.6),
+                        color: theme.textColor.withValues(alpha: 0.6),
                       ),
                     ),
                   ],

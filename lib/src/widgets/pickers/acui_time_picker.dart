@@ -20,7 +20,7 @@ import '../common/acui_svg_icon.dart';
 /// - **context**: BuildContext (required)
 /// - **initialTime**: Initial time (required)
 /// - **use24HourFormat**: Use 24-hour vs 12-hour (defaults to false = 12-hour)
-/// - **Returns**: Future<TimeOfDay?> - selected time or null if cancelled
+/// - **Returns**: `Future<TimeOfDay?>` - selected time or null if cancelled
 ///
 /// Visual specs:
 /// - Hour and minute columns with up/down arrows
@@ -352,7 +352,7 @@ class _ACUITimePickerState extends State<ACUITimePicker> {
                         vertical: ACUISpacing.md,
                       ),
                       decoration: BoxDecoration(
-                        color: theme.primaryColor.withOpacity(0.2),
+                        color: theme.primaryColor.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(
                           ACUIBorderRadius.md,
                         ),
@@ -432,7 +432,7 @@ class _ACUITimePickerState extends State<ACUITimePicker> {
           child: Container(
             padding: const EdgeInsets.all(ACUISpacing.xs),
             decoration: BoxDecoration(
-              color: theme.primaryColor.withOpacity(0.1),
+              color: theme.primaryColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
             ),
             child: ACUISvgIcon(
@@ -448,7 +448,7 @@ class _ACUITimePickerState extends State<ACUITimePicker> {
           width: 60,
           padding: const EdgeInsets.symmetric(vertical: ACUISpacing.sm),
           decoration: BoxDecoration(
-            color: theme.primaryColor.withOpacity(0.1),
+            color: theme.primaryColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
           ),
           child: Center(
@@ -467,7 +467,7 @@ class _ACUITimePickerState extends State<ACUITimePicker> {
           child: Container(
             padding: const EdgeInsets.all(ACUISpacing.xs),
             decoration: BoxDecoration(
-              color: theme.primaryColor.withOpacity(0.1),
+              color: theme.primaryColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
             ),
             child: ACUISvgIcon(

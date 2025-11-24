@@ -82,7 +82,7 @@ class ACUIVillagerCard extends StatelessWidget {
                   width: photoSize,
                   height: photoSize,
                   decoration: BoxDecoration(
-                    color: _getPersonalityColor().withOpacity(0.2),
+                    color: _getPersonalityColor().withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
                   child:
@@ -151,7 +151,7 @@ class ACUIVillagerCard extends StatelessWidget {
               Text(
                 species!,
                 style: ACUITextStyles.bodySmall.copyWith(
-                  color: theme.textColor.withOpacity(0.7),
+                  color: theme.textColor.withValues(alpha: 0.7),
                 ),
               ),
             ],

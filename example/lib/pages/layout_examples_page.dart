@@ -96,7 +96,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w400,
-            color: theme.textColor.withOpacity(0.7),
+            color: theme.textColor.withValues(alpha: 0.7),
           ),
           textAlign: TextAlign.center,
         ),
@@ -194,7 +194,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
                 'Fresh fruits from your island!',
                 style: TextStyle(
                   fontSize: 16,
-                  color: theme.textColor.withOpacity(0.7),
+                  color: theme.textColor.withValues(alpha: 0.7),
                 ),
               ),
             ],
@@ -231,7 +231,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
                       '${fruit['price']} Bells',
                       style: TextStyle(
                         fontSize: 14,
-                        color: theme.textColor.withOpacity(0.7),
+                        color: theme.textColor.withValues(alpha: 0.7),
                       ),
                     ),
                     const SizedBox(height: ACUISpacing.sm),
@@ -509,7 +509,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
                   'Paradise Island 🏝️',
                   style: TextStyle(
                     fontSize: 16,
-                    color: ACUITheme.of(context).surfaceColor.withOpacity(0.9),
+                    color: ACUITheme.of(context).surfaceColor.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -542,7 +542,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
                                 fontSize: 14,
                                 color: ACUITheme.of(
                                   context,
-                                ).textColor.withOpacity(0.7),
+                                ).textColor.withValues(alpha: 0.7),
                               ),
                             ),
                           ],
@@ -569,7 +569,7 @@ class _LayoutExamplesPageState extends State<LayoutExamplesPage> {
                                 fontSize: 14,
                                 color: ACUITheme.of(
                                   context,
-                                ).textColor.withOpacity(0.7),
+                                ).textColor.withValues(alpha: 0.7),
                               ),
                             ),
                           ],

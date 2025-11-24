@@ -56,10 +56,10 @@ class ACUIAchievementBadge extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(isMobile ? ACUISpacing.sm : ACUISpacing.md),
         decoration: BoxDecoration(
-          color: isUnlocked ? tierColor.withOpacity(0.1) : theme.surfaceColor,
+          color: isUnlocked ? tierColor.withValues(alpha: 0.1) : theme.surfaceColor,
           borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
           border: Border.all(
-            color: isUnlocked ? tierColor : theme.textColor.withOpacity(0.2),
+            color: isUnlocked ? tierColor : theme.textColor.withValues(alpha: 0.2),
             width: 2,
           ),
         ),
@@ -129,7 +129,7 @@ class ACUIAchievementBadge extends StatelessWidget {
                   Text(
                     description,
                     style: ACUITextStyles.bodySmall.copyWith(
-                      color: theme.textColor.withOpacity(0.7),
+                      color: theme.textColor.withValues(alpha: 0.7),
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -146,7 +146,7 @@ class ACUIAchievementBadge extends StatelessWidget {
                             Text(
                               '$progress / $maxProgress',
                               style: ACUITextStyles.labelSmall.copyWith(
-                                color: theme.textColor.withOpacity(0.8),
+                                color: theme.textColor.withValues(alpha: 0.8),
                               ),
                             ),
                             if (reward != null)

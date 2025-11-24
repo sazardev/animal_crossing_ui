@@ -243,7 +243,7 @@ class ComponentsOverviewPage extends StatelessWidget {
           const SizedBox(height: ACUISpacing.xl),
 
           ACUICard(
-            color: theme.primaryColor.withOpacity(0.1),
+            color: theme.primaryColor.withValues(alpha: 0.1),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

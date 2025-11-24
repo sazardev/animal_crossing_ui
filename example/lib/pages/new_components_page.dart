@@ -131,7 +131,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                       'Seleccionado: $_selectedDropdown',
                       style: TextStyle(
                         fontSize: 14,
-                        color: theme.textColor.withOpacity(0.7),
+                        color: theme.textColor.withValues(alpha: 0.7),
                       ),
                     ),
                   ],
@@ -192,7 +192,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                             'Spinner',
                             style: TextStyle(
                               fontSize: 12,
-                              color: theme.textColor.withOpacity(0.7),
+                              color: theme.textColor.withValues(alpha: 0.7),
                             ),
                           ),
                         ],
@@ -208,7 +208,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                             'Dots',
                             style: TextStyle(
                               fontSize: 12,
-                              color: theme.textColor.withOpacity(0.7),
+                              color: theme.textColor.withValues(alpha: 0.7),
                             ),
                           ),
                         ],
@@ -224,7 +224,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                             'Leaf',
                             style: TextStyle(
                               fontSize: 12,
-                              color: theme.textColor.withOpacity(0.7),
+                              color: theme.textColor.withValues(alpha: 0.7),
                             ),
                           ),
                         ],
@@ -246,7 +246,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                         'Bouncing Bells',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -267,7 +267,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                         'Typing Animation',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -288,7 +288,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                         'Falling Letters',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                     ],
@@ -374,7 +374,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                 Expanded(
                   child: ACUIContainer(
                     padding: const EdgeInsets.all(ACUISpacing.md),
-                    color: theme.primaryColor.withOpacity(0.1),
+                    color: theme.primaryColor.withValues(alpha: 0.1),
                     child: Center(
                       child: Text(
                         'Container 1',
@@ -390,7 +390,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                 Expanded(
                   child: ACUIContainer(
                     padding: const EdgeInsets.all(ACUISpacing.md),
-                    color: theme.secondaryColor.withOpacity(0.1),
+                    color: theme.secondaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                     child: Center(
                       child: Text(
@@ -429,7 +429,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                       'Invita villagers, planta árboles, y crea el hogar perfecto.',
                       style: TextStyle(
                         fontSize: 14,
-                        color: theme.textColor.withOpacity(0.8),
+                        color: theme.textColor.withValues(alpha: 0.8),
                       ),
                     ),
                   ),
@@ -635,7 +635,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                         'Los toasts se pueden mostrar uno tras otro',
                         style: TextStyle(
                           fontSize: 12,
-                          color: theme.textColor.withOpacity(0.7),
+                          color: theme.textColor.withValues(alpha: 0.7),
                         ),
                       ),
                       const SizedBox(height: ACUISpacing.md),

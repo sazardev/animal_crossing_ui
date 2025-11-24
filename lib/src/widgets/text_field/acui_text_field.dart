@@ -120,7 +120,7 @@ import '../../utils/acui_border_radius.dart';
 /// ```dart
 /// ACUITextField(
 ///   placeholder: 'Custom colors',
-///   backgroundColor: ACUIColors.leafGreen.withOpacity(0.1),
+///   backgroundColor: ACUIColors.leafGreen.withValues(alpha: 0.1),
 ///   textColor: ACUIColors.accentRed,
 ///   placeholderColor: ACUIColors.textGray,
 ///   textStyle: ACUITextStyles.bodyLarge,
@@ -377,16 +377,16 @@ class _ACUITextFieldState extends State<ACUITextField> {
 
     // Background color transitions based on interaction state
     final effectiveBackgroundColor = _isFocused
-        ? theme.primaryColor.withOpacity(
-            0.12,
+        ? theme.primaryColor.withValues(
+            alpha: 0.12,
           ) // Stronger highlight when focused
         : _isHovered
-        ? theme.primaryColor.withOpacity(0.06) // Subtle hover effect
-        : theme.surfaceColor.withOpacity(0.8); // Normal state
+        ? theme.primaryColor.withValues(alpha: 0.06) // Subtle hover effect
+        : theme.surfaceColor.withValues(alpha: 0.8); // Normal state
 
     final effectiveTextColor = widget.textColor ?? theme.textColor;
     final effectivePlaceholderColor =
-        widget.placeholderColor ?? theme.textColor.withOpacity(0.4);
+        widget.placeholderColor ?? theme.textColor.withValues(alpha: 0.4);
 
     final textStyle = widget.textStyle ?? ACUITextStyles.bodyMedium;
     final placeholderStyle =
@@ -426,7 +426,9 @@ class _ACUITextFieldState extends State<ACUITextField> {
                 focusNode: _focusNode,
                 style: textStyle.copyWith(color: effectiveTextColor),
                 cursorColor: theme.primaryColor,
-                backgroundCursorColor: theme.primaryColor.withOpacity(0.3),
+                backgroundCursorColor: theme.primaryColor.withValues(
+                  alpha: 0.3,
+                ),
                 onChanged: widget.onChanged,
                 onSubmitted: widget.onSubmitted,
                 obscureText: widget.obscureText,

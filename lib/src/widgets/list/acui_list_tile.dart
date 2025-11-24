@@ -56,7 +56,7 @@ import '../../theme/acui_text_styles.dart';
 ///
 /// // With background color
 /// ACUIListTile(
-///   backgroundColor: theme.primaryColor.withOpacity(0.1),
+///   backgroundColor: theme.primaryColor.withValues(alpha: 0.1),
 ///   leading: Icon(Icons.star, color: theme.primaryColor),
 ///   title: Text('Featured Item'),
 ///   subtitle: Text('Limited time offer'),
@@ -101,7 +101,7 @@ import '../../theme/acui_text_styles.dart';
 /// ```dart
 /// AnimatedContainer(
 ///   duration: Duration(milliseconds: 150),
-///   color: isPressed ? theme.primaryColor.withOpacity(0.1) : null,
+///   color: isPressed ? theme.primaryColor.withValues(alpha: 0.1) : null,
 ///   child: ACUIListTile(...),
 /// )
 /// ```
@@ -186,7 +186,7 @@ import '../../theme/acui_text_styles.dart';
 ///
 ///     return ACUIListTile(
 ///       backgroundColor: isSelected
-///         ? theme.primaryColor.withOpacity(0.1)
+///         ? theme.primaryColor.withValues(alpha: 0.1)
 ///         : null,
 ///       leading: Icon(
 ///         option.icon,

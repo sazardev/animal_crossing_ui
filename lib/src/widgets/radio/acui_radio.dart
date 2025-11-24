@@ -495,7 +495,7 @@ class ACUIRadioListTile<T> extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 14.0,
                         fontWeight: FontWeight.w400,
-                        color: theme.textColor.withOpacity(0.7),
+                        color: theme.textColor.withValues(alpha: 0.7),
                       ),
                       child: subtitle!,
                     ),

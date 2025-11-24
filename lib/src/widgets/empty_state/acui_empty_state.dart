@@ -265,7 +265,7 @@ class ACUIEmptyState extends StatelessWidget {
               message,
               style: TextStyle(
                 fontSize: 16,
-                color: theme.textColor.withOpacity(0.7),
+                color: theme.textColor.withValues(alpha: 0.7),
               ),
               textAlign: TextAlign.center,
             ),
