@@ -43,11 +43,9 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
-/example/*
-/example/
-/example/*
-/example/linux
-/example/macos
-/example/windows
-/example/build
-/example/.dart_tool
+/example/build/
+/example/linux/
+/example/macos/
+/example/windows/
+/example/web/
+/example/android/

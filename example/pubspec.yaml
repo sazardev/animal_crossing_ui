@@ -1,0 +1,21 @@
+name: animal_crossing_ui_example
+description: Example app demonstrating Animal Crossing UI components
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  animal_crossing_ui:
+    path: ../
+  google_fonts: ^6.1.0
+  hugeicons: ^0.0.7
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: false
