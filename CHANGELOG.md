@@ -5,49 +5,136 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.0] - 2025-11-23
 
-### Enhanced - ACUILoadingSpinner 🎮✨
-- **6 Loading Animation Styles**: Multiple Animal Crossing-inspired loading animations!
-  - `spinner`: Classic rotating arc (original)
-  - `dots`: Three bouncing dots (thinking animation)
-  - `typing`: Typewriter text effect with blinking cursor
-  - `fallingLetters`: Letters falling like autumn leaves
-  - `leaf`: Pulsing leaf icon with rotation
-  - `bells`: Bouncing bells (currency animation)
-- **Text Support**: Add custom loading messages for `typing` and `fallingLetters` styles
-- **Smooth Animations**: Each style has unique timing and easing
-- **Theme Integration**: All styles respect theme colors
-- **Examples Updated**: Comprehensive showcase in Misc page
+### Added
 
-### Added - Complete Animal Crossing Game Components Collection 🎮✨
-All 15 game-inspired components are now fully implemented!
+#### Comprehensive Documentation
+- Complete API documentation for all 60+ components
+- Detailed usage examples and common patterns for every widget
+- Developer tips including performance, accessibility, and best practices
+- Real-world code samples demonstrating composition and integration
+- Platform-specific notes and considerations
 
-#### Currency & Economy 💰
-- **ACUIBellCounter**: Animated currency counter with bell icon
-  - Count-up animation from 0 to amount
-  - Custom painted bell icon
-  - Formatted numbers with commas
-  - Configurable duration and colors
+#### New Core Components
+- **ACUIAlert**: Confirmation dialogs with async result handling
+- **ACUIToast**: Colored notifications with global controller (success/error/warning/info types)
+- **ACUISearchBar**: Search input with controller, clear button, and submit handling
+- **ACUIMenu**: Popup context menus with positioning and generic return types
+- **ACUISnackbar**: Bottom notifications with actions and auto-dismiss
+- **ACUIDatePicker**: Calendar date selection with range constraints
+- **ACUITimePicker**: Time selection with 12/24 hour format support
+- **ACUINavigationDrawer**: Alternative side navigation with header/footer support
 
-#### Dialog & Communication 💬
-- **ACUIDialogBox**: Character dialog with typing animation
-  - Text types out character by character
-  - Three speed options: slow, normal, fast
-  - Blinking cursor during typing
-  - Optional character name display
-  - Completion callback
+#### Layout & Display Components
+- **ACUIListView** + **ACUIListViewBuilder**: Scrollable lists with automatic spacing
+- **ACUIGridView** + **ACUIGridViewBuilder**: Responsive grid layouts with builder pattern
+- **ACUITabBar** + **ACUITabView**: Segmented control tabs with state preservation
+- **ACUIBanner**: Notification banners with semantic colors (info/warning/success/error)
+- **ACUIEmptyState**: No content placeholders with icon, message, and action button
+- **ACUILinearProgress**: Horizontal progress bars (determinate/indeterminate)
+- **ACUIProgressIndicator**: Circular progress spinners with CustomPaint
+- **ACUIIcon**: Icon rendering without Material dependencies
 
-#### Rating & Progress ⭐
-- **ACUIStarRating**: Island rating system with stars
-  - Custom painted stars with fill animation
-  - Half-star support
-  - Interactive rating selection
-  - Configurable star count and size
-- **ACUIProgressTracker** 📊: Track collections and achievements
-  - Progress bar with count display
-  - Percentage badge
-  - Custom icon support
+#### Enhanced Components
+- **ACUILoadingSpinner**: Six animation styles (spinner, dots, typing, fallingLetters, leaf, bells)
+- **ACUIBellCounter**: Currency display with count-up animation
+- **ACUIStarRating**: Interactive ratings with half-star support
+- **ACUIDialogBox**: Character dialogs with typing animation and speed control
+
+#### Animal Crossing Game Components Collection (15 specialized widgets)
+- **ACUIInventoryGrid**: Pocket-style item management
+- **ACUICatalogCard**: Item browsing with price and ownership status
+- **ACUIReactionWheel**: Circular emoji picker
+- **ACUIWeatherWidget**: Weather condition display
+- **ACUIFossilDisplay**: Museum collection tracker
+- **ACUIFruitCounter**: Harvest counting with CustomPaint fruit icons
+- **ACUIMessageBottle**: Expandable collectible messages
+- **ACUISeasonalBanner**: Event and season announcements
+- **ACUINookPhone**: App launcher grid interface
+- **ACUIVillagerCard**: Character profile cards with personality types
+- **ACUIAchievementBadge**: Reward badges with tier levels
+- **ACUIProgressTracker**: Collection progress with percentage display
+
+### Improved
+
+#### Theme System
+- All 16+ predefined themes now include comprehensive documentation
+- Character themes: Isabelle, Tom Nook, K.K., Celeste, Timmy, Kicks, Blathers, Sable
+- Seasonal themes: Spring, Summer, Autumn, Winter
+- Special themes: Nook Miles, Nook Shopping, Classic, Pastel Dream
+- Full light/dark mode support across all themes
+- Custom theme builder with complete color specification
+
+#### Developer Experience
+- ACUIResponsive utility with mobile/tablet/desktop breakpoints
+- ACUIValidators for email, password, phone, and URL validation
+- ACUILayouts presets for forms, grids, and card lists
+- ACUIPageTransition with 8 animation types
+- ACUIShadows for optional depth effects
+- ACUIAnimations helper utilities
+
+### Documentation
+- Professional README with no emojis
+- Complete component reference with categorization
+- Installation and quick start guide
+- Best practices and usage patterns
+- Migration guides between versions
+- Comprehensive example app showcasing all features
+
+### Fixed
+- Improved text rendering across all components
+- Enhanced animation performance in loading spinners
+- Better state management in interactive components
+- Consistent spacing and padding throughout library
+
+## [0.3.0] - 2025-11-15
+
+### Added
+- ACUIRadio and ACUIRadioListTile for single-choice selections
+- ACUIDropdown for selection menus
+- ACUISection for labeled content organization
+- ACUIContainer as lightweight styled wrapper
+- ACUIExpansionPanel for collapsible sections
+- ACUIDivider and ACUIVerticalDivider for visual separation
+
+### Changed
+- Updated ACUILoadingSpinner with multiple animation styles
+- Enhanced dialog APIs with showACUI* helper functions
+
+## [0.2.0] - 2025-11-01
+
+### Added
+- ACUICheckbox with animation support
+- ACUISwitch with slide transitions
+- ACUISlider for continuous value selection
+- ACUIChip for tags and filters
+- ACUIBadge for notifications
+- ACUIAvatar for profile pictures
+- ACUIListTile for structured list items
+- ACUITooltip for hover information
+
+### Improved
+- Better theme color consistency
+- Enhanced responsive breakpoints
+- Optimized widget performance
+
+## [0.1.0] - 2025-10-15
+
+### Initial Release
+- Core components: ACUIApp, ACUIButton, ACUICard, ACUITextField
+- Navigation: ACUIScaffold, ACUIAppBar, ACUIDrawer, ACUIBottomNavigationBar
+- Dialogs: ACUIDialog with showACUIDialog helper
+- Theme system with 16+ predefined themes
+- Light/dark mode support
+- Responsive utilities
+- Flutter 3.0+ compatibility
+- Zero Material/Cupertino dependencies
+
+[0.4.0]: https://github.com/sazardev/animal_crossing_ui/releases/tag/v0.4.0
+[0.3.0]: https://github.com/sazardev/animal_crossing_ui/releases/tag/v0.3.0
+[0.2.0]: https://github.com/sazardev/animal_crossing_ui/releases/tag/v0.2.0
+[0.1.0]: https://github.com/sazardev/animal_crossing_ui/releases/tag/v0.1.0
   - Theme-aware colors
 
 #### Inventory & Items 🎒
