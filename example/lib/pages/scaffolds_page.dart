@@ -517,6 +517,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
   }
 
   Widget _buildBackButton(BuildContext context) {
+    // ACUIAppBar applies DefaultTextStyle with contrast color automatically
     return GestureDetector(
       onTap: () => Navigator.of(context).pop(),
       child: Container(
@@ -655,7 +656,13 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                 ],
               ),
             ),
-            const Text('→', style: TextStyle(fontSize: 20)),
+            Text(
+              '→',
+              style: TextStyle(
+                fontSize: 20,
+                color: theme.textColor.withOpacity(0.5),
+              ),
+            ),
           ],
         ),
       );
@@ -846,7 +853,13 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
             Expanded(
               child: Text(title, style: TextStyle(color: theme.textColor)),
             ),
-            const Text('→', style: TextStyle(fontSize: 20)),
+            Text(
+              '→',
+              style: TextStyle(
+                fontSize: 20,
+                color: theme.textColor.withOpacity(0.5),
+              ),
+            ),
           ],
         ),
       ),

@@ -262,36 +262,41 @@ class ACUIAppBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
     final effectiveBackgroundColor = backgroundColor ?? theme.primaryColor;
+    // Use surface color for text/icons on primary background for proper contrast
+    final contrastColor = theme.surfaceColor;
 
     return Container(
       height: height,
       padding: padding,
       decoration: BoxDecoration(color: effectiveBackgroundColor),
-      child: Row(
-        children: [
-          if (leading != null) ...[
-            leading!,
-            const SizedBox(width: ACUISpacing.sm),
-          ],
-          if (title != null)
-            Expanded(
-              child: DefaultTextStyle(
-                style: ACUITextStyles.headlineSmall.copyWith(
-                  color: theme.surfaceColor,
+      child: DefaultTextStyle(
+        style: ACUITextStyles.bodyMedium.copyWith(color: contrastColor),
+        child: Row(
+          children: [
+            if (leading != null) ...[
+              leading!,
+              const SizedBox(width: ACUISpacing.sm),
+            ],
+            if (title != null)
+              Expanded(
+                child: DefaultTextStyle(
+                  style: ACUITextStyles.headlineSmall.copyWith(
+                    color: contrastColor,
+                  ),
+                  child: title!,
                 ),
-                child: title!,
               ),
-            ),
-          if (actions.isNotEmpty) ...[
-            const SizedBox(width: ACUISpacing.sm),
-            ...actions.map(
-              (action) => Padding(
-                padding: const EdgeInsets.only(left: ACUISpacing.xs),
-                child: action,
+            if (actions.isNotEmpty) ...[
+              const SizedBox(width: ACUISpacing.sm),
+              ...actions.map(
+                (action) => Padding(
+                  padding: const EdgeInsets.only(left: ACUISpacing.xs),
+                  child: action,
+                ),
               ),
-            ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
 import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_responsive.dart';
 import '../app_bar/acui_app_bar.dart';
@@ -466,6 +465,8 @@ class _ACUIScaffoldState extends State<ACUIScaffold> {
   Widget _buildAppBar(BuildContext context, ACUIThemeData theme) {
     if (widget.appBar != null) return widget.appBar!;
 
+    // Use primary color for app bar background (following ACUI philosophy)
+    // ACUIAppBar automatically applies contrast color to child text widgets
     return ACUIAppBar(
       leading:
           widget.leading ??
@@ -481,16 +482,9 @@ class _ACUIScaffoldState extends State<ACUIScaffold> {
                   ),
                 )
               : null),
-      title: widget.title != null
-          ? Text(
-              widget.title!,
-              style: ACUITextStyles.headlineSmall.copyWith(
-                color: theme.textColor,
-              ),
-            )
-          : null,
+      title: widget.title != null ? Text(widget.title!) : null,
       actions: widget.actions,
-      backgroundColor: theme.surfaceColor,
+      backgroundColor: theme.primaryColor,
     );
   }
 
