@@ -44,8 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /example/build/
-/example/linux/
 /example/macos/
 /example/windows/
-/example/web/
 /example/android/
