@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 API Documentation
+    url: https://pub.dev/documentation/animal_crossing_ui/latest/
+    about: Check the API reference for widgets, themes, and utilities.
+  - name: 🎨 Design Philosophy
+    url: https://github.com/sazardev/animal_crossing_ui/blob/master/PHILOSOPHY.md
+    about: Learn the design principles and tokens behind Animal Crossing UI.
+  - name: 💬 GitHub Discussions
+    url: https://github.com/sazardev/animal_crossing_ui/discussions
+    about: Ask questions, share ideas, and show what you're building.
+  - name: 🔐 Report a Vulnerability
+    url: https://github.com/sazardev/animal_crossing_ui/security/advisories/new
+    about: Report security issues privately. Please do not open public issues for vulnerabilities.

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 class DialogsPage extends StatelessWidget {
   const DialogsPage({super.key});
@@ -8,157 +9,133 @@ class DialogsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
+      maxWidth: 840,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Dialogs',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIButton(
-            onPressed: () {
-              showACUIDialog(
-                context: context,
-                builder: (context) => ACUIDialog(
-                  title: const Text('Simple Dialog'),
-                  content: const Text(
-                    'This is a simple dialog with a message.',
-                  ),
-                  actions: [
-                    ACUIButton(
-                      variant: ACUIButtonVariant.text,
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: const Text('Close'),
-                    ),
-                  ],
-                ),
-              );
-            },
-            child: const Text('Show Dialog'),
+          const DemoPageHeader(
+            title: 'Dialogs & Overlays',
+            subtitle: 'Dialogs, alerts, snackbars and tooltips.',
           ),
           const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            onPressed: () async {
-              final result = await showACUIAlert(
-                context: context,
-                title: 'Confirm Action',
-                message: 'Are you sure you want to continue?',
-                confirmText: 'Yes',
-                cancelText: 'No',
-              );
-              if (context.mounted) {
-                showACUISnackbar(
-                  context: context,
-                  message: result == true ? 'Confirmed!' : 'Cancelled',
-                );
-              }
-            },
-            child: const Text('Show Alert'),
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Snackbars',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+          ACUISection(
+            title: 'Dialogs',
+            description: 'Modal dialog and confirmation alert helpers.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              children: [
+                ACUIButton(
+                  onPressed: () {
+                    showACUIDialog<void>(
+                      context: context,
+                      builder: (context) => ACUIDialog(
+                        title: const Text('Simple Dialog'),
+                        content: const Text(
+                          'This is a simple dialog with a message.',
+                        ),
+                        actions: [
+                          ACUIButton(
+                            variant: ACUIButtonVariant.text,
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  child: const Text('Show Dialog'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () async {
+                    final result = await showACUIAlert(
+                      context: context,
+                      title: 'Confirm Action',
+                      message: 'Are you sure you want to continue?',
+                      confirmText: 'Yes',
+                      cancelText: 'No',
+                    );
+                    if (context.mounted) {
+                      showACUISnackbar(
+                        context: context,
+                        message: result == true ? 'Confirmed!' : 'Cancelled',
+                      );
+                    }
+                  },
+                  child: const Text('Show Alert'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIButton(
-            onPressed: () {
-              showACUISnackbar(
-                context: context,
-                message: 'This is a snackbar message!',
-              );
-            },
-            child: const Text('Show Snackbar'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            variant: ACUIButtonVariant.secondary,
-            onPressed: () {
-              showACUISnackbar(
-                context: context,
-                message: 'Success message',
-                backgroundColor: theme.successColor,
-              );
-            },
-            child: const Text('Success Snackbar'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            variant: ACUIButtonVariant.secondary,
-            onPressed: () {
-              showACUISnackbar(
-                context: context,
-                message: 'Error occurred!',
-                backgroundColor: theme.errorColor,
-              );
-            },
-            child: const Text('Error Snackbar'),
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Tooltips',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+          ACUISection(
+            title: 'Snackbars',
+            description: 'Transient messages with theme colors.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              children: [
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () {
+                    showACUISnackbar(
+                      context: context,
+                      message: 'This is a snackbar message!',
+                    );
+                  },
+                  child: const Text('Show Snackbar'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () {
+                    showACUISnackbar(
+                      context: context,
+                      message: 'Success message',
+                      backgroundColor: theme.successColor,
+                    );
+                  },
+                  child: const Text('Success Snackbar'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () {
+                    showACUISnackbar(
+                      context: context,
+                      message: 'Error occurred!',
+                      backgroundColor: theme.errorColor,
+                    );
+                  },
+                  child: const Text('Error Snackbar'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: ACUISpacing.md),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              ACUITooltip(
-                message: 'This is a tooltip!',
-                child: Container(
-                  padding: const EdgeInsets.all(ACUISpacing.md),
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor,
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                  ),
-                  child: Text(
-                    'Hover me',
-                    style: ACUITextStyles.bodyMedium.copyWith(
-                      color: theme.surfaceColor,
-                    ),
+          ACUISection(
+            title: 'Tooltips',
+            description: 'Hover or focus a button to reveal its tooltip.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              children: [
+                ACUITooltip(
+                  message: 'This is a tooltip!',
+                  child: ACUIButton(
+                    variant: ACUIButtonVariant.secondary,
+                    onPressed: () {},
+                    child: const Text('Hover me'),
                   ),
                 ),
-              ),
-              ACUITooltip(
-                message: 'Another tooltip',
-                child: Container(
-                  padding: const EdgeInsets.all(ACUISpacing.md),
-                  decoration: BoxDecoration(
-                    color: ACUIColors.cherryBlossom,
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                  ),
-                  child: Text(
-                    'Or me',
-                    style: ACUITextStyles.bodyMedium.copyWith(
-                      color: theme.surfaceColor,
-                    ),
+                ACUITooltip(
+                  message: 'Another tooltip',
+                  child: ACUIButton(
+                    variant: ACUIButtonVariant.secondary,
+                    onPressed: () {},
+                    child: const Text('Or me'),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

@@ -1,199 +1,27 @@
-import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
-import '../../utils/acui_border_radius.dart';
+import 'dart:async';
+import 'dart:math' as math;
 
-/// Hover tooltips for helpful hints, like examining museum exhibits.
+import 'package:flutter/widgets.dart';
+
+import '../../core/acui_app.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
+import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_painters.dart';
+import '../../utils/acui_shadows.dart';
+
+part 'parts/tooltip_bubble.dart';
+part 'parts/tooltip_placement.dart';
+
+/// Tooltip placement relative to the child.
+enum ACUITooltipPlacement { top, bottom, left, right }
+
+/// Animal Island tooltip bubble.
 ///
-/// ## What it does
-///
-/// Shows a small text tooltip when user hovers over child widget. Uses MouseRegion
-/// for hover detection (desktop/web). Tooltip appears centered below the child
-/// with configurable colors and delay.
-///
-/// ## Contract
-///
-/// - **message**: Tooltip text to display (required)
-/// - **child**: Widget to attach tooltip to (required)
-/// - **backgroundColor**: Tooltip background (defaults to text color at 90% opacity)
-/// - **textColor**: Tooltip text color (defaults to theme surface color)
-/// - **waitDuration**: Delay before showing tooltip (defaults to 500ms)
-///
-/// Visual specs:
-/// - Positioned 8px below child, horizontally centered
-/// - Padding: sm horizontal, xxs vertical
-/// - Border radius: ACUIBorderRadius.sm
-/// - Text style: labelSmall
-/// - Shows/hides instantly on hover (no fade animation)
-///
-/// ## Quick start
-///
-/// ```dart
-/// // Basic tooltip
-/// ACUITooltip(
-///   message: 'Click to save',
-///   child: ACUIButton(
-///     label: 'Save',
-///     onPressed: () {},
-///   ),
-/// )
-///
-/// // Icon with help text
-/// ACUITooltip(
-///   message: 'View user profile',
-///   child: IconButton(
-///     icon: Icon(Icons.person),
-///     onPressed: () {},
-///   ),
-/// )
-///
-/// // Custom colors
-/// ACUITooltip(
-///   message: 'Delete permanently',
-///   backgroundColor: theme.errorColor,
-///   textColor: Colors.white,
-///   child: Icon(Icons.delete, color: theme.errorColor),
-/// )
-///
-/// // Longer wait time
-/// ACUITooltip(
-///   message: 'This is a detailed explanation',
-///   waitDuration: Duration(milliseconds: 1000),
-///   child: Icon(Icons.info_outline),
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Desktop/web only**: MouseRegion only triggers on platforms with mouse input.
-/// Tooltips won't show on touch-only mobile devices. For mobile, consider using
-/// long-press gestures or info buttons instead.
-///
-/// **Accessibility**: Tooltips are visual only. Ensure critical information is
-/// available through other means:
-/// ```dart
-/// Semantics(
-///   label: 'Save button. Saves current changes',
-///   child: ACUITooltip(
-///     message: 'Save',
-///     child: IconButton(...),
-///   ),
-/// )
-/// ```
-///
-/// **Performance**: Tooltip uses Stack with Clip.none and setState on hover.
-/// Efficient for individual tooltips but avoid wrapping every element in lists.
-///
-/// **Overflow**: Tooltip doesn't check viewport bounds. For edge cases, it may
-/// render off-screen. Consider positioning logic for complex layouts.
-///
-/// **waitDuration**: Currently defined but not implemented in the code. Tooltip
-/// shows immediately on hover. To add delay, wrap show/hide in Future.delayed:
-/// ```dart
-/// Timer? _timer;
-/// void _showTooltip() {
-///   _timer = Timer(widget.waitDuration, () {
-///     setState(() => _isVisible = true);
-///   });
-/// }
-/// void _hideTooltip() {
-///   _timer?.cancel();
-///   setState(() => _isVisible = false);
-/// }
-/// ```
-///
-/// ## Common patterns
-///
-/// **Icon button tooltips**:
-/// ```dart
-/// Row(
-///   children: [
-///     ACUITooltip(
-///       message: 'Edit',
-///       child: IconButton(
-///         icon: Icon(Icons.edit),
-///         onPressed: () {},
-///       ),
-///     ),
-///     ACUITooltip(
-///       message: 'Delete',
-///       child: IconButton(
-///         icon: Icon(Icons.delete),
-///         onPressed: () {},
-///       ),
-///     ),
-///     ACUITooltip(
-///       message: 'Share',
-///       child: IconButton(
-///         icon: Icon(Icons.share),
-///         onPressed: () {},
-///       ),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Status indicators**:
-/// ```dart
-/// ACUITooltip(
-///   message: user.isOnline
-///     ? 'Online - Active now'
-///     : 'Offline - Last seen ${formatDate(user.lastSeen)}',
-///   child: ACUIBadge(
-///     badgeColor: user.isOnline ? Colors.green : Colors.grey,
-///     child: ACUIAvatar(image: NetworkImage(user.avatarUrl)),
-///   ),
-/// )
-/// ```
-///
-/// **Form field help**:
-/// ```dart
-/// Row(
-///   children: [
-///     Expanded(
-///       child: ACUITextField(
-///         placeholder: 'Username',
-///       ),
-///     ),
-///     SizedBox(width: ACUISpacing.sm),
-///     ACUITooltip(
-///       message: 'Username must be 3-20 characters',
-///       child: Icon(Icons.help_outline, size: 20),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Truncated text**:
-/// ```dart
-/// ACUITooltip(
-///   message: item.fullDescription,
-///   child: Text(
-///     item.fullDescription,
-///     maxLines: 1,
-///     overflow: TextOverflow.ellipsis,
-///   ),
-/// )
-/// ```
-///
-/// ## Composition
-///
-/// Works great with:
-/// - **IconButton**: Tooltips on action icons
-/// - **ACUIBadge**: Explain notification counts or statuses
-/// - **ACUIAvatar**: Show user info on hover
-/// - **Truncated Text**: Full text on hover
-///
-/// ## Platform notes
-///
-/// - **Desktop/Web**: Tooltips work perfectly with mouse hover
-/// - **Mobile/Tablet**: No hover support - tooltips never show
-/// - **Alternative for mobile**: Use LongPressGestureDetector or ACUIDialog
-/// - Stack with Clip.none allows tooltip to overflow parent bounds
-/// - No fade animation - appears/disappears instantly
-///
-/// See also: [ACUIDialog], [MouseRegion], [GestureDetector]
+/// Renders a cream bubble with 16px corners, a 2px warm border, soft elevation
+/// shadow and matching arrow. Set [island] for the organic blob variant.
+/// Appears after [waitDuration] on hover and renders in the overlay.
 class ACUITooltip extends StatefulWidget {
   const ACUITooltip({
     required this.message,
@@ -201,6 +29,10 @@ class ACUITooltip extends StatefulWidget {
     this.backgroundColor,
     this.textColor,
     this.waitDuration = const Duration(milliseconds: 500),
+    this.placement = ACUITooltipPlacement.top,
+    this.bordered = true,
+    this.island = false,
+    this.maxWidth = 240,
     super.key,
   });
 
@@ -209,61 +41,132 @@ class ACUITooltip extends StatefulWidget {
   final Color? backgroundColor;
   final Color? textColor;
   final Duration waitDuration;
+  final ACUITooltipPlacement placement;
+  final bool bordered;
+  final bool island;
+  final double maxWidth;
 
   @override
   State<ACUITooltip> createState() => _ACUITooltipState();
 }
 
-class _ACUITooltipState extends State<ACUITooltip> {
-  bool _isVisible = false;
+class _ACUITooltipState extends State<ACUITooltip>
+    with SingleTickerProviderStateMixin {
+  final LayerLink _link = LayerLink();
+  final OverlayPortalController _portal = OverlayPortalController();
+  late final AnimationController _animation = AnimationController(
+    vsync: this,
+    duration: ACUIAnimations.normal,
+  );
+  Timer? _showTimer;
+  Timer? _hideTimer;
+  bool _visible = false;
 
-  void _showTooltip() {
-    setState(() => _isVisible = true);
+  @override
+  void dispose() {
+    _showTimer?.cancel();
+    _hideTimer?.cancel();
+    _animation.dispose();
+    super.dispose();
   }
 
-  void _hideTooltip() {
-    setState(() => _isVisible = false);
+  void _scheduleShow() {
+    _hideTimer?.cancel();
+    if (_visible) return;
+    _showTimer?.cancel();
+    _showTimer = Timer(widget.waitDuration, _show);
+  }
+
+  void _show() {
+    if (!mounted || _visible) return;
+    setState(() => _visible = true);
+    _portal.show();
+    _animation.forward(from: 0);
+  }
+
+  void _hide() {
+    _showTimer?.cancel();
+    if (!_visible) return;
+    unawaited(
+      _animation.reverse().whenComplete(() {
+        if (!mounted) return;
+        setState(() => _visible = false);
+        _portal.hide();
+      }),
+    );
+  }
+
+  void _onExit() {
+    _showTimer?.cancel();
+    _hide();
+  }
+
+  void _toggleOnTap() {
+    if (_visible) {
+      _hide();
+      return;
+    }
+    _show();
+    _hideTimer?.cancel();
+    _hideTimer = Timer(const Duration(milliseconds: 2200), _hide);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveBackgroundColor =
-        widget.backgroundColor ?? theme.textColor.withValues(alpha: 0.9);
-    final effectiveTextColor = widget.textColor ?? theme.surfaceColor;
+    final geometry = _TooltipGeometry.resolve(widget.placement);
+    final background =
+        widget.backgroundColor ??
+        (widget.island
+            ? theme.contentColor
+            : ACUIReferenceColors.tooltipBackground);
+    final foreground = widget.textColor ?? theme.bodyTextColor;
 
-    return MouseRegion(
-      onEnter: (_) => _showTooltip(),
-      onExit: (_) => _hideTooltip(),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          widget.child,
-          if (_isVisible)
-            Positioned(
-              bottom: -8,
-              left: 0,
-              right: 0,
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: ACUISpacing.sm,
-                    vertical: ACUISpacing.xxs,
+    return Semantics(
+      tooltip: widget.message,
+      child: CompositedTransformTarget(
+        link: _link,
+        child: MouseRegion(
+          onEnter: (_) => _scheduleShow(),
+          onExit: (_) => _onExit(),
+          child: GestureDetector(
+            behavior: HitTestBehavior.deferToChild,
+            onTap: _toggleOnTap,
+            onLongPress: _toggleOnTap,
+            child: OverlayPortal(
+              controller: _portal,
+              overlayChildBuilder: (context) {
+                return ExcludeSemantics(
+                  child: Stack(
+                    children: [
+                      IgnorePointer(
+                        child: CompositedTransformFollower(
+                          link: _link,
+                          showWhenUnlinked: false,
+                          targetAnchor: geometry.targetAnchor,
+                          followerAnchor: geometry.followerAnchor,
+                          offset: geometry.followerOffset,
+                          child: _TooltipBubble(
+                            animation: _animation,
+                            geometry: geometry,
+                            message: widget.message,
+                            background: background,
+                            foreground: foreground,
+                            borderColor: theme.borderColor,
+                            bordered: widget.bordered,
+                            island: widget.island,
+                            maxWidth: widget.maxWidth,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  decoration: BoxDecoration(
-                    color: effectiveBackgroundColor,
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-                  ),
-                  child: Text(
-                    widget.message,
-                    style: ACUITextStyles.labelSmall.copyWith(
-                      color: effectiveTextColor,
-                    ),
-                  ),
-                ),
-              ),
+                );
+              },
+              child: widget.child,
             ),
-        ],
+          ),
+        ),
       ),
     );
   }

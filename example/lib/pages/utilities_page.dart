@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
-/// 🛠️ Utilities showcase page - demonstrating all the helpful tools!
+/// Utilities showcase page - demonstrating all the helpful tools!
 class UtilitiesPage extends StatefulWidget {
   const UtilitiesPage({super.key});
 
@@ -30,60 +31,23 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
     final isTablet = ACUIResponsive.isTablet(context);
     final isDesktop = ACUIResponsive.isDesktop(context);
 
-    return SingleChildScrollView(
-      padding: ACUIResponsive.padding(context),
+    return DemoScroll(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header
-          Text(
-            'Utilities & Helpers 🛠️',
-            style: TextStyle(
-              fontSize: ACUIResponsive.value(
-                context: context,
-                mobile: 24.0,
-                tablet: 28.0,
-                desktop: 32.0,
-              ),
-              fontWeight: FontWeight.bold,
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.xs),
-          Text(
-            'Powerful tools to make development easier!',
-            style: TextStyle(
-              fontSize: 16,
-              color: theme.textColor.withValues(alpha: 0.7),
-            ),
+          const DemoPageHeader(
+            title: 'Utilities & Helpers',
+            subtitle: 'Responsive helpers, validators, layouts and shadows.',
           ),
           const SizedBox(height: ACUISpacing.xl),
-
-          // Responsive Helper Section
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Text('📏', style: TextStyle(fontSize: 24)),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Text(
-                      'ACUIResponsive',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  'Helps your app adapt to different screen sizes!',
-                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
-                ),
-                const SizedBox(height: ACUISpacing.md),
+          ResponsiveGrid(
+            minItemWidth: 400,
+            maxColumns: 2,
+            children: [
+              _buildCard(
+                theme,
+                'ACUIResponsive',
+                'Helps your app adapt to different screen sizes.',
                 ACUIContainer(
                   color: theme.primaryColor.withValues(alpha: 0.1),
                   padding: const EdgeInsets.all(ACUISpacing.md),
@@ -92,371 +56,295 @@ class _UtilitiesPageState extends State<UtilitiesPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildInfoRow(
-                        '📱 Is Mobile?',
-                        isMobile ? 'Yes! 📱' : 'Nope',
+                        'Is Mobile?',
+                        isMobile ? 'Yes' : 'No',
                         theme,
                       ),
                       const SizedBox(height: ACUISpacing.xs),
                       _buildInfoRow(
-                        '📔 Is Tablet?',
-                        isTablet ? 'Yes! 📔' : 'Nope',
+                        'Is Tablet?',
+                        isTablet ? 'Yes' : 'No',
                         theme,
                       ),
                       const SizedBox(height: ACUISpacing.xs),
                       _buildInfoRow(
-                        '🖥️ Is Desktop?',
-                        isDesktop ? 'Yes! 🖥️' : 'Nope',
+                        'Is Desktop?',
+                        isDesktop ? 'Yes' : 'No',
                         theme,
                       ),
                       const SizedBox(height: ACUISpacing.xs),
                       _buildInfoRow(
-                        '📐 Screen Width',
+                        'Screen Width',
                         '${ACUIResponsive.width(context).toInt()}px',
                         theme,
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.lg),
-
-          // Validators Section
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+              ),
+              _buildCard(
+                theme,
+                'ACUIValidators',
+                'Validate forms with friendly error messages.',
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('✅', style: TextStyle(fontSize: 24)),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Text(
-                      'ACUIValidators',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
-                      ),
+                    ACUITextField(
+                      controller: _emailController,
+                      placeholder: 'Enter email address...',
+                      allowClear: true,
+                      status: _emailError != null
+                          ? ACUITextFieldStatus.error
+                          : ACUITextFieldStatus.none,
+                      onChanged: (value) {
+                        setState(() {
+                          if (value.isEmpty) {
+                            _emailError = null;
+                          } else if (!ACUIValidators.isValidEmail(value)) {
+                            _emailError =
+                                "That doesn't look like a valid email.";
+                          } else {
+                            _emailError = null;
+                          }
+                        });
+                      },
                     ),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  'Validate forms with friendly error messages!',
-                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-
-                // Email validation demo
-                ACUITextField(
-                  controller: _emailController,
-                  placeholder: 'Enter email address...',
-                  onChanged: (value) {
-                    setState(() {
-                      if (value.isEmpty) {
-                        _emailError = null;
-                      } else if (!ACUIValidators.isValidEmail(value)) {
-                        _emailError =
-                            'That doesn\'t look like a valid email! 🤔';
-                      } else {
-                        _emailError = null;
-                      }
-                    });
-                  },
-                ),
-                if (_emailError != null) ...[
-                  const SizedBox(height: ACUISpacing.xs),
-                  Text(
-                    _emailError!,
-                    style: TextStyle(fontSize: 14, color: theme.errorColor),
-                  ),
-                ],
-                const SizedBox(height: ACUISpacing.md),
-
-                // Password validation demo
-                ACUITextField(
-                  controller: _passwordController,
-                  placeholder: 'Enter password...',
-                  obscureText: true,
-                  onChanged: (value) {
-                    setState(() {
-                      _passwordStrength = ACUIValidators.passwordStrength(
-                        value,
-                      );
-                      if (value.isEmpty) {
-                        _passwordError = null;
-                      } else if (_passwordStrength < 2) {
-                        _passwordError =
-                            'Password is too weak! Add numbers or symbols! ⚡';
-                      } else {
-                        _passwordError = null;
-                      }
-                    });
-                  },
-                ),
-                if (_passwordController.text.isNotEmpty) ...[
-                  const SizedBox(height: ACUISpacing.sm),
-                  Row(
-                    children: [
+                    if (_emailError != null) ...[
+                      const SizedBox(height: ACUISpacing.xs),
                       Text(
-                        'Strength: ',
-                        style: TextStyle(color: theme.textColor),
-                      ),
-                      ...List.generate(
-                        4,
-                        (index) => Container(
-                          width: 40,
-                          height: 8,
-                          margin: const EdgeInsets.only(right: 4),
-                          decoration: BoxDecoration(
-                            color: index < _passwordStrength
-                                ? _getPasswordStrengthColor(
-                                    _passwordStrength,
-                                    theme,
-                                  )
-                                : theme.borderColor,
-                            borderRadius: BorderRadius.circular(
-                              ACUIBorderRadius.sm,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: ACUISpacing.sm),
-                      Text(
-                        _getPasswordStrengthLabel(_passwordStrength),
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: _getPasswordStrengthColor(
-                            _passwordStrength,
-                            theme,
-                          ),
-                        ),
+                        _emailError!,
+                        style: TextStyle(fontSize: 14, color: theme.errorColor),
                       ),
                     ],
-                  ),
-                ],
-                if (_passwordError != null) ...[
-                  const SizedBox(height: ACUISpacing.xs),
-                  Text(
-                    _passwordError!,
-                    style: TextStyle(fontSize: 14, color: theme.errorColor),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.lg),
-
-          // Layouts Section
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Text('🎨', style: TextStyle(fontSize: 24)),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Text(
-                      'ACUILayouts',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
-                      ),
+                    const SizedBox(height: ACUISpacing.md),
+                    ACUITextField(
+                      controller: _passwordController,
+                      placeholder: 'Enter password...',
+                      obscureText: true,
+                      allowClear: true,
+                      status: _passwordError != null
+                          ? ACUITextFieldStatus.error
+                          : ACUITextFieldStatus.none,
+                      onChanged: (value) {
+                        setState(() {
+                          _passwordStrength = ACUIValidators.passwordStrength(
+                            value,
+                          );
+                          if (value.isEmpty) {
+                            _passwordError = null;
+                          } else if (_passwordStrength < 2) {
+                            _passwordError =
+                                'Password is too weak. Add numbers or symbols.';
+                          } else {
+                            _passwordError = null;
+                          }
+                        });
+                      },
                     ),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  'Pre-built layout patterns for common scenarios!',
-                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Wrap(
-                  spacing: ACUISpacing.sm,
-                  runSpacing: ACUISpacing.sm,
-                  children: [
-                    _buildLayoutChip('📱 Form Layout', theme),
-                    _buildLayoutChip('🎴 Card Grid', theme),
-                    _buildLayoutChip('📋 Sectioned List', theme),
-                    _buildLayoutChip('🎯 Centered Content', theme),
-                    _buildLayoutChip('🌊 Scrollable', theme),
-                    _buildLayoutChip('🎪 Hero Header', theme),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  'Check the code to see how to use each preset!',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontStyle: FontStyle.italic,
-                    color: theme.textColor.withValues(alpha: 0.6),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.lg),
-
-          // Shadows Section
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    const Text('☁️', style: TextStyle(fontSize: 24)),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Text(
-                      'ACUIShadows',
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  'Subtle shadows for when you need depth (use sparingly!)',
-                  style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: theme.surfaceColor,
-                          borderRadius: BorderRadius.circular(
-                            ACUIBorderRadius.md,
+                    if (_passwordController.text.isNotEmpty) ...[
+                      const SizedBox(height: ACUISpacing.sm),
+                      Wrap(
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: ACUISpacing.xs,
+                        runSpacing: ACUISpacing.xs,
+                        children: [
+                          Text(
+                            'Strength:',
+                            style: TextStyle(color: theme.textColor),
                           ),
-                          boxShadow: ACUIShadows.sm,
-                        ),
-                        child: Center(
-                          child: Text(
+                          ...List.generate(
+                            4,
+                            (index) => Container(
+                              width: 36,
+                              height: 8,
+                              margin: const EdgeInsets.only(right: 4),
+                              decoration: BoxDecoration(
+                                color: index < _passwordStrength
+                                    ? _getPasswordStrengthColor(
+                                        _passwordStrength,
+                                        theme,
+                                      )
+                                    : theme.borderColor,
+                                borderRadius: BorderRadius.circular(
+                                  ACUIBorderRadius.sm,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: ACUISpacing.xs),
+                          Text(
+                            _getPasswordStrengthLabel(_passwordStrength),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: _getPasswordStrengthColor(
+                                _passwordStrength,
+                                theme,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                    if (_passwordError != null) ...[
+                      const SizedBox(height: ACUISpacing.xs),
+                      Text(
+                        _passwordError!,
+                        style: TextStyle(fontSize: 14, color: theme.errorColor),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              _buildCard(
+                theme,
+                'ACUILayouts',
+                'Pre-built layout patterns for common scenarios.',
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Wrap(
+                      spacing: ACUISpacing.sm,
+                      runSpacing: ACUISpacing.sm,
+                      children: [
+                        ACUIChip(label: Text('Form Layout')),
+                        ACUIChip(label: Text('Card Grid')),
+                        ACUIChip(label: Text('Sectioned List')),
+                        ACUIChip(label: Text('Centered Content')),
+                        ACUIChip(label: Text('Scrollable')),
+                        ACUIChip(label: Text('Hero Header')),
+                      ],
+                    ),
+                    const SizedBox(height: ACUISpacing.md),
+                    Text(
+                      'Check the Layouts section for live examples.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontStyle: FontStyle.italic,
+                        color: theme.textColor.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _buildCard(
+                theme,
+                'ACUIShadows',
+                'Subtle shadows for when you need depth (use sparingly).',
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildShadowTile(
                             'Small',
-                            style: TextStyle(color: theme.textColor),
+                            theme,
+                            ACUIShadows.sm,
                           ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Expanded(
-                      child: Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: theme.surfaceColor,
-                          borderRadius: BorderRadius.circular(
-                            ACUIBorderRadius.md,
-                          ),
-                          boxShadow: ACUIShadows.md,
-                        ),
-                        child: Center(
-                          child: Text(
+                        const SizedBox(width: ACUISpacing.sm),
+                        Expanded(
+                          child: _buildShadowTile(
                             'Medium',
-                            style: TextStyle(color: theme.textColor),
+                            theme,
+                            ACUIShadows.md,
                           ),
                         ),
-                      ),
+                      ],
                     ),
-                  ],
-                ),
-                const SizedBox(height: ACUISpacing.sm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: theme.surfaceColor,
-                          borderRadius: BorderRadius.circular(
-                            ACUIBorderRadius.md,
-                          ),
-                          boxShadow: ACUIShadows.lg,
-                        ),
-                        child: Center(
-                          child: Text(
+                    const SizedBox(height: ACUISpacing.sm),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildShadowTile(
                             'Large',
-                            style: TextStyle(color: theme.textColor),
+                            theme,
+                            ACUIShadows.lg,
                           ),
                         ),
-                      ),
-                    ),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Expanded(
-                      child: Container(
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: theme.surfaceColor,
-                          borderRadius: BorderRadius.circular(
-                            ACUIBorderRadius.md,
-                          ),
-                          boxShadow: ACUIShadows.xl,
-                        ),
-                        child: Center(
-                          child: Text(
+                        const SizedBox(width: ACUISpacing.sm),
+                        Expanded(
+                          child: _buildShadowTile(
                             'Extra Large',
-                            style: TextStyle(color: theme.textColor),
+                            theme,
+                            ACUIShadows.xl,
                           ),
                         ),
-                      ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           const SizedBox(height: ACUISpacing.xl),
-
-          // Call to action
-          ACUIBanner(
+          const ACUIBanner(
             type: ACUIBannerType.info,
             message:
-                'These utilities make building apps faster and easier! Check the documentation for more examples. 📚',
+                'These utilities make building apps faster and easier. Check the documentation for more examples.',
           ),
         ],
       ),
     );
   }
 
-  Widget _buildInfoRow(String label, String value, ACUIThemeData theme) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: TextStyle(fontWeight: FontWeight.w500)),
-        Text(
-          value,
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: theme.primaryColor,
+  Widget _buildCard(
+    ACUIThemeData theme,
+    String title,
+    String description,
+    Widget child,
+  ) {
+    return ACUICard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: theme.textColor,
+            ),
           ),
-        ),
-      ],
+          const SizedBox(height: ACUISpacing.xs),
+          Text(
+            description,
+            style: TextStyle(color: theme.textColor.withValues(alpha: 0.7)),
+          ),
+          const SizedBox(height: ACUISpacing.md),
+          child,
+        ],
+      ),
     );
   }
 
-  Widget _buildLayoutChip(String label, ACUIThemeData theme) {
+  Widget _buildShadowTile(
+    String label,
+    ACUIThemeData theme,
+    List<BoxShadow> shadows,
+  ) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: ACUISpacing.md,
-        vertical: ACUISpacing.xs,
-      ),
+      height: 76,
       decoration: BoxDecoration(
-        color: theme.primaryColor.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
+        color: theme.surfaceColor,
+        borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
+        boxShadow: shadows,
       ),
-      child: Text(
-        label,
+      alignment: Alignment.center,
+      child: Text(label, style: TextStyle(color: theme.textColor)),
+    );
+  }
+
+  Widget _buildInfoRow(String label, String value, ACUIThemeData theme) {
+    return ACUIListTile(
+      title: Text(label),
+      trailing: Text(
+        value,
         style: TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
+          fontWeight: FontWeight.bold,
           color: theme.primaryColor,
         ),
       ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     );
   }
 

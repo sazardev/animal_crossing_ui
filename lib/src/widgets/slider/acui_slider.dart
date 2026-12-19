@@ -1,250 +1,17 @@
-import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
+import 'dart:math' as math;
 
-/// A slider like adjusting the volume on your island speaker.
-///
-/// ACUISlider provides continuous value selection by dragging a thumb along
-/// a track. Perfect for volume controls, brightness settings, or any numeric
-/// range selection.
-///
-/// ## What it does
-///
-/// Displays a horizontal track with a draggable circular thumb. The active
-/// portion of the track (left of thumb) shows in the primary color. Supports
-/// tap-to-jump and smooth dragging.
-///
-/// ## Contract
-///
-/// **Required:**
-/// - `value`: Current value (must be between min and max)
-/// - `onChanged`: Callback with new value when dragged/tapped
-///
-/// **Optional:**
-/// - `min`: Minimum value (default: 0.0)
-/// - `max`: Maximum value (default: 1.0)
-/// - `activeColor`: Left portion color (default: theme primary)
-/// - `inactiveColor`: Right portion color (default: theme border color)
-/// - `thumbColor`: Thumb circle color (default: theme surface/white)
-/// - `thumbSize`: Thumb diameter in pixels (default: 24)
-/// - `trackHeight`: Track thickness in pixels (default: 4)
-///
-/// **Behavior:**
-/// - Dragging thumb updates value continuously
-/// - Tapping track jumps thumb to that position
-/// - Value automatically clamped to min/max range
-///
-/// ## Quick start
-///
-/// ```dart
-/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
-///
-/// // Basic slider (0.0 to 1.0)
-/// double _volume = 0.5;
-/// ACUISlider(
-///   value: _volume,
-///   onChanged: (val) => setState(() => _volume = val),
-/// )
-///
-/// // Custom range
-/// double _brightness = 50;
-/// ACUISlider(
-///   value: _brightness,
-///   min: 0,
-///   max: 100,
-///   onChanged: (val) => setState(() => _brightness = val),
-/// )
-///
-/// // With label
-/// Column(
-///   children: [
-///     Row(
-///       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-///       children: [
-///         Text('Volume'),
-///         Text('${(_volume * 100).round()}%'),
-///       ],
-///     ),
-///     SizedBox(height: 8),
-///     ACUISlider(
-///       value: _volume,
-///       onChanged: (val) => setState(() => _volume = val),
-///     ),
-///   ],
-/// )
-///
-/// // Custom styling
-/// ACUISlider(
-///   value: _value,
-///   onChanged: _onChange,
-///   activeColor: ACUIColors.leafGreen,
-///   thumbSize: 28,
-///   trackHeight: 6,
-/// )
-///
-/// // Disabled
-/// ACUISlider(
-///   value: 0.7,
-///   onChanged: null, // Null disables
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Display value:** Show the current value alongside the slider:
-/// ```dart
-/// Row(
-///   children: [
-///     Expanded(
-///       child: ACUISlider(
-///         value: _temperature,
-///         min: 60,
-///         max: 80,
-///         onChanged: (val) => setState(() => _temperature = val),
-///       ),
-///     ),
-///     SizedBox(width: 16),
-///     Text('${_temperature.round()}°F'),
-///   ],
-/// )
-/// ```
-///
-/// **Integer values:** Round to get whole numbers:
-/// ```dart
-/// int _count = 5;
-/// ACUISlider(
-///   value: _count.toDouble(),
-///   min: 1,
-///   max: 10,
-///   onChanged: (val) => setState(() => _count = val.round()),
-/// )
-/// ```
-///
-/// **Discrete steps:** Use onChangeEnd for fewer updates:
-/// ```dart
-/// ACUISlider(
-///   value: _rating,
-///   min: 1,
-///   max: 5,
-///   onChanged: (val) {
-///     // Visual feedback only
-///     setState(() => _rating = val);
-///   },
-///   onChangeEnd: (val) {
-///     // Final value rounded to nearest integer
-///     setState(() => _rating = val.round().toDouble());
-///     _saveRating(_rating.round());
-///   },
-/// )
-/// ```
-///
-/// **Performance:** Dragging calls onChanged frequently. For expensive operations,
-/// debounce or use onChangeEnd:
-/// ```dart
-/// Timer? _debounce;
-///
-/// ACUISlider(
-///   value: _volume,
-///   onChanged: (val) {
-///     setState(() => _volume = val);
-///     _debounce?.cancel();
-///     _debounce = Timer(Duration(milliseconds: 300), () {
-///       _applyVolumeChange(val);
-///     });
-///   },
-/// )
-/// ```
-///
-/// **Accessibility:** Consider adding semantic labels:
-/// ```dart
-/// Semantics(
-///   label: 'Volume slider',
-///   value: '${(_volume * 100).round()} percent',
-///   child: ACUISlider(value: _volume, onChanged: _onChange),
-/// )
-/// ```
-///
-/// ## Common patterns
-///
-/// **Settings control:**
-/// ```dart
-/// ACUICard(
-///   child: Column(
-///     children: [
-///       _buildSliderRow('Volume', _volume, 0, 1, (val) => setState(() => _volume = val)),
-///       Divider(),
-///       _buildSliderRow('Brightness', _brightness, 0, 100, (val) => setState(() => _brightness = val)),
-///     ],
-///   ),
-/// )
-///
-/// Widget _buildSliderRow(String label, double value, double min, double max, ValueChanged<double> onChanged) {
-///   return Padding(
-///     padding: EdgeInsets.all(16),
-///     child: Column(
-///       crossAxisAlignment: CrossAxisAlignment.start,
-///       children: [
-///         Row(
-///           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-///           children: [
-///             Text(label, style: ACUITextStyles.bodyLarge),
-///             Text(value.round().toString()),
-///           ],
-///         ),
-///         SizedBox(height: 8),
-///         ACUISlider(
-///           value: value,
-///           min: min,
-///           max: max,
-///           onChanged: onChanged,
-///         ),
-///       ],
-///     ),
-///   );
-/// }
-/// ```
-///
-/// **Range with min/max labels:**
-/// ```dart
-/// Column(
-///   children: [
-///     Text('Price Range'),
-///     SizedBox(height: 8),
-///     Row(
-///       children: [
-///         Text('\$0'),
-///         Expanded(
-///           child: Padding(
-///             padding: EdgeInsets.symmetric(horizontal: 16),
-///             child: ACUISlider(
-///               value: _maxPrice,
-///               min: 0,
-///               max: 500,
-///               onChanged: (val) => setState(() => _maxPrice = val),
-///             ),
-///           ),
-///         ),
-///         Text('\$500'),
-///       ],
-///     ),
-///     Text('Up to \$${_maxPrice.round()}'),
-///   ],
-/// )
-/// ```
-///
-/// ## Composition
-///
-/// Works beautifully with:
-/// - `ACUICard`: Group sliders in settings cards
-/// - `ACUITextField`: Combine for precise value entry
-/// - `ACUIScaffold`: Build settings screens
-///
-/// ## Platform notes
-///
-/// - **Mobile:** Works with touch - consider larger thumb (28-32px) for easier dragging
-/// - **Desktop:** Mouse drag works smoothly
-/// - **All platforms:** Tap-to-jump supported everywhere
-///
-/// See also: ACUISwitch for on/off toggles, ACUICheckbox for boolean values
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import '../../core/acui_app.dart';
+import '../../theme/acui_colors.dart';
+import '../../theme/acui_motion.dart';
+import '../../theme/acui_reference_tokens.dart';
+
+/// An Animal Island slider: outlined cream pill track with a mint gradient
+/// fill and a flat cream thumb carrying a 2.5px border and a pixel-stacked
+/// 3px bottom shadow. Supports mouse drag, tap-to-seek, keyboard arrows and
+/// screen-reader increase/decrease actions.
 class ACUISlider extends StatefulWidget {
   const ACUISlider({
     required this.value,
@@ -255,7 +22,8 @@ class ACUISlider extends StatefulWidget {
     this.inactiveColor,
     this.thumbColor,
     this.thumbSize = 24.0,
-    this.trackHeight = 4.0,
+    this.trackHeight = 10.0,
+    this.semanticLabel,
     super.key,
   });
 
@@ -268,107 +36,261 @@ class ACUISlider extends StatefulWidget {
   final Color? thumbColor;
   final double thumbSize;
   final double trackHeight;
+  final String? semanticLabel;
 
   @override
   State<ACUISlider> createState() => _ACUISliderState();
 }
 
 class _ACUISliderState extends State<ACUISlider> {
-  void _handleDragUpdate(
-    DragUpdateDetails details,
-    BoxConstraints constraints,
-  ) {
-    if (widget.onChanged == null) return;
+  bool _dragging = false;
+  bool _hovered = false;
+  bool _focused = false;
 
-    final RenderBox renderBox = context.findRenderObject() as RenderBox;
-    final localPosition = renderBox.globalToLocal(details.globalPosition);
-    final clampedX = localPosition.dx.clamp(0.0, constraints.maxWidth);
-    final percent = clampedX / constraints.maxWidth;
-    final newValue = widget.min + (widget.max - widget.min) * percent;
+  bool get _enabled => widget.onChanged != null;
 
-    widget.onChanged!(newValue.clamp(widget.min, widget.max));
+  void _emit(double next) {
+    if (!_enabled) return;
+    widget.onChanged!(next.clamp(widget.min, widget.max));
   }
 
-  void _handleTap(TapUpDetails details, BoxConstraints constraints) {
-    if (widget.onChanged == null) return;
+  void _updateFromPosition(Offset globalPosition, double width) {
+    if (!_enabled || width <= 0) return;
+    final renderBox = context.findRenderObject() as RenderBox?;
+    if (renderBox == null) return;
+    final local = renderBox.globalToLocal(globalPosition);
+    final travel = math.max(1.0, width - widget.thumbSize);
+    final percent = ((local.dx - widget.thumbSize / 2) / travel).clamp(
+      0.0,
+      1.0,
+    );
+    _emit(widget.min + (widget.max - widget.min) * percent);
+  }
 
-    final RenderBox renderBox = context.findRenderObject() as RenderBox;
-    final localPosition = renderBox.globalToLocal(details.globalPosition);
-    final clampedX = localPosition.dx.clamp(0.0, constraints.maxWidth);
-    final percent = clampedX / constraints.maxWidth;
-    final newValue = widget.min + (widget.max - widget.min) * percent;
+  void _stepBy(double fraction) {
+    if (!_enabled) return;
+    final range = widget.max - widget.min;
+    _emit(widget.value + range * fraction);
+  }
 
-    widget.onChanged!(newValue.clamp(widget.min, widget.max));
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || !_enabled) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.arrowRight ||
+        key == LogicalKeyboardKey.arrowUp) {
+      _stepBy(0.05);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.arrowLeft ||
+        key == LogicalKeyboardKey.arrowDown) {
+      _stepBy(-0.05);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.home) {
+      _emit(widget.min);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.end) {
+      _emit(widget.max);
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveActiveColor = widget.activeColor ?? theme.primaryColor;
-    final effectiveInactiveColor = widget.inactiveColor ?? theme.borderColor;
-    final effectiveThumbColor = widget.thumbColor ?? theme.surfaceColor;
-
-    final percent = ((widget.value - widget.min) / (widget.max - widget.min))
-        .clamp(0.0, 1.0);
+    final enabled = _enabled;
+    final activeColor = widget.activeColor ?? theme.primaryColor;
+    final trackFill = widget.inactiveColor ?? theme.backgroundColor;
+    final trackBorder = widget.inactiveColor != null
+        ? Color.lerp(widget.inactiveColor, const Color(0xFF000000), 0.15)!
+        : ACUIColors.cardPatternBorder;
+    final thumbColor = widget.thumbColor ?? theme.contentColor;
+    final range = (widget.max - widget.min).abs() < 1e-9
+        ? 1.0
+        : widget.max - widget.min;
+    final percent = ((widget.value - widget.min) / range).clamp(0.0, 1.0);
+    final trackHeight = widget.trackHeight;
+    final thumbSize = widget.thumbSize;
+    final visualHeight = thumbSize + 5;
+    final hitHeight = math.max(visualHeight, 44.0);
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        return GestureDetector(
-          onHorizontalDragUpdate: (details) =>
-              _handleDragUpdate(details, constraints),
-          onTapUp: (details) => _handleTap(details, constraints),
-          child: SizedBox(
-            height: widget.thumbSize,
-            child: Stack(
-              alignment: Alignment.centerLeft,
-              children: [
-                // Track
-                Positioned.fill(
-                  child: Center(
-                    child: Container(
-                      height: widget.trackHeight,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          widget.trackHeight / 2,
-                        ),
-                        color: effectiveInactiveColor,
-                      ),
-                    ),
-                  ),
-                ),
-                // Active track
-                Positioned.fill(
-                  child: Center(
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: FractionallySizedBox(
-                        widthFactor: percent,
-                        child: Container(
-                          height: widget.trackHeight,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              widget.trackHeight / 2,
+        final width = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 240.0;
+        final travel = math.max(0.0, width - thumbSize);
+        return Semantics(
+          slider: true,
+          enabled: enabled,
+          label: widget.semanticLabel,
+          value: '${(percent * 100).round()}%',
+          increasedValue:
+              '${(((percent + 0.05).clamp(0.0, 1.0)) * 100).round()}%',
+          decreasedValue:
+              '${(((percent - 0.05).clamp(0.0, 1.0)) * 100).round()}%',
+          onIncrease: enabled ? () => _stepBy(0.05) : null,
+          onDecrease: enabled ? () => _stepBy(-0.05) : null,
+          child: Focus(
+            canRequestFocus: enabled,
+            onFocusChange: (focused) => setState(() => _focused = focused),
+            onKeyEvent: _handleKey,
+            child: MouseRegion(
+              cursor: enabled
+                  ? SystemMouseCursors.click
+                  : SystemMouseCursors.forbidden,
+              onEnter: (_) => setState(() => _hovered = true),
+              onExit: (_) => setState(() {
+                _hovered = false;
+                _dragging = false;
+              }),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTapDown: enabled
+                    ? (details) =>
+                          _updateFromPosition(details.globalPosition, width)
+                    : null,
+                onHorizontalDragStart: enabled
+                    ? (details) {
+                        setState(() => _dragging = true);
+                        _updateFromPosition(details.globalPosition, width);
+                      }
+                    : null,
+                onHorizontalDragUpdate: enabled
+                    ? (details) =>
+                          _updateFromPosition(details.globalPosition, width)
+                    : null,
+                onHorizontalDragEnd: enabled
+                    ? (_) => setState(() => _dragging = false)
+                    : null,
+                onHorizontalDragCancel: enabled
+                    ? () => setState(() => _dragging = false)
+                    : null,
+                child: Opacity(
+                  opacity: enabled ? 1 : 0.5,
+                  child: SizedBox(
+                    height: hitHeight,
+                    width: width,
+                    child: Center(
+                      child: SizedBox(
+                        height: visualHeight,
+                        width: width,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Positioned(
+                              left: 0,
+                              right: 0,
+                              top: (visualHeight - trackHeight) / 2,
+                              height: trackHeight,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: trackFill,
+                                  borderRadius: BorderRadius.circular(
+                                    trackHeight / 2,
+                                  ),
+                                  border: Border.all(
+                                    color: trackBorder,
+                                    width: 2,
+                                  ),
+                                ),
+                              ),
                             ),
-                            color: effectiveActiveColor,
-                          ),
+                            Positioned(
+                              left: 0,
+                              top: (visualHeight - trackHeight) / 2 + 2,
+                              height: (trackHeight - 4).clamp(
+                                0.0,
+                                double.infinity,
+                              ),
+                              width: (thumbSize / 2 + travel * percent).clamp(
+                                0.0,
+                                width,
+                              ),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                    trackHeight / 2,
+                                  ),
+                                  gradient: LinearGradient(
+                                    begin: Alignment.topCenter,
+                                    end: Alignment.bottomCenter,
+                                    colors: [
+                                      Color.lerp(
+                                        activeColor,
+                                        ACUIReferenceColors.white,
+                                        0.2,
+                                      )!,
+                                      activeColor,
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (_focused && enabled)
+                              AnimatedPositioned(
+                                duration: _dragging
+                                    ? Duration.zero
+                                    : ACUIAnimations.fast,
+                                curve: ACUIAnimations.standard,
+                                left: travel * percent - 3,
+                                top: 2 - 3,
+                                width: thumbSize + 6,
+                                height: thumbSize + 6,
+                                child: IgnorePointer(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: theme.focusColor,
+                                        width: 2,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            AnimatedPositioned(
+                              duration: _dragging
+                                  ? Duration.zero
+                                  : ACUIAnimations.fast,
+                              curve: ACUIAnimations.standard,
+                              left: travel * percent,
+                              top: 2,
+                              width: thumbSize,
+                              height: thumbSize,
+                              child: AnimatedScale(
+                                duration: ACUIAnimations.fast,
+                                curve: ACUIAnimations.standard,
+                                scale: _dragging
+                                    ? 0.94
+                                    : (_hovered ? 1.06 : 1.0),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: thumbColor,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: theme.borderColor,
+                                      width: 2.5,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: theme.shadowColor,
+                                        offset: const Offset(0, 3),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
                 ),
-                // Thumb
-                Positioned(
-                  left: (constraints.maxWidth - widget.thumbSize) * percent,
-                  child: Container(
-                    width: widget.thumbSize,
-                    height: widget.thumbSize,
-                    decoration: BoxDecoration(
-                      color: effectiveThumbColor,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         );

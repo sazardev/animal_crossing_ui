@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
-/// 🎮 Animal Crossing Game Components Page - Game-inspired UI elements!
+/// Animal Crossing Game Components Page - Game-inspired UI elements!
 class ACGameComponentsPage extends StatefulWidget {
   const ACGameComponentsPage({super.key});
 
@@ -15,19 +16,18 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
   bool _dialogComplete = false;
   int? _selectedInventoryIndex;
   bool _bottleOpened = false;
-  String? _selectedReaction;
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
+      maxWidth: 1000,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Animal Crossing Components 🎮',
+            'Animal Crossing Components',
             style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
@@ -43,15 +43,15 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
 
           // Bell Counter Section
           ACUISection(
-            title: 'Bell Counter 💰',
-            description: 'Animated currency counter with bell icon',
+            title: 'Bell Counter',
+            description: 'Animated currency counter',
             content: ACUICard(
               child: Column(
                 children: [
                   ACUIBellCounter(
                     amount: _bellAmount,
                     animated: true,
-                    showIcon: true,
+                    showIcon: false,
                   ),
                   const SizedBox(height: ACUISpacing.lg),
                   Row(
@@ -94,7 +94,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
 
           // Dialog Box Section
           ACUISection(
-            title: 'Dialog Box 💬',
+            title: 'Dialog Box',
             description: 'Typing text animation like character dialogs',
             content: Column(
               children: [
@@ -130,7 +130,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
 
           // Star Rating Section
           ACUISection(
-            title: 'Star Rating ⭐',
+            title: 'Star Rating',
             description: 'Island rating system with stars',
             content: ACUICard(
               child: Column(
@@ -184,7 +184,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
             child: Column(
               children: [
                 Text(
-                  '🎒 Inventory Grid',
+                  'Inventory Grid',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -192,25 +192,31 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                   ),
                 ),
                 const SizedBox(height: ACUISpacing.md),
-                ACUIInventoryGrid(
-                  items: List.generate(40, (index) {
-                    if (index % 3 == 0) return null;
-                    return ACUIInventoryItem(
-                      id: 'item_$index',
-                      name: 'Item $index',
-                      quantity: index % 5 + 1,
-                      color: Color.lerp(
-                        theme.primaryColor,
-                        theme.secondaryColor,
-                        index / 40,
-                      ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final columns = constraints.maxWidth < 460 ? 5 : 10;
+                    return ACUIInventoryGrid(
+                      columns: columns,
+                      items: List.generate(40, (index) {
+                        if (index % 3 == 0) return null;
+                        return ACUIInventoryItem(
+                          id: 'item_$index',
+                          name: 'Item $index',
+                          quantity: index % 5 + 1,
+                          color: Color.lerp(
+                            theme.primaryColor,
+                            theme.secondaryColor,
+                            index / 40,
+                          ),
+                        );
+                      }),
+                      selectedIndex: _selectedInventoryIndex,
+                      onItemTap: (index) {
+                        setState(() {
+                          _selectedInventoryIndex = index;
+                        });
+                      },
                     );
-                  }),
-                  selectedIndex: _selectedInventoryIndex,
-                  onItemTap: (index) {
-                    setState(() {
-                      _selectedInventoryIndex = index;
-                    });
                   },
                 ),
               ],
@@ -224,7 +230,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
             child: Column(
               children: [
                 Text(
-                  '� Catalog Cards',
+                  'Catalog Cards',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -232,7 +238,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                   ),
                 ),
                 const SizedBox(height: ACUISpacing.md),
-                SingleChildScrollView(
+                const SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
@@ -242,13 +248,13 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                         category: 'Furniture',
                         isOwned: true,
                       ),
-                      const SizedBox(width: ACUISpacing.sm),
+                      SizedBox(width: ACUISpacing.sm),
                       ACUICatalogCard(
                         name: 'Fossil',
                         price: 1500,
                         category: 'Items',
                       ),
-                      const SizedBox(width: ACUISpacing.sm),
+                      SizedBox(width: ACUISpacing.sm),
                       ACUICatalogCard(
                         name: 'Apple Tree',
                         price: 2400,
@@ -262,71 +268,17 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
             ),
           ),
 
-          const SizedBox(height: ACUISpacing.lg),
-
-          // Reaction Wheel
-          ACUICard(
-            child: Column(
-              children: [
-                Text(
-                  '😊 Reaction Wheel',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                ACUIReactionWheel(
-                  reactions: const [
-                    ACUIReaction(id: 'joy', emoji: '😄', label: 'Joy'),
-                    ACUIReaction(
-                      id: 'surprise',
-                      emoji: '😮',
-                      label: 'Surprise',
-                    ),
-                    ACUIReaction(id: 'anger', emoji: '😠', label: 'Anger'),
-                    ACUIReaction(id: 'sadness', emoji: '😢', label: 'Sadness'),
-                    ACUIReaction(id: 'love', emoji: '❤️', label: 'Love'),
-                    ACUIReaction(id: 'laugh', emoji: '😂', label: 'Laugh'),
-                    ACUIReaction(id: 'think', emoji: '🤔', label: 'Think'),
-                    ACUIReaction(id: 'wave', emoji: '👋', label: 'Wave'),
-                  ],
-                  onReactionSelected: (reaction) {
-                    setState(() {
-                      _selectedReaction = reaction.label;
-                    });
-                  },
-                ),
-                if (_selectedReaction != null) ...[
-                  const SizedBox(height: ACUISpacing.md),
-                  Text(
-                    'Selected: $_selectedReaction',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: theme.textSecondaryColor,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-
-          const SizedBox(height: ACUISpacing.lg),
-
           // Weather, Fossil, Fruit
-          Row(
+          const ResponsiveGrid(
+            minItemWidth: 260,
+            maxColumns: 3,
             children: [
-              Expanded(
-                child: ACUIWeatherWidget(
-                  condition: WeatherCondition.sunny,
-                  temperature: 24,
-                  location: 'Island',
-                ),
+              ACUIWeatherWidget(
+                condition: WeatherCondition.sunny,
+                temperature: 24,
+                location: 'Island',
               ),
-              const SizedBox(width: ACUISpacing.sm),
               ACUIFossilDisplay(name: 'T-Rex Skull', isDonated: true),
-              const SizedBox(width: ACUISpacing.sm),
               ACUIFruitCounter(
                 fruitType: FruitType.apple,
                 count: 12,
@@ -341,7 +293,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
           Center(
             child: ACUIMessageBottle(
               message:
-                  'Hello from a faraway island! I hope you\'re having a wonderful day.',
+                  "Hello from a faraway island! I hope you're having a wonderful day.",
               author: 'K.K. Slider',
               isOpened: _bottleOpened,
               onOpen: () {
@@ -355,42 +307,17 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
           const SizedBox(height: ACUISpacing.lg),
 
           // Seasonal Banner
-          ACUISeasonalBanner(
+          const ACUISeasonalBanner(
             season: Season.spring,
             message: 'Cherry blossoms are in full bloom!',
           ),
-
-          const SizedBox(height: ACUISpacing.lg),
-
-          // NookPhone
-          Center(
-            child: ACUINookPhone(
-              apps: const [
-                ACUINookPhoneApp(id: 'camera', name: 'Camera', icon: '📷'),
-                ACUINookPhoneApp(
-                  id: 'nookshop',
-                  name: 'Nook Shop',
-                  icon: '🏪',
-                  badge: 3,
-                ),
-                ACUINookPhoneApp(id: 'diy', name: 'DIY', icon: '🔨'),
-                ACUINookPhoneApp(
-                  id: 'critterpedia',
-                  name: 'Critterpedia',
-                  icon: '🦋',
-                ),
-              ],
-            ),
-          ),
-
-          const SizedBox(height: ACUISpacing.lg),
 
           // Villager Cards
           ACUICard(
             child: Column(
               children: [
                 Text(
-                  '🏘️ Villager Cards',
+                  'Villager Cards',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -398,7 +325,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                   ),
                 ),
                 const SizedBox(height: ACUISpacing.md),
-                SingleChildScrollView(
+                const SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
                     children: [
@@ -409,14 +336,14 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                         catchphrase: 'crisp',
                         isFavorite: true,
                       ),
-                      const SizedBox(width: ACUISpacing.sm),
+                      SizedBox(width: ACUISpacing.sm),
                       ACUIVillagerCard(
                         name: 'Isabelle',
                         personality: VillagerPersonality.normal,
                         species: 'Dog',
                         catchphrase: 'what can I do for you?',
                       ),
-                      const SizedBox(width: ACUISpacing.sm),
+                      SizedBox(width: ACUISpacing.sm),
                       ACUIVillagerCard(
                         name: 'Marshal',
                         personality: VillagerPersonality.smug,
@@ -437,7 +364,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
             child: Column(
               children: [
                 Text(
-                  '📊 Progress Trackers',
+                  'Progress Trackers',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -445,18 +372,16 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
                   ),
                 ),
                 const SizedBox(height: ACUISpacing.md),
-                ACUIProgressTracker(
+                const ACUIProgressTracker(
                   title: 'Museum Donations',
                   current: 42,
                   total: 80,
-                  icon: '🦋',
                 ),
                 const SizedBox(height: ACUISpacing.sm),
                 ACUIProgressTracker(
                   title: 'Fish Encyclopedia',
                   current: 67,
                   total: 80,
-                  icon: '🐟',
                   color: theme.infoColor,
                 ),
               ],
@@ -466,7 +391,7 @@ class _ACGameComponentsPageState extends State<ACGameComponentsPage> {
           const SizedBox(height: ACUISpacing.lg),
 
           // Achievement Badge
-          ACUIAchievementBadge(
+          const ACUIAchievementBadge(
             title: 'Bell Saver',
             description: 'Save 100,000 bells in your bank account',
             tier: AchievementTier.gold,

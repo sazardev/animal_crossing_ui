@@ -1,382 +1,333 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
-import '../../utils/acui_border_radius.dart';
 
-/// Segmented control tabs for switching views, like Nook Phone apps.
-///
-/// ## What it does
-///
-/// Displays horizontal row of tabs with rounded background. Selected tab has
-/// solid color fill, unselected tabs are transparent. Animates between selections
-/// (200ms). Equal width tabs that expand to fill container. onTabSelected callback
-/// fires when user taps tab. Use with ACUITabView to show corresponding content.
-///
-/// ## Contract
-///
-/// - **tabs**: List of tab label strings (required)
-/// - **currentIndex**: Index of selected tab (required)
-/// - **onTabSelected**: Callback when tab tapped, receives index (required)
-/// - **backgroundColor**: Container background (defaults to theme surfaceColor)
-/// - **selectedColor**: Selected tab fill color (defaults to theme primaryColor)
-/// - **unselectedColor**: Unselected tab text color (defaults to theme textSecondaryColor)
-///
-/// Visual specs:
-/// - Container padding: ACUISpacing.xxs (2px) all sides
-/// - Container border radius: ACUIBorderRadius.lg
-/// - Tab padding: ACUISpacing.md horizontal, ACUISpacing.sm vertical
-/// - Tab border radius: ACUIBorderRadius.md
-/// - Selected tab: Solid color background, white text
-/// - Unselected tab: Transparent background, secondary text color
-/// - Animation: 200ms color/background transition
-/// - Tabs: Equal width, expand to fill
-///
-/// ## Quick start
-///
-/// ```dart
-/// class TabExample extends StatefulWidget {
-///   @override
-///   State<TabExample> createState() => _TabExampleState();
-/// }
-///
-/// class _TabExampleState extends State<TabExample> {
-///   int _currentIndex = 0;
-///
-///   @override
-///   Widget build(BuildContext context) {
-///     return Column(
-///       children: [
-///         ACUITabBar(
-///           tabs: ['Home', 'Profile', 'Settings'],
-///           currentIndex: _currentIndex,
-///           onTabSelected: (index) {
-///             setState(() => _currentIndex = index);
-///           },
-///         ),
-///         SizedBox(height: ACUISpacing.md),
-///         ACUITabView(
-///           currentIndex: _currentIndex,
-///           children: [
-///             HomePage(),
-///             ProfilePage(),
-///             SettingsPage(),
-///           ],
-///         ),
-///       ],
-///     );
-///   }
-/// }
-///
-/// // Custom colors
-/// ACUITabBar(
-///   tabs: ['Day', 'Week', 'Month'],
-///   currentIndex: periodIndex,
-///   onTabSelected: (index) => setState(() => periodIndex = index),
-///   backgroundColor: Colors.grey.shade200,
-///   selectedColor: Colors.blue,
-///   unselectedColor: Colors.grey,
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **State management**: Track currentIndex in State or state management:
-/// ```dart
-/// int _currentIndex = 0;
-///
-/// ACUITabBar(
-///   tabs: ['Tab 1', 'Tab 2'],
-///   currentIndex: _currentIndex,
-///   onTabSelected: (index) {
-///     setState(() => _currentIndex = index);
-///   },
-/// )
-/// ```
-///
-/// **With ACUITabView**: Sync currentIndex between both:
-/// ```dart
-/// Column(
-///   children: [
-///     ACUITabBar(
-///       tabs: tabLabels,
-///       currentIndex: _currentIndex,
-///       onTabSelected: (i) => setState(() => _currentIndex = i),
-///     ),
-///     Expanded(
-///       child: ACUITabView(
-///         currentIndex: _currentIndex,
-///         children: tabContents,
-///       ),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Tab count**: Works best with 2-5 tabs. More tabs = narrower width per tab.
-/// For 6+ tabs, consider scrollable tab bar or dropdown menu.
-///
-/// **Equal width**: All tabs have equal width (Expanded). For custom widths,
-/// use Row with Flexible instead of copying this widget.
-///
-/// **Animation**: Background color and text color animate automatically with
-/// AnimatedContainer (200ms). Smooth visual feedback for selections.
-///
-/// **Accessibility**: Tab labels should be concise (1-2 words). Consider adding
-/// semantic labels for screen readers.
-///
-/// ## Common patterns
-///
-/// **Basic tabbed interface**:
-/// ```dart
-/// class TabbedPage extends StatefulWidget {
-///   @override
-///   State<TabbedPage> createState() => _TabbedPageState();
-/// }
-///
-/// class _TabbedPageState extends State<TabbedPage> {
-///   int _currentIndex = 0;
-///
-///   final tabs = ['Catalog', 'Inventory', 'Favorites'];
-///   final tabContents = [
-///     CatalogView(),
-///     InventoryView(),
-///     FavoritesView(),
-///   ];
-///
-///   @override
-///   Widget build(BuildContext context) {
-///     return ACUIScaffold(
-///       appBar: ACUIAppBar(title: Text('Items')),
-///       body: Column(
-///         children: [
-///           Padding(
-///             padding: EdgeInsets.all(ACUISpacing.md),
-///             child: ACUITabBar(
-///               tabs: tabs,
-///               currentIndex: _currentIndex,
-///               onTabSelected: (index) {
-///                 setState(() => _currentIndex = index);
-///               },
-///             ),
-///           ),
-///           Expanded(
-///             child: ACUITabView(
-///               currentIndex: _currentIndex,
-///               children: tabContents,
-///             ),
-///           ),
-///         ],
-///       ),
-///     );
-///   }
-/// }
-/// ```
-///
-/// **Time period selector**:
-/// ```dart
-/// enum TimePeriod { day, week, month, year }
-///
-/// class StatisticsView extends StatefulWidget {
-///   @override
-///   State<StatisticsView> createState() => _StatisticsViewState();
-/// }
-///
-/// class _StatisticsViewState extends State<StatisticsView> {
-///   TimePeriod _period = TimePeriod.week;
-///
-///   @override
-///   Widget build(BuildContext context) {
-///     return Column(
-///       children: [
-///         ACUITabBar(
-///           tabs: ['Day', 'Week', 'Month', 'Year'],
-///           currentIndex: _period.index,
-///           onTabSelected: (index) {
-///             setState(() => _period = TimePeriod.values[index]);
-///           },
-///         ),
-///         SizedBox(height: ACUISpacing.lg),
-///         StatisticsChart(period: _period),
-///       ],
-///     );
-///   }
-/// }
-/// ```
-///
-/// **Filter toggle**:
-/// ```dart
-/// class FilteredList extends StatefulWidget {
-///   @override
-///   State<FilteredList> createState() => _FilteredListState();
-/// }
-///
-/// class _FilteredListState extends State<FilteredList> {
-///   int _filterIndex = 0;
-///
-///   List<Item> get filteredItems {
-///     switch (_filterIndex) {
-///       case 0: return allItems;
-///       case 1: return favoriteItems;
-///       case 2: return recentItems;
-///       default: return allItems;
-///     }
-///   }
-///
-///   @override
-///   Widget build(BuildContext context) {
-///     return Column(
-///       children: [
-///         ACUITabBar(
-///           tabs: ['All', 'Favorites', 'Recent'],
-///           currentIndex: _filterIndex,
-///           onTabSelected: (index) {
-///             setState(() => _filterIndex = index);
-///           },
-///         ),
-///         SizedBox(height: ACUISpacing.md),
-///         Expanded(
-///           child: ACUIListViewBuilder(
-///             itemCount: filteredItems.length,
-///             itemBuilder: (context, index) {
-///               return ItemCard(filteredItems[index]);
-///             },
-///           ),
-///         ),
-///       ],
-///     );
-///   }
-/// }
-/// ```
-///
-/// **Settings categories**:
-/// ```dart
-/// class SettingsPage extends StatefulWidget {
-///   @override
-///   State<SettingsPage> createState() => _SettingsPageState();
-/// }
-///
-/// class _SettingsPageState extends State<SettingsPage> {
-///   int _categoryIndex = 0;
-///
-///   @override
-///   Widget build(BuildContext context) {
-///     return ACUIScaffold(
-///       appBar: ACUIAppBar(title: Text('Settings')),
-///       body: Padding(
-///         padding: EdgeInsets.all(ACUISpacing.md),
-///         child: Column(
-///           children: [
-///             ACUITabBar(
-///               tabs: ['General', 'Account', 'Privacy'],
-///               currentIndex: _categoryIndex,
-///               onTabSelected: (index) {
-///                 setState(() => _categoryIndex = index);
-///               },
-///             ),
-///             SizedBox(height: ACUISpacing.lg),
-///             Expanded(
-///               child: ACUITabView(
-///                 currentIndex: _categoryIndex,
-///                 children: [
-///                   GeneralSettings(),
-///                   AccountSettings(),
-///                   PrivacySettings(),
-///                 ],
-///               ),
-///             ),
-///           ],
-///         ),
-///       ),
-///     );
-///   }
-/// }
-/// ```
-///
-/// ## Composition
-///
-/// Works great with:
-/// - **ACUITabView**: Show content for selected tab
-/// - **IndexedStack**: Alternative to ACUITabView
-/// - **ACUIScaffold**: Tabs in app body
-/// - **Column**: Vertical layout with tab bar + content
-///
-/// ## Platform notes
-///
-/// - Uses Row with Expanded for equal-width tabs
-/// - AnimatedContainer for smooth color transitions (200ms)
-/// - GestureDetector for tap handling
-/// - No Material or Cupertino dependencies
-/// - Works identically on all platforms
-/// - Rounded segmented control style
-/// - Container padding: 2px, creates pill-shaped background
-///
-/// See also: [ACUITabView], [IndexedStack], [ACUIBottomNavigationBar]
-class ACUITabBar extends StatelessWidget {
+import '../../core/acui_app.dart';
+import '../../theme/acui_colors.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
+import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_shadows.dart';
+
+/// An Animal Island tab bar: rounded parchment container with a light header
+/// strip and compact pill tabs. The active tab is a teal pill (`#0CC0B5`)
+/// with cream text and a filled dot; inactive tabs show an outlined dot.
+class ACUITabBar extends StatefulWidget {
   const ACUITabBar({
     required this.tabs,
     required this.currentIndex,
     required this.onTabSelected,
+    this.icons,
     this.backgroundColor,
     this.selectedColor,
     this.unselectedColor,
+    this.showContainer = true,
+    this.activeShadow = true,
     super.key,
   });
 
   final List<String> tabs;
   final int currentIndex;
   final ValueChanged<int> onTabSelected;
+  final List<Widget?>? icons;
   final Color? backgroundColor;
   final Color? selectedColor;
   final Color? unselectedColor;
+  final bool showContainer;
+  final bool activeShadow;
+
+  @override
+  State<ACUITabBar> createState() => _ACUITabBarState();
+}
+
+class _ACUITabBarState extends State<ACUITabBar> {
+  int? _hoveredIndex;
+  int? _focusedIndex;
+  final List<FocusNode> _focusNodes = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _syncFocusNodes(widget.tabs.length);
+  }
+
+  @override
+  void didUpdateWidget(ACUITabBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.tabs.length != widget.tabs.length) {
+      _syncFocusNodes(widget.tabs.length);
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final node in _focusNodes) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  void _syncFocusNodes(int count) {
+    while (_focusNodes.length < count) {
+      _focusNodes.add(FocusNode());
+    }
+    while (_focusNodes.length > count) {
+      _focusNodes.removeLast().dispose();
+    }
+  }
+
+  void _select(int index) {
+    if (index < 0 || index >= widget.tabs.length) return;
+    widget.onTabSelected(index);
+  }
+
+  KeyEventResult _handleKey(int index, KeyEvent event) {
+    if (event is! KeyDownEvent || widget.tabs.isEmpty) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    int? next;
+    if (key == LogicalKeyboardKey.arrowRight) {
+      next = (index + 1) % widget.tabs.length;
+    } else if (key == LogicalKeyboardKey.arrowLeft) {
+      next = (index - 1 + widget.tabs.length) % widget.tabs.length;
+    } else if (key == LogicalKeyboardKey.home) {
+      next = 0;
+    } else if (key == LogicalKeyboardKey.end) {
+      next = widget.tabs.length - 1;
+    } else if (key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.space) {
+      _select(index);
+      return KeyEventResult.handled;
+    }
+    if (next == null) return KeyEventResult.ignored;
+    _select(next);
+    _focusNodes[next].requestFocus();
+    return KeyEventResult.handled;
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveBackgroundColor = backgroundColor ?? theme.surfaceColor;
-    final effectiveSelectedColor = selectedColor ?? theme.primaryColor;
-    final effectiveUnselectedColor =
-        unselectedColor ?? theme.textSecondaryColor;
+    final selected =
+        widget.selectedColor ??
+        (theme.primaryColor == ACUIColors.primary
+            ? ACUIReferenceColors.tabActive
+            : theme.primaryColor);
+    final unselected = widget.unselectedColor ?? theme.textColor;
+    final headerTint = theme.isDark
+        ? ACUIReferenceColors.white.withValues(alpha: 0.06)
+        : ACUIReferenceColors.white.withValues(alpha: 0.60);
+    final headerColor = Color.alphaBlend(headerTint, theme.backgroundColor);
+
+    final row = Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        for (var i = 0; i < widget.tabs.length; i++)
+          _TabItem(
+            label: widget.tabs[i],
+            icon: widget.icons != null && i < widget.icons!.length
+                ? widget.icons![i]
+                : null,
+            selected: i == widget.currentIndex,
+            focused: _focusedIndex == i,
+            hovered: _hoveredIndex == i,
+            selectedColor: selected,
+            unselectedColor: unselected,
+            activeShadow: widget.activeShadow,
+            focusNode: _focusNodes[i],
+            onFocusChange: (focused) =>
+                setState(() => _focusedIndex = focused ? i : null),
+            onKeyEvent: (node, event) => _handleKey(i, event),
+            onHover: (hovered) =>
+                setState(() => _hoveredIndex = hovered ? i : null),
+            onTap: () => _select(i),
+          ),
+      ],
+    );
+
+    if (!widget.showContainer) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: row,
+      );
+    }
 
     return Container(
-      padding: const EdgeInsets.all(ACUISpacing.xxs),
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: effectiveBackgroundColor,
-        borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
+        color: widget.backgroundColor ?? headerColor,
+        borderRadius: BorderRadius.circular(ACUIBorderRadius.referenceLg),
+        border: Border.all(color: theme.borderLightColor, width: 2),
       ),
       child: Row(
-        children: List.generate(tabs.length, (index) {
-          final isSelected = index == currentIndex;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => onTabSelected(index),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: ACUISpacing.md,
-                  vertical: ACUISpacing.sm,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected
-                      ? effectiveSelectedColor
-                      : const Color(0x00000000),
-                  borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                ),
-                child: Center(
-                  child: Text(
-                    tabs[index],
-                    style: ACUITextStyles.labelLarge.copyWith(
-                      color: isSelected
-                          ? theme.surfaceColor
-                          : effectiveUnselectedColor,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
+        mainAxisSize: MainAxisSize.min,
+        children: [Flexible(child: row)],
       ),
     );
   }
+}
+
+class _TabItem extends StatelessWidget {
+  const _TabItem({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.focused,
+    required this.hovered,
+    required this.selectedColor,
+    required this.unselectedColor,
+    required this.activeShadow,
+    required this.focusNode,
+    required this.onFocusChange,
+    required this.onKeyEvent,
+    required this.onHover,
+    required this.onTap,
+  });
+
+  final String label;
+  final Widget? icon;
+  final bool selected;
+  final bool focused;
+  final bool hovered;
+  final Color selectedColor;
+  final Color unselectedColor;
+  final bool activeShadow;
+  final FocusNode focusNode;
+  final ValueChanged<bool> onFocusChange;
+  final KeyEventResult Function(FocusNode, KeyEvent) onKeyEvent;
+  final ValueChanged<bool> onHover;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ACUITheme.of(context);
+    final background = selected
+        ? selectedColor
+        : hovered
+        ? theme.primaryColor.withValues(alpha: 0.10)
+        : ACUIReferenceColors.transparent;
+    final foreground = selected
+        ? ACUIReferenceColors.tabActiveText
+        : unselectedColor;
+
+    Widget tab = AnimatedContainer(
+      duration: ACUIAnimations.normal,
+      curve: ACUIAnimations.standard,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(ACUIBorderRadius.referenceLg),
+        boxShadow: selected && activeShadow ? ACUIShadows.tabActive : null,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _TabDot(selected: selected, color: foreground),
+          if (icon != null) ...[
+            const SizedBox(width: 8),
+            AnimatedScale(
+              duration: ACUIAnimations.normal,
+              curve: ACUIAnimations.standard,
+              scale: selected ? 1.2 : 1,
+              child: icon,
+            ),
+          ],
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: ACUITextStyles.labelLarge.copyWith(
+                fontSize: 14,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+                color: foreground,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (focused) {
+      tab = CustomPaint(
+        foregroundPainter: _TabFocusRing(
+          color: theme.primaryColor,
+          radius: ACUIBorderRadius.referenceLg,
+        ),
+        child: tab,
+      );
+    }
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Focus(
+        focusNode: focusNode,
+        onFocusChange: onFocusChange,
+        onKeyEvent: onKeyEvent,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => onHover(true),
+          onExit: (_) => onHover(false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: tab,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TabDot extends StatelessWidget {
+  const _TabDot({required this.selected, required this.color});
+
+  final bool selected;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 6,
+      height: 6,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: selected ? color : ACUIReferenceColors.transparent,
+        border: selected ? null : Border.all(color: color, width: 1.5),
+      ),
+    );
+  }
+}
+
+class _TabFocusRing extends CustomPainter {
+  const _TabFocusRing({required this.color, required this.radius});
+
+  final Color color;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(-3, -3, size.width + 6, size.height + 6),
+      Radius.circular(radius + 3),
+    );
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_TabFocusRing oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.radius != radius;
 }

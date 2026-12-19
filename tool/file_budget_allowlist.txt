@@ -1,0 +1,7 @@
+# Legacy files temporarily over the modularity budget.
+# Do not add new entries without a plan to split the file.
+example/lib/pages/navigation_transitions_page.dart
+example/lib/pages/scaffolds_page.dart
+
+# Manual visual audit with external golden files; not part of the standard gate.
+test/_visual_audit_test.dart

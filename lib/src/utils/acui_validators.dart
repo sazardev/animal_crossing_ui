@@ -53,13 +53,13 @@ class ACUIValidators {
     if (password.length >= 12) strength++;
 
     // Contains uppercase
-    if (password.contains(RegExp(r'[A-Z]'))) strength++;
+    if (password.contains(RegExp('[A-Z]'))) strength++;
 
     // Contains lowercase
-    if (password.contains(RegExp(r'[a-z]'))) strength++;
+    if (password.contains(RegExp('[a-z]'))) strength++;
 
     // Contains number
-    if (password.contains(RegExp(r'[0-9]'))) strength++;
+    if (password.contains(RegExp('[0-9]'))) strength++;
 
     // Contains special character
     if (password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'))) strength++;
@@ -116,7 +116,7 @@ class ACUIValidators {
       return 'Email is required! 📧';
     }
     if (!isValidEmail(value)) {
-      return 'That doesn\'t look like a valid email! 🤔';
+      return "That doesn't look like a valid email! 🤔";
     }
     return null;
   }

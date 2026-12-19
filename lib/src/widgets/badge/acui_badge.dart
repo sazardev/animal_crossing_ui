@@ -1,231 +1,158 @@
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_text_styles.dart';
 
-/// Notification badges for your UI, like unread Nook Miles rewards.
+import '../../core/acui_app.dart';
+import '../../theme/acui_palette.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
+import '../../utils/acui_shadows.dart';
+
+/// Size of the badge indicator.
+enum ACUIBadgeSize { small, medium }
+
+/// A circular or pill-shaped count badge in the island palette.
 ///
-/// ## What it does
-///
-/// Displays a small badge (dot or label) overlaid on another widget. Perfect for
-/// showing notification counts, status indicators, or unread item counts. The badge
-/// positions itself in the top-right corner by default but can be adjusted with offset.
-///
-/// ## Contract
-///
-/// - **child**: The widget to overlay the badge on (required)
-/// - **label**: Optional text to display in badge. If null, shows a simple dot
-/// - **badgeColor**: Badge background color (defaults to theme error color)
-/// - **textColor**: Badge text color (defaults to theme surface color)
-/// - **offset**: Position adjustment from top-right corner (defaults to 0,0)
-/// - **showBadge**: Whether to show the badge (defaults to true)
-///
-/// Badge sizing:
-/// - Dot badge: 16x16px circular
-/// - Label badge: Auto-sized with 6px horizontal, 2px vertical padding
-/// - Text style: labelSmall from theme
-///
-/// ## Quick start
-///
-/// ```dart
-/// // Simple notification dot
-/// ACUIBadge(
-///   child: ACUIIcon(Icons.mail_outline, size: 24),
-/// )
-///
-/// // Notification count
-/// ACUIBadge(
-///   label: '5',
-///   child: ACUIIcon(Icons.notifications_outlined, size: 24),
-/// )
-///
-/// // Conditional badge (new messages indicator)
-/// ACUIBadge(
-///   showBadge: unreadCount > 0,
-///   label: '$unreadCount',
-///   child: ACUIIcon(Icons.chat_bubble_outline, size: 24),
-/// )
-///
-/// // Custom positioned badge
-/// ACUIBadge(
-///   label: 'NEW',
-///   offset: Offset(-8, -8), // Move further top-right
-///   badgeColor: ACUITheme.of(context).successColor,
-///   child: ACUIButton(
-///     label: 'Feature',
-///     onPressed: () {},
-///   ),
-/// )
-///
-/// // Shopping cart with item count
-/// ACUIBadge(
-///   label: cartItems.length > 99 ? '99+' : '${cartItems.length}',
-///   child: ACUIIcon(Icons.shopping_cart_outlined, size: 28),
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Accessibility**: Badge is purely visual. Ensure parent widget has proper
-/// semantic labels:
-/// ```dart
-/// Semantics(
-///   label: 'Messages, $unreadCount unread',
-///   child: ACUIBadge(
-///     label: '$unreadCount',
-///     child: ACUIIcon(Icons.mail, size: 24),
-///   ),
-/// )
-/// ```
-///
-/// **Performance**: Badge uses Stack with Clip.none for overflow. This is
-/// efficient but watch for excessive nesting.
-///
-/// **Large numbers**: Cap labels at reasonable lengths (e.g., "99+") to prevent
-/// layout overflow:
-/// ```dart
-/// final displayCount = count > 99 ? '99+' : '$count';
-/// ACUIBadge(label: displayCount, child: icon)
-/// ```
-///
-/// **Animation**: Badge does not animate. For animated appearance, wrap in
-/// AnimatedOpacity or AnimatedScale:
-/// ```dart
-/// AnimatedScale(
-///   scale: showNotification ? 1.0 : 0.0,
-///   duration: Duration(milliseconds: 200),
-///   child: ACUIBadge(label: '1', child: icon),
-/// )
-/// ```
-///
-/// ## Common patterns
-///
-/// **Bottom navigation with badges**:
-/// ```dart
-/// ACUIBottomNavigationBar(
-///   items: [
-///     ACUIBottomNavigationBarItem(
-///       icon: ACUIBadge(
-///         label: '$messageCount',
-///         showBadge: messageCount > 0,
-///         child: Icon(Icons.chat),
-///       ),
-///       label: 'Messages',
-///     ),
-///     // ... other items
-///   ],
-/// )
-/// ```
-///
-/// **AppBar action with notification**:
-/// ```dart
-/// ACUIAppBar(
-///   actions: [
-///     ACUIBadge(
-///       showBadge: hasNewAlerts,
-///       child: IconButton(
-///         icon: Icon(Icons.notifications),
-///         onPressed: () => Navigator.push(...),
-///       ),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Profile picture with online status**:
-/// ```dart
-/// ACUIBadge(
-///   badgeColor: user.isOnline ? Colors.green : Colors.grey,
-///   offset: Offset(-2, -2),
-///   child: ACUIAvatar(
-///     radius: 20,
-///     image: NetworkImage(user.avatarUrl),
-///   ),
-/// )
-/// ```
-///
-/// **Settings with "New" indicator**:
-/// ```dart
-/// ACUIListTile(
-///   leading: ACUIBadge(
-///     label: 'NEW',
-///     badgeColor: theme.primaryColor,
-///     child: Icon(Icons.settings),
-///   ),
-///   title: Text('New Feature Settings'),
-///   onTap: () {},
-/// )
-/// ```
-///
-/// ## Composition
-///
-/// Works great with:
-/// - **ACUIIcon**: Most common use case for icon badges
-/// - **ACUIAvatar**: Status indicators on profile pictures
-/// - **ACUIButton**: "New" or notification indicators on buttons
-/// - **ACUIBottomNavigationBarItem**: Notification badges on nav items
-///
-/// ## Platform notes
-///
-/// - Badge uses Stack with Clip.none - renders correctly on all platforms
-/// - No Material or Cupertino dependencies - pure positioning logic
-/// - Dot badge uses BoxShape.circle for perfect circles everywhere
-/// - Label badge uses BorderRadius.circular(8) for rounded rectangle
-///
-/// See also: [ACUIIcon], [ACUIAvatar], [ACUIBottomNavigationBar]
+/// Wraps [child] with a badge anchored to its top-right corner (centered on
+/// the corner, translated 50% / -50%), outlined with a 2px cream ring and the
+/// soft elevation shadow. Set [standalone] to render the badge on its own
+/// without ring/shadow, or [isDot] for a plain notification dot.
 class ACUIBadge extends StatelessWidget {
   const ACUIBadge({
-    required this.child,
+    this.child,
     this.label,
     this.badgeColor,
     this.textColor,
-    this.offset = const Offset(0, 0),
+    this.offset = Offset.zero,
     this.showBadge = true,
+    this.islandColor,
+    this.size = ACUIBadgeSize.medium,
+    this.isDot = false,
+    this.standalone = false,
+    this.semanticLabel,
     super.key,
   });
 
-  final Widget child;
+  final Widget? child;
   final String? label;
   final Color? badgeColor;
   final Color? textColor;
   final Offset offset;
   final bool showBadge;
+  final ACUIIslandColor? islandColor;
+  final ACUIBadgeSize size;
+  final bool isDot;
+  final bool standalone;
+
+  /// Optional accessibility label announced for the badge itself.
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveBadgeColor = badgeColor ?? theme.errorColor;
-    final effectiveTextColor = textColor ?? theme.surfaceColor;
+    final tone = islandColor;
+    final effectiveBadgeColor =
+        badgeColor ?? tone?.solid ?? ACUIReferenceColors.badgeDefault;
+    final effectiveTextColor =
+        textColor ?? tone?.onSolid ?? ACUIReferenceColors.white;
+    final isSmall = size == ACUIBadgeSize.small;
+    final double diameter = isSmall ? 16 : 20;
+    final double fontSize = isSmall ? 9 : 10;
+    final bool isCircle = isDot || (label != null && label!.runes.length <= 2);
+
+    Widget indicator = Container(
+      height: isDot ? 10 : diameter,
+      width: isDot ? 10 : (isCircle ? diameter : null),
+      constraints: isDot || isCircle
+          ? null
+          : BoxConstraints(minWidth: diameter),
+      padding: isDot || isCircle
+          ? null
+          : EdgeInsets.symmetric(horizontal: isSmall ? 4 : 6),
+      decoration: BoxDecoration(
+        color: effectiveBadgeColor,
+        borderRadius: BorderRadius.circular(999),
+        border: standalone
+            ? null
+            : Border.all(color: theme.backgroundColor, width: 2),
+        boxShadow: standalone ? null : ACUIShadows.sm,
+      ),
+      child: isDot || label == null
+          ? null
+          : isCircle
+          ? Center(
+              child: Text(
+                label!,
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.clip,
+                style: ACUITextStyles.labelMedium.copyWith(
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w700,
+                  height: 1,
+                  letterSpacing: 0,
+                  color: effectiveTextColor,
+                ),
+              ),
+            )
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  label!,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: ACUITextStyles.labelMedium.copyWith(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w700,
+                    height: 1,
+                    color: effectiveTextColor,
+                  ),
+                ),
+              ],
+            ),
+    );
+
+    final badgeDescription =
+        semanticLabel ??
+        (isDot
+            ? 'Notification'
+            : (label == null ? 'Badge' : '$label notifications'));
+    indicator = Semantics(
+      container: true,
+      label: badgeDescription,
+      child: ExcludeSemantics(child: indicator),
+    );
+
+    if (!standalone) {
+      indicator = TweenAnimationBuilder<double>(
+        key: ValueKey(label),
+        tween: Tween<double>(begin: 0.6, end: 1),
+        duration: ACUIAnimations.normal,
+        curve: ACUIAnimations.standard,
+        builder: (context, value, child) {
+          return Opacity(
+            opacity: value.clamp(0.0, 1.0),
+            child: Transform.scale(scale: value, child: child),
+          );
+        },
+        child: indicator,
+      );
+    }
+
+    if (standalone || child == null) return indicator;
 
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        child,
+        child!,
         if (showBadge)
           Positioned(
             right: offset.dx,
             top: offset.dy,
-            child: Container(
-              padding: label != null
-                  ? const EdgeInsets.symmetric(horizontal: 6, vertical: 2)
-                  : null,
-              constraints: label != null
-                  ? null
-                  : const BoxConstraints(minWidth: 16, minHeight: 16),
-              decoration: BoxDecoration(
-                color: effectiveBadgeColor,
-                shape: label != null ? BoxShape.rectangle : BoxShape.circle,
-                borderRadius: label != null ? BorderRadius.circular(8) : null,
-              ),
-              child: label != null
-                  ? Center(
-                      child: Text(
-                        label!,
-                        style: ACUITextStyles.labelSmall.copyWith(
-                          color: effectiveTextColor,
-                        ),
-                      ),
-                    )
-                  : null,
+            child: FractionalTranslation(
+              translation: const Offset(0.5, -0.5),
+              child: indicator,
             ),
           ),
       ],

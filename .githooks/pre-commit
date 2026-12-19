@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+mapfile -t STAGED < <(git diff --cached --name-only --diff-filter=ACM)
+if ((${#STAGED[@]} == 0)); then
+  exit 0
+fi
+
+tool/security_scan.sh --staged
+
+mapfile -t DART_FILES < <(printf '%s\n' "${STAGED[@]}" | grep -E '^(lib|test|example/lib|example/test)/.*\.dart$' || true)
+if ((${#DART_FILES[@]} > 0)); then
+  echo "==> Checking Dart formatting for staged files..."
+  dart format --output=none --set-exit-if-changed "${DART_FILES[@]}"
+fi
+
+tool/file_budget.sh --staged
+
+echo "==> Running analyzer (pre-commit)..."
+if ! flutter analyze --no-pub; then
+  echo "Analyzer failed. Fix issues before committing (see STACK.md)." >&2
+  exit 1
+fi
+
+echo "✓ pre-commit checks passed."

@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-19
+
+### Added
+- Reference design system: semantic tokens in `ACUIReferenceColors`, derived theme tokens in `ACUIThemeData`, bundled Nunito typography, self-contained SVG icons, and palette/motion helpers.
+- New primitives: `ACUISkeleton`, `ACUITag`, `ACUITitle`, modal building blocks (`ACUIModalRoute`, `ACUIModalButton`, `ACUIModalSurface`), animated wrappers, hover builder, and notice helpers.
+- Accessibility and visual coverage: semantics/keyboard tests, game component tests, theme token tests, and a manual visual audit gallery.
+- Maintainer docs and tooling: `DESIGN.md`, `ARCHITECTURE.md`, `STACK.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `AGENTS.md`, versioned git hooks, security scan, file budget checks, and CI workflow.
+
+### Changed
+- Reworked 60+ widgets (buttons, inputs, selection controls, dropdowns, tabs, tables, pickers, dialogs, navigation, progress, and game components) to match the reference visual language.
+- Theme presets now derive component tokens from their palette in both light and dark modes.
+- Expanded accessibility with semantics, visible focus, keyboard navigation, contrast-aware foregrounds, and reduced-motion support.
+- Refreshed the example app across component catalogs, forms, navigation, tables, themes, and layouts, with Linux and web support.
+
+### Fixed
+- Corrected switch thumb geometry, tooltip overlay layout, dropdown keyboard navigation, button custom colors and loading states, text field states, picker panels, and dialog contrast.
+- Replaced decorative emoji and glyphs in game widgets with drawn motifs and text.
+
 ## [0.4.0] - 2025-11-23
 
 ### Added

@@ -100,7 +100,7 @@ class ACUILayouts {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (var section in sections) ...[
+          for (final section in sections) ...[
             if (section.title != null) ...[
               Padding(
                 padding: const EdgeInsets.only(
@@ -193,7 +193,7 @@ class ACUILayouts {
 
 /// 📑 A section for sectioned lists
 class ACUILayoutSection {
-  const ACUILayoutSection({this.title, required this.items});
+  const ACUILayoutSection({required this.items, this.title});
 
   final String? title;
   final List<Widget> items;

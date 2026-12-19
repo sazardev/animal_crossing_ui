@@ -1,11 +1,18 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
 import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
+import '../../theme/acui_colors.dart';
+import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
+import '../common/acui_svg_icon.dart';
 
-/// Sort direction for table columns.
+part 'parts/table_cells.dart';
+part 'parts/table_row.dart';
+
 enum ACUITableSortDirection {
   /// Ascending order (A-Z, 0-9)
   ascending,
@@ -196,296 +203,171 @@ class ACUITable<T> extends StatelessWidget {
     this.rowColor,
     this.alternateRowColor,
     this.borderColor,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: ACUISpacing.md,
-      vertical: ACUISpacing.sm,
-    ),
+    this.padding = const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
     this.headerPadding,
     this.rowHeight,
-    this.headerHeight = 48.0,
+    this.headerHeight = 54.0,
     this.emptyWidget,
     this.borderRadius,
-    this.showBorder = true,
+    this.showBorder = false,
     super.key,
   });
 
-  /// Column definitions.
   final List<ACUITableColumn<T>> columns;
-
-  /// Data rows to display.
   final List<T> rows;
-
-  /// Extracts cell value from row data for a given column.
   final String Function(T row, ACUITableColumn<T> column) rowBuilder;
-
-  /// Called when a row is tapped.
   final void Function(T row)? onRowTap;
-
-  /// Called when a sortable column header is tapped.
   final void Function(String columnKey, ACUITableSortDirection direction)?
   onSort;
-
-  /// Currently sorted column key.
   final String? sortColumnKey;
-
-  /// Current sort direction.
   final ACUITableSortDirection? sortDirection;
-
-  /// Whether to alternate row colors.
   final bool striped;
-
-  /// Whether to show the header row.
   final bool showHeader;
-
-  /// Header row background color.
   final Color? headerColor;
-
-  /// Data row background color.
   final Color? rowColor;
-
-  /// Alternate row color when striped.
   final Color? alternateRowColor;
-
-  /// Border color.
   final Color? borderColor;
-
-  /// Padding inside cells.
   final EdgeInsets padding;
-
-  /// Padding inside header cells. Defaults to padding if not specified.
   final EdgeInsets? headerPadding;
-
-  /// Fixed height for data rows. If null, rows size to content.
   final double? rowHeight;
-
-  /// Height for header row.
   final double headerHeight;
-
-  /// Widget to display when rows is empty.
   final Widget? emptyWidget;
-
-  /// Border radius for the table container.
   final double? borderRadius;
-
-  /// Whether to show table border.
   final bool showBorder;
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveHeaderColor =
-        headerColor ?? theme.primaryColor.withValues(alpha: 0.1);
-    final effectiveRowColor = rowColor ?? theme.surfaceColor;
+    final effectiveHeaderColor = headerColor ?? theme.contentColor;
+    final effectiveRowColor = rowColor ?? theme.contentColor;
     final effectiveAlternateColor =
-        alternateRowColor ?? theme.backgroundColor.withValues(alpha: 0.5);
+        alternateRowColor ?? ACUIColors.background.withValues(alpha: 0.6);
     final effectiveBorderColor =
-        borderColor ?? theme.borderColor.withValues(alpha: 0.3);
-    final effectiveBorderRadius = borderRadius ?? ACUIBorderRadius.md;
-    final effectiveHeaderPadding = headerPadding ?? padding;
+        borderColor ?? ACUIReferenceColors.tableDivider;
+    final effectiveBorderRadius = borderRadius ?? ACUIBorderRadius.table;
+    final effectiveHeaderPadding =
+        headerPadding ??
+        EdgeInsets.symmetric(
+          horizontal: padding.left,
+          vertical: 16,
+        );
 
-    if (rows.isEmpty && emptyWidget != null) {
-      return emptyWidget!;
-    }
+    if (rows.isEmpty && emptyWidget != null) return emptyWidget!;
 
     return Container(
       decoration: BoxDecoration(
+        color: theme.contentColor,
         borderRadius: BorderRadius.circular(effectiveBorderRadius),
-        border: showBorder ? Border.all(color: effectiveBorderColor) : null,
+        border: showBorder
+            ? Border.all(color: effectiveBorderColor, width: 1.5)
+            : null,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Header
-          if (showHeader)
-            Container(
-              height: headerHeight,
-              decoration: BoxDecoration(
-                color: effectiveHeaderColor,
-                border: Border(bottom: BorderSide(color: effectiveBorderColor)),
-              ),
-              child: Row(
-                children: columns.map((column) {
-                  return _buildHeaderCell(
-                    context,
-                    column,
-                    effectiveHeaderPadding,
-                    theme,
-                  );
-                }).toList(),
-              ),
-            ),
-
-          // Rows
-          if (rows.isEmpty)
-            Padding(
-              padding: const EdgeInsets.all(ACUISpacing.xl),
-              child: Text(
-                'No data available',
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: theme.textColor.withValues(alpha: 0.5),
+      padding: const EdgeInsets.all(6),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(effectiveBorderRadius - 4),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (showHeader)
+              Container(
+                height: headerHeight,
+                decoration: BoxDecoration(color: effectiveHeaderColor),
+                child: Row(
+                  children: [
+                    for (final column in columns)
+                      _TableHeaderCell<T>(
+                        column: column,
+                        padding: effectiveHeaderPadding,
+                        theme: theme,
+                        sortColumnKey: sortColumnKey,
+                        sortDirection: sortDirection,
+                        onSort: onSort,
+                      ),
+                  ],
                 ),
               ),
-            )
-          else
-            ...rows.asMap().entries.map((entry) {
-              final index = entry.key;
-              final row = entry.value;
-              final isAlternate = striped && index.isOdd;
-              final backgroundColor = isAlternate
-                  ? effectiveAlternateColor
-                  : effectiveRowColor;
-
-              return _buildRow(
-                context,
-                row,
-                backgroundColor,
-                effectiveBorderColor,
-                index == rows.length - 1,
-                theme,
-              );
-            }),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildHeaderCell(
-    BuildContext context,
-    ACUITableColumn<T> column,
-    EdgeInsets cellPadding,
-    ACUIThemeData theme,
-  ) {
-    final alignment = _getAlignment(column.alignment);
-
-    Widget content;
-    if (column.headerBuilder != null) {
-      content = column.headerBuilder!();
-    } else {
-      content = Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Flexible(
-            child: Text(
-              column.label,
-              style: ACUITextStyles.labelLarge.copyWith(
-                color: theme.textColor,
-                fontWeight: FontWeight.w600,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          if (column.sortable && sortColumnKey == column.key) ...[
-            const SizedBox(width: ACUISpacing.xs),
-            Text(
-              sortDirection == ACUITableSortDirection.ascending ? '↑' : '↓',
-              style: TextStyle(
-                color: theme.primaryColor,
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            if (showHeader) _TableDashedDivider(color: effectiveBorderColor),
+            if (rows.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 60,
+                ),
+                child: Text(
+                  'No data available',
+                  textAlign: TextAlign.center,
+                  style: ACUITextStyles.bodyMedium.copyWith(
+                    color: theme.textSecondaryColor,
+                  ),
+                ),
+              )
+            else
+              for (var index = 0; index < rows.length; index++)
+                _IslandTableRow(
+                  backgroundColor: striped && index.isOdd
+                      ? effectiveAlternateColor
+                      : effectiveRowColor,
+                  showDivider: index != rows.length - 1,
+                  dividerColor: effectiveBorderColor,
+                  height: rowHeight,
+                  onTap: onRowTap == null ? null : () => onRowTap!(rows[index]),
+                  child: Row(
+                    children: [
+                      for (final column in columns)
+                        _TableCell<T>(
+                          row: rows[index],
+                          column: column,
+                          rowBuilder: rowBuilder,
+                          padding: padding,
+                          theme: theme,
+                        ),
+                    ],
+                  ),
+                ),
           ],
-        ],
-      );
-    }
-
-    Widget cell = Container(
-      padding: cellPadding,
-      alignment: alignment,
-      child: content,
-    );
-
-    if (column.sortable) {
-      cell = GestureDetector(
-        onTap: () {
-          if (onSort != null) {
-            final newDirection =
-                sortColumnKey == column.key &&
-                    sortDirection == ACUITableSortDirection.ascending
-                ? ACUITableSortDirection.descending
-                : ACUITableSortDirection.ascending;
-            onSort!(column.key, newDirection);
-          }
-        },
-        child: MouseRegion(cursor: SystemMouseCursors.click, child: cell),
-      );
-    }
-
-    if (column.width != null) {
-      return SizedBox(width: column.width, child: cell);
-    }
-    return Expanded(flex: column.flex, child: cell);
-  }
-
-  Widget _buildRow(
-    BuildContext context,
-    T row,
-    Color backgroundColor,
-    Color borderColor,
-    bool isLast,
-    ACUIThemeData theme,
-  ) {
-    Widget rowWidget = Container(
-      height: rowHeight,
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        border: isLast ? null : Border(bottom: BorderSide(color: borderColor)),
-      ),
-      child: Row(
-        children: columns.map((column) {
-          return _buildCell(context, row, column, theme);
-        }).toList(),
+        ),
       ),
     );
-
-    if (onRowTap != null) {
-      rowWidget = GestureDetector(
-        onTap: () => onRowTap!(row),
-        child: MouseRegion(cursor: SystemMouseCursors.click, child: rowWidget),
-      );
-    }
-
-    return rowWidget;
   }
+}
 
-  Widget _buildCell(
-    BuildContext context,
-    T row,
-    ACUITableColumn<T> column,
-    ACUIThemeData theme,
-  ) {
-    final alignment = _getAlignment(column.alignment);
+class _TableDashedDivider extends StatelessWidget {
+  const _TableDashedDivider({required this.color});
 
-    Widget content;
-    if (column.cellBuilder != null) {
-      content = column.cellBuilder!(row);
-    } else {
-      final value = rowBuilder(row, column);
-      content = Text(
-        value,
-        style: ACUITextStyles.bodyMedium.copyWith(color: theme.textColor),
-        overflow: TextOverflow.ellipsis,
-      );
-    }
+  final Color color;
 
-    final cell = Container(
-      padding: padding,
-      alignment: alignment,
-      child: ClipRect(child: content),
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 1,
+      width: double.infinity,
+      child: CustomPaint(painter: _DashedLinePainter(color: color)),
     );
+  }
+}
 
-    if (column.width != null) {
-      return SizedBox(width: column.width, child: cell);
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    const dash = 6.0;
+    const gap = 6.0;
+    const inset = 20.0;
+    var x = inset;
+    while (x < size.width - inset) {
+      final end = (x + dash).clamp(0.0, size.width - inset);
+      canvas.drawLine(Offset(x, 0.5), Offset(end, 0.5), paint);
+      x += dash + gap;
     }
-    return Expanded(flex: column.flex, child: cell);
   }
 
-  Alignment _getAlignment(ACUITableColumnAlignment alignment) {
-    return switch (alignment) {
-      ACUITableColumnAlignment.start => Alignment.centerLeft,
-      ACUITableColumnAlignment.center => Alignment.center,
-      ACUITableColumnAlignment.end => Alignment.centerRight,
-    };
-  }
+  @override
+  bool shouldRepaint(_DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }

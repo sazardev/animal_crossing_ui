@@ -1,218 +1,19 @@
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
 
-/// Empty state displays for when your pockets are empty.
+import '../../core/acui_app.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_painters.dart';
+import '../buttons/acui_button.dart';
+
+/// Size of [ACUIEmptyState].
+enum ACUIEmptyStateSize { small, medium, large }
+
+/// A friendly "no data" placeholder in the Animal Island style.
 ///
-/// ## What it does
-///
-/// Shows centered message with optional icon, title, and action button when
-/// there's no content to display. Uses friendly, encouraging messaging to guide
-/// users toward actions. Vertically and horizontally centered with consistent spacing.
-///
-/// ## Contract
-///
-/// - **message**: Main explanatory text (required)
-/// - **title**: Optional bold heading above message
-/// - **icon**: Optional widget displayed above title (typically large icon/image)
-/// - **action**: Optional callback when action button is pressed
-/// - **actionLabel**: Button text (required if action provided)
-///
-/// Visual specs:
-/// - Centered with mainAxisAlignment.center
-/// - Icon size: 80x80px (constrained by SizedBox)
-/// - Title: 24px bold
-/// - Message: 16px with 70% opacity
-/// - Action button: 24px horizontal, 12px vertical padding, 12px border radius
-/// - Text alignment: center for all text
-///
-/// ## Quick start
-///
-/// ```dart
-/// // Basic empty state
-/// ACUIEmptyState(
-///   message: 'No messages yet',
-/// )
-///
-/// // With title and icon
-/// ACUIEmptyState(
-///   icon: Icon(Icons.inbox_outlined, size: 80),
-///   title: 'No Items',
-///   message: 'Your inventory is empty. Start collecting items!',
-/// )
-///
-/// // With action button
-/// ACUIEmptyState(
-///   icon: Icon(Icons.people_outline, size: 80),
-///   title: 'No Friends Yet',
-///   message: 'Connect with other players to see them here.',
-///   action: () => Navigator.pushNamed(context, '/add-friends'),
-///   actionLabel: 'Add Friends',
-/// )
-///
-/// // Custom icon widget
-/// ACUIEmptyState(
-///   icon: Image.asset('assets/empty_mailbox.png', width: 80, height: 80),
-///   title: 'Mailbox Empty',
-///   message: 'Check back later for new mail from villagers!',
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Sizing**: EmptyState doesn't constrain its own size. Wrap in Expanded or
-/// SizedBox to control dimensions:
-/// ```dart
-/// Expanded(
-///   child: ACUIEmptyState(message: 'No items'),
-/// )
-/// ```
-///
-/// **List fallback**: Use with conditional rendering in lists:
-/// ```dart
-/// items.isEmpty
-///   ? ACUIEmptyState(
-///       message: 'No items to display',
-///       action: loadItems,
-///       actionLabel: 'Refresh',
-///     )
-///   : ListView.builder(...)
-/// ```
-///
-/// **Icons**: icon prop accepts any widget but typically uses Icon or Image:
-/// ```dart
-/// // Icon
-/// icon: Icon(Icons.search, size: 80, color: theme.textSecondaryColor)
-///
-/// // Image
-/// icon: Image.asset('assets/empty.png', width: 80, height: 80)
-///
-/// // Custom widget
-/// icon: ACUIAvatar(radius: 40, child: Text('?', style: TextStyle(fontSize: 48)))
-/// ```
-///
-/// **Accessibility**: Ensure empty states are announced:
-/// ```dart
-/// Semantics(
-///   label: '$title. $message',
-///   child: ACUIEmptyState(...),
-/// )
-/// ```
-///
-/// ## Common patterns
-///
-/// **Empty list fallback**:
-/// ```dart
-/// Widget build(BuildContext context) {
-///   if (items.isEmpty) {
-///     return ACUIEmptyState(
-///       icon: Icon(Icons.inventory_2_outlined, size: 80),
-///       title: 'No Items',
-///       message: 'Add your first item to get started.',
-///       action: () => showAddItemDialog(),
-///       actionLabel: 'Add Item',
-///     );
-///   }
-///
-///   return ListView.builder(
-///     itemCount: items.length,
-///     itemBuilder: (context, index) => ItemTile(items[index]),
-///   );
-/// }
-/// ```
-///
-/// **Search results**:
-/// ```dart
-/// if (searchResults.isEmpty)
-///   ACUIEmptyState(
-///     icon: Icon(Icons.search_off, size: 80),
-///     title: 'No Results',
-///     message: 'Try searching with different keywords.',
-///     action: () => searchController.clear(),
-///     actionLabel: 'Clear Search',
-///   )
-/// ```
-///
-/// **Error state**:
-/// ```dart
-/// FutureBuilder<Data>(
-///   future: fetchData(),
-///   builder: (context, snapshot) {
-///     if (snapshot.hasError) {
-///       return ACUIEmptyState(
-///         icon: Icon(Icons.error_outline, size: 80, color: theme.errorColor),
-///         title: 'Something Went Wrong',
-///         message: 'Unable to load data. Please try again.',
-///         action: () => setState(() {}), // Rebuild to retry
-///         actionLabel: 'Retry',
-///       );
-///     }
-///
-///     if (snapshot.hasData && snapshot.data!.isEmpty) {
-///       return ACUIEmptyState(message: 'No data available');
-///     }
-///
-///     return DataView(data: snapshot.data!);
-///   },
-/// )
-/// ```
-///
-/// **First-time user experience**:
-/// ```dart
-/// if (!hasCompletedOnboarding)
-///   ACUIEmptyState(
-///     icon: Image.asset('assets/welcome.png', width: 120, height: 120),
-///     title: 'Welcome to Island Life!',
-///     message: 'Let\'s set up your profile and start your adventure.',
-///     action: () => Navigator.pushNamed(context, '/onboarding'),
-///     actionLabel: 'Get Started',
-///   )
-/// ```
-///
-/// **Conditional actions**:
-/// ```dart
-/// ACUIEmptyState(
-///   icon: Icon(Icons.notifications_none, size: 80),
-///   title: 'No Notifications',
-///   message: hasNotificationsEnabled
-///     ? 'You\'re all caught up!'
-///     : 'Enable notifications to stay updated.',
-///   action: !hasNotificationsEnabled
-///     ? () => showEnableNotificationsDialog()
-///     : null,
-///   actionLabel: hasNotificationsEnabled ? null : 'Enable',
-/// )
-/// ```
-///
-/// **Collection completion**:
-/// ```dart
-/// if (collectedAll)
-///   ACUIEmptyState(
-///     icon: Icon(Icons.celebration, size: 80, color: theme.warningColor),
-///     title: 'Collection Complete!',
-///     message: 'You\'ve collected all ${totalItems} items. Amazing!',
-///     action: () => shareAchievement(),
-///     actionLabel: 'Share',
-///   )
-/// ```
-///
-/// ## Composition
-///
-/// Works great with:
-/// - **Icon/Image**: Empty state illustrations
-/// - **ListView**: Fallback when list is empty
-/// - **FutureBuilder/StreamBuilder**: Loading/error states
-/// - **Expanded**: Fill available space
-///
-/// ## Platform notes
-///
-/// - Center widget for horizontal and vertical centering
-/// - Column with MainAxisSize.min (shrinks to content)
-/// - All text uses TextAlign.center
-/// - 32px padding on all sides
-/// - Action button uses GestureDetector (no ripple)
-/// - Works identically on all platforms
-///
-/// See also: [ACUILoadingSpinner], [ACUIBanner]
+/// Centered artwork, 16px bold brown title, 13px muted description with 1.8
+/// line-height, optional dashed card wrapping and a primary action button.
 class ACUIEmptyState extends StatelessWidget {
   const ACUIEmptyState({
     required this.message,
@@ -220,6 +21,8 @@ class ACUIEmptyState extends StatelessWidget {
     this.icon,
     this.action,
     this.actionLabel,
+    this.bordered = false,
+    this.size = ACUIEmptyStateSize.medium,
     super.key,
   });
 
@@ -228,75 +31,105 @@ class ACUIEmptyState extends StatelessWidget {
   final Widget? icon;
   final VoidCallback? action;
   final String? actionLabel;
+  final bool bordered;
+  final ACUIEmptyStateSize size;
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    final double paddingV = switch (size) {
+      ACUIEmptyStateSize.small => 18,
+      ACUIEmptyStateSize.medium => 32,
+      ACUIEmptyStateSize.large => 40,
+    };
+    final double artwork = switch (size) {
+      ACUIEmptyStateSize.small => 48,
+      ACUIEmptyStateSize.medium => 80,
+      ACUIEmptyStateSize.large => 104,
+    };
+    final double titleSize = switch (size) {
+      ACUIEmptyStateSize.small => 14,
+      ACUIEmptyStateSize.medium => 16,
+      ACUIEmptyStateSize.large => 18,
+    };
+    final double messageSize = switch (size) {
+      ACUIEmptyStateSize.small => 12,
+      ACUIEmptyStateSize.medium => 13,
+      ACUIEmptyStateSize.large => 14,
+    };
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Icon
-            if (icon != null) ...[
-              SizedBox(width: 80, height: 80, child: icon),
-              const SizedBox(height: 24),
-            ],
-
-            // Title
-            if (title != null) ...[
-              Text(
+    final content = Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: size == ACUIEmptyStateSize.small ? 12 : 24,
+        vertical: paddingV,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (icon != null) ...[
+            SizedBox(
+              width: artwork,
+              height: artwork,
+              child: FittedBox(fit: BoxFit.contain, child: icon),
+            ),
+            SizedBox(height: size == ACUIEmptyStateSize.small ? 14 : 22),
+          ],
+          if (title != null) ...[
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: Text(
                 title!,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
+                textAlign: TextAlign.center,
+                style: ACUITextStyles.titleMedium.copyWith(
+                  fontSize: titleSize,
+                  fontWeight: FontWeight.w700,
+                  height: 1.5,
                   color: theme.textColor,
                 ),
-                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
-            ],
-
-            // Message
-            Text(
-              message,
-              style: TextStyle(
-                fontSize: 16,
-                color: theme.textColor.withValues(alpha: 0.7),
-              ),
-              textAlign: TextAlign.center,
             ),
-
-            // Action button
-            if (action != null && actionLabel != null) ...[
-              const SizedBox(height: 24),
-              GestureDetector(
-                onTap: action,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    actionLabel!,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: theme.textColor,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            const SizedBox(height: 8),
           ],
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 300),
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: ACUITextStyles.bodyMedium.copyWith(
+                fontSize: messageSize,
+                fontWeight: FontWeight.w500,
+                height: 1.8,
+                color: theme.textSecondaryColor,
+              ),
+            ),
+          ),
+          if (action != null && actionLabel != null) ...[
+            const SizedBox(height: 22),
+            ACUIButton(
+              variant: ACUIButtonVariant.primary,
+              size: ACUIButtonSize.small,
+              onPressed: action,
+              child: Text(actionLabel!),
+            ),
+          ],
+        ],
+      ),
+    );
+
+    if (!bordered) return Center(child: content);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(ACUIBorderRadius.card),
+      child: CustomPaint(
+        foregroundPainter: const ACUIDashedBorderPainter(
+          color: ACUIReferenceColors.cardPatternBorder,
+          strokeWidth: 1.5,
+          radius: ACUIBorderRadius.card,
+          dashLength: 6,
+          gapLength: 4,
         ),
+        child: ColoredBox(color: theme.backgroundColor, child: content),
       ),
     );
   }

@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../theme/acui_colors.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
-import '../../utils/acui_border_radius.dart';
 
 /// Fruit types for the counter
 enum FruitType { apple, orange, pear, peach, cherry }
@@ -31,35 +31,43 @@ class ACUIFruitCounter extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(ACUISpacing.md),
       decoration: BoxDecoration(
-        color: theme.surfaceColor,
-        borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
+        color: theme.contentColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: theme.borderLightColor, width: 2),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Fruit icon
-          CustomPaint(
-            size: const Size(48, 48),
-            painter: _FruitPainter(fruitType, _getFruitColor()),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-          // Count
-          Text(
-            '$count',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-              fontWeight: FontWeight.w700,
+          Semantics(
+            container: true,
+            label: '${_getFruitName()}: $count',
+            child: ExcludeSemantics(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  CustomPaint(
+                    size: const Size(48, 48),
+                    painter: _FruitPainter(fruitType, _getFruitColor()),
+                  ),
+                  const SizedBox(height: ACUISpacing.sm),
+                  Text(
+                    '$count',
+                    style: ACUITextStyles.headlineMedium.copyWith(
+                      color: theme.textColor,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: ACUISpacing.xs),
+                  Text(
+                    _getFruitName(),
+                    style: ACUITextStyles.bodyMedium.copyWith(
+                      color: theme.textMutedColor,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: ACUISpacing.xs),
-          // Fruit name
-          Text(
-            _getFruitName(),
-            style: ACUITextStyles.bodyMedium.copyWith(
-              color: theme.textColor.withValues(alpha: 0.8),
-            ),
-          ),
-          // Controls
           if (showControls) ...[
             const SizedBox(height: ACUISpacing.sm),
             Row(
@@ -83,21 +91,48 @@ class ACUIFruitCounter extends StatelessWidget {
   ) {
     final theme = ACUITheme.of(context);
 
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: theme.primaryColor,
-          borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: ACUITextStyles.headlineSmall.copyWith(
-              color: theme.surfaceColor,
-              fontWeight: FontWeight.w700,
+    final action = label == '+' ? 'Increase' : 'Decrease';
+    return Semantics(
+      button: true,
+      enabled: onPressed != null,
+      label: '$action ${_getFruitName()} count',
+      child: Focus(
+        canRequestFocus: onPressed != null,
+        child: MouseRegion(
+          cursor: onPressed != null
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onPressed,
+            child: Opacity(
+              opacity: onPressed != null ? 1 : 0.5,
+              child: Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: ACUIColors.background,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: theme.borderColor, width: 2),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: ACUIColors.shadowButton,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: ExcludeSemantics(
+                    child: Text(
+                      label,
+                      style: ACUITextStyles.headlineSmall.copyWith(
+                        color: ACUIColors.textPrimary,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ),
@@ -159,7 +194,6 @@ class _FruitPainter extends CustomPainter {
         canvas.drawCircle(center, size.width * 0.35, paint);
         // Add leaf
         _drawLeaf(canvas, size, Offset(size.width * 0.6, size.height * 0.2));
-        break;
       case FruitType.pear:
         // Pear shape - two circles
         canvas.drawCircle(
@@ -173,7 +207,6 @@ class _FruitPainter extends CustomPainter {
           paint,
         );
         _drawLeaf(canvas, size, Offset(size.width * 0.6, size.height * 0.15));
-        break;
       case FruitType.cherry:
         // Two small circles for cherries
         final cherry1 = Offset(size.width * 0.4, size.height * 0.6);
@@ -196,7 +229,6 @@ class _FruitPainter extends CustomPainter {
           stemPaint,
         );
         _drawLeaf(canvas, size, Offset(size.width * 0.5, size.height * 0.15));
-        break;
     }
   }
 

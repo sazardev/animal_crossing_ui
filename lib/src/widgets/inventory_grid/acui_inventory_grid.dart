@@ -56,8 +56,9 @@ class _ACUIInventoryGridState extends State<ACUIInventoryGrid> {
     return Container(
       padding: const EdgeInsets.all(ACUISpacing.sm),
       decoration: BoxDecoration(
-        color: theme.backgroundColor,
+        color: theme.contentColor,
         borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
+        border: Border.all(color: theme.borderLightColor, width: 1.5),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -99,68 +100,82 @@ class _ACUIInventoryGridState extends State<ACUIInventoryGrid> {
   ) {
     final isEmpty = item == null;
     final slotColor = isEmpty
-        ? (widget.emptySlotColor ?? theme.surfaceColor)
-        : (widget.itemSlotColor ?? theme.primaryColor.withValues(alpha: 0.1));
+        ? (widget.emptySlotColor ?? theme.secondaryBackgroundColor)
+        : (widget.itemSlotColor ?? theme.primaryBackgroundColor);
 
-    return GestureDetector(
-      onTap: () => widget.onItemTap?.call(index),
-      onLongPress: () => widget.onItemLongPress?.call(index),
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: slotColor,
-          borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-          border: isSelected
-              ? Border.all(color: theme.primaryColor, width: 2)
-              : null,
-        ),
-        child: isEmpty
-            ? null
-            : Stack(
-                children: [
-                  // Item icon/color
-                  Center(
-                    child:
-                        item.icon ??
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            color: item.color ?? theme.primaryColor,
-                            borderRadius: BorderRadius.circular(
-                              ACUIBorderRadius.sm,
+    final interactive =
+        !isEmpty &&
+        (widget.onItemTap != null || widget.onItemLongPress != null);
+    final label = isEmpty
+        ? 'Empty slot'
+        : '${item.name}${item.quantity > 1 ? ', quantity ${item.quantity}' : ''}';
+    return Semantics(
+      container: true,
+      button: interactive,
+      selected: isSelected,
+      enabled: !isEmpty,
+      label: label,
+      child: ExcludeSemantics(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => widget.onItemTap?.call(index),
+          onLongPress: () => widget.onItemLongPress?.call(index),
+          child: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: slotColor,
+              borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
+              border: isSelected
+                  ? Border.all(color: theme.primaryColor, width: 2)
+                  : Border.all(color: theme.borderLightColor, width: 1),
+            ),
+            child: isEmpty
+                ? null
+                : Stack(
+                    children: [
+                      Center(
+                        child:
+                            item.icon ??
+                            Container(
+                              width: 32,
+                              height: 32,
+                              decoration: BoxDecoration(
+                                color: item.color ?? theme.primaryColor,
+                                borderRadius: BorderRadius.circular(
+                                  ACUIBorderRadius.sm,
+                                ),
+                              ),
+                            ),
+                      ),
+                      if (item.quantity > 1)
+                        Positioned(
+                          bottom: 2,
+                          right: 2,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.contentColor,
+                              borderRadius: BorderRadius.circular(
+                                ACUIBorderRadius.sm,
+                              ),
+                            ),
+                            child: Text(
+                              '${item.quantity}',
+                              style: ACUITextStyles.labelSmall.copyWith(
+                                color: theme.textColor,
+                                fontSize: 10,
+                              ),
                             ),
                           ),
                         ),
+                    ],
                   ),
-                  // Quantity badge
-                  if (item.quantity > 1)
-                    Positioned(
-                      bottom: 2,
-                      right: 2,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: theme.backgroundColor,
-                          borderRadius: BorderRadius.circular(
-                            ACUIBorderRadius.sm,
-                          ),
-                        ),
-                        child: Text(
-                          '${item.quantity}',
-                          style: ACUITextStyles.labelSmall.copyWith(
-                            color: theme.textColor,
-                            fontSize: 10,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+          ),
+        ),
       ),
     );
   }

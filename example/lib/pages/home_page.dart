@@ -1,6 +1,6 @@
-import 'package:flutter/widgets.dart' hide IconTheme, IconThemeData;
+import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
-import 'package:hugeicons/hugeicons.dart';
+import '../widgets/demo_layout.dart';
 import 'buttons_page.dart';
 import 'forms_page.dart';
 import 'navigation_page.dart';
@@ -63,102 +63,128 @@ class _HomePageState extends State<HomePage> {
     'Lists',
     'Misc',
     'Themes',
-    'New v0.4.0',
+    'New Components',
     'Utilities',
     'Layouts',
-    'AC Game 🎮',
-    'Nav & Transitions 🎬',
-    'Scaffolds 🏗️',
-    'Data Tables 📊',
+    'Game Components',
+    'Navigation & Transitions',
+    'Scaffolds',
+    'Data Tables',
   ];
+
+  static const List<(String, List<int>)> _navGroups = [
+    ('Components', [0, 1, 2, 3, 4, 5, 6]),
+    ('Theming', [7]),
+    ('New', [8, 9, 10]),
+    ('Game & Patterns', [11, 12, 13, 14]),
+  ];
+
+  void _select(int index) => setState(() => _currentIndex = index);
+
+  ACUIDrawer _buildDrawer(BuildContext context, {required bool closeOnSelect}) {
+    final theme = ACUITheme.of(context);
+    return ACUIDrawer(
+      width: 256,
+      elevation: 0,
+      backgroundColor: theme.surfaceColor,
+      header: ACUIDrawerHeader(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Animal Crossing UI',
+              style: ACUITextStyles.titleLarge.copyWith(color: theme.textColor),
+            ),
+            const SizedBox(height: ACUISpacing.xxs),
+            Text(
+              'Component demo',
+              style: ACUITextStyles.bodySmall.copyWith(
+                color: theme.textSecondaryColor,
+              ),
+            ),
+          ],
+        ),
+      ),
+      sections: [
+        for (final group in _navGroups)
+          ACUIDrawerSection(
+            title: group.$1.toUpperCase(),
+            showDivider: false,
+            items: [
+              for (final index in group.$2)
+                ACUIDrawerItem(
+                  title: _pageTitles[index],
+                  isSelected: index == _currentIndex,
+                  onTap: () {
+                    if (closeOnSelect) Navigator.of(context).pop();
+                    _select(index);
+                  },
+                ),
+            ],
+          ),
+      ],
+      footer: Text(
+        'Animal Crossing UI demo',
+        style: ACUITextStyles.bodySmall.copyWith(
+          color: theme.textSecondaryColor,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return Container(
-      color: theme.backgroundColor,
-      child: Column(
-        children: [
-          ACUIAppBar(
-            title: Text(_pageTitles[_currentIndex]),
-            backgroundColor: theme.primaryColor,
-          ),
-          Expanded(child: _pages[_currentIndex]),
-          ACUIBottomNavigationBar(
-            currentIndex: _currentIndex,
-            onTap: (index) => setState(() => _currentIndex = index),
-            items: [
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedHome01),
-                label: 'Overview',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(
-                  HugeIcons.strokeRoundedGameController01,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isDesktopNav = constraints.maxWidth >= 1024;
+        final page = _pages[_currentIndex];
+
+        if (isDesktopNav) {
+          return ColoredBox(
+            color: theme.backgroundColor,
+            child: Row(
+              children: [
+                _buildDrawer(context, closeOnSelect: false),
+                Expanded(
+                  child: Column(
+                    children: [
+                      ACUIAppBar(
+                        title: Text(_pageTitles[_currentIndex]),
+                        backgroundColor: theme.surfaceColor,
+                      ),
+                      Expanded(child: page),
+                    ],
+                  ),
                 ),
-                label: 'Buttons',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedNote),
-                label: 'Forms',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedCompass),
-                label: 'Nav',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedMessage01),
-                label: 'Dialogs',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedFileView),
-                label: 'Lists',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedStar),
-                label: 'Misc',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedPaintBoard),
-                label: 'Themes',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedSparkles),
-                label: 'New',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedPackage),
-                label: 'Utils',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedLayout01),
-                label: 'Layouts',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(
-                  HugeIcons.strokeRoundedGameController02,
+              ],
+            ),
+          );
+        }
+
+        return ColoredBox(
+          color: theme.backgroundColor,
+          child: Column(
+            children: [
+              ACUIAppBar(
+                title: Text(_pageTitles[_currentIndex]),
+                backgroundColor: theme.surfaceColor,
+                leading: ACUIButton(
+                  onPressed: () => showACUIDrawer(
+                    context: context,
+                    drawer: _buildDrawer(context, closeOnSelect: true),
+                  ),
+                  variant: ACUIButtonVariant.text,
+                  size: ACUIButtonSize.small,
+                  child: const Text('Menú'),
                 ),
-                label: 'AC Game',
               ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(
-                  HugeIcons.strokeRoundedArrowMoveDownRight,
-                ),
-                label: 'Transitions',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedGrid),
-                label: 'Scaffolds',
-              ),
-              ACUIBottomNavigationBarItem(
-                icon: const _IconWrapper(HugeIcons.strokeRoundedTable01),
-                label: 'Tables',
-              ),
+              Expanded(child: page),
             ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -170,107 +196,62 @@ class ComponentsOverviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Welcome to Animal Crossing UI!',
-            style: ACUITextStyles.displayMedium.copyWith(
-              color: theme.textColor,
-            ),
+          const DemoPageHeader(
+            title: 'Animal Crossing UI',
+            subtitle:
+                'A Flutter component library inspired by island life, built without Material or Cupertino.',
           ),
-          const SizedBox(height: ACUISpacing.md),
-          Text(
-            'A Flutter component library inspired by Animal Crossing',
-            style: ACUITextStyles.bodyLarge.copyWith(
-              color: theme.textSecondaryColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Features',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIGridView(
-            crossAxisCount: 2,
-            children: [
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedPaintBrush02,
-                'Beautiful Design',
-                'Soft pastels and rounded shapes',
-              ),
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedRocket,
-                'Pure Flutter',
-                'No Material or Cupertino',
-              ),
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedPackage,
-                '35+ Components',
-                'Everything you need',
-              ),
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedMoon02,
-                'Dark Mode',
-                'Built-in theme support',
-              ),
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedSparkles,
-                'Smooth Animations',
-                'Delightful interactions',
-              ),
-              _buildFeatureCard(
-                theme,
-                HugeIcons.strokeRoundedTarget03,
-                'Easy to Use',
-                'Simple and intuitive API',
-              ),
-            ],
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-
-          ACUICard(
-            color: theme.primaryColor.withValues(alpha: 0.1),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const SizedBox(height: ACUISpacing.sm),
+          ACUISection(
+            title: 'Features',
+            description: 'Everything included in the library.',
+            content: ResponsiveGrid(
+              minItemWidth: 230,
+              maxColumns: 3,
               children: [
-                Row(
-                  children: [
-                    HugeIcon(
-                      icon: HugeIcons.strokeRoundedIdea,
-                      color: theme.textColor,
-                      size: 24,
-                    ),
-                    const SizedBox(width: ACUISpacing.sm),
-                    Text(
-                      'Quick Start',
-                      style: ACUITextStyles.titleLarge.copyWith(
-                        color: theme.textColor,
-                      ),
-                    ),
-                  ],
+                _buildFeatureCard(
+                  theme,
+                  'Island Design',
+                  'Soft pastel palettes, rounded shapes and warm surfaces.',
                 ),
-                const SizedBox(height: ACUISpacing.sm),
-                Text(
-                  'Explore the tabs above to see all available components in action!',
-                  style: ACUITextStyles.bodyMedium.copyWith(
-                    color: theme.textColor,
-                  ),
+                _buildFeatureCard(
+                  theme,
+                  'Pure Flutter',
+                  'No Material or Cupertino widgets required.',
+                ),
+                _buildFeatureCard(
+                  theme,
+                  '40+ Components',
+                  'Inputs, navigation, overlays, tables, layouts and more.',
+                ),
+                _buildFeatureCard(
+                  theme,
+                  'Light & Dark Themes',
+                  'Character, seasonal and utility presets included.',
+                ),
+                _buildFeatureCard(
+                  theme,
+                  'Motion',
+                  'Page transitions, loaders and playful animations.',
+                ),
+                _buildFeatureCard(
+                  theme,
+                  'Desktop Ready',
+                  'Responsive helpers that scale from phone to desktop.',
                 ),
               ],
+            ),
+          ),
+          const ACUISection(
+            title: 'Quick Start',
+            content: ACUIBanner(
+              type: ACUIBannerType.info,
+              message:
+                  'Pick a section from the navigation to explore every component in action.',
             ),
           ),
         ],
@@ -280,20 +261,16 @@ class ComponentsOverviewPage extends StatelessWidget {
 
   Widget _buildFeatureCard(
     ACUIThemeData theme,
-    IconData iconData,
     String title,
     String description,
   ) {
     return ACUICard(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          HugeIcon(icon: iconData, color: theme.primaryColor, size: 48),
-          const SizedBox(height: ACUISpacing.sm),
           Text(
             title,
             style: ACUITextStyles.titleMedium.copyWith(color: theme.textColor),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: ACUISpacing.xs),
           Text(
@@ -301,27 +278,9 @@ class ComponentsOverviewPage extends StatelessWidget {
             style: ACUITextStyles.bodySmall.copyWith(
               color: theme.textSecondaryColor,
             ),
-            textAlign: TextAlign.center,
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Wrapper to make HugeIcon work with ACUIBottomNavigationBar's IconTheme
-class _IconWrapper extends StatelessWidget {
-  const _IconWrapper(this.iconData);
-
-  final IconData iconData;
-
-  @override
-  Widget build(BuildContext context) {
-    final iconTheme = IconTheme.of(context);
-    return HugeIcon(
-      icon: iconData,
-      color: iconTheme.color ?? const Color(0xFF000000),
-      size: iconTheme.size ?? 24,
     );
   }
 }

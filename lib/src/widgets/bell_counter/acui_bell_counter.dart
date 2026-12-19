@@ -1,8 +1,11 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../theme/acui_motion.dart';
+import '../../theme/acui_palette.dart';
+import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
-import '../../theme/acui_spacing.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../theme/acui_spacing.dart';
 
 /// Currency display with animated counting, just like Tom Nook's shop register.
 ///
@@ -276,10 +279,13 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
     super.initState();
     _previousAmount = widget.animated ? 0 : widget.amount;
     _controller = AnimationController(duration: widget.duration, vsync: this);
-    _animation = Tween<double>(
-      begin: 0,
-      end: widget.amount.toDouble(),
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+    _animation =
+        Tween<double>(
+          begin: 0,
+          end: widget.amount.toDouble(),
+        ).animate(
+          CurvedAnimation(parent: _controller, curve: ACUIAnimations.standard),
+        );
 
     if (widget.animated) {
       _controller.forward();
@@ -319,42 +325,52 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveColor = widget.color ?? theme.warningColor;
+    final iconColor = widget.color ?? ACUIIslandColor.appYellow.solid;
+    final textColor = widget.color ?? ACUIReferenceColors.bellInk;
     final effectiveBackgroundColor =
-        widget.backgroundColor ?? theme.surfaceColor.withValues(alpha: 0.5);
+        widget.backgroundColor ?? theme.contentColor;
+    final formatted = _formatBells(widget.amount);
 
-    return Container(
-      padding: widget.padding,
-      decoration: BoxDecoration(
-        color: effectiveBackgroundColor,
-        borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (widget.showIcon) ...[
-            CustomPaint(
-              size: const Size(24, 24),
-              painter: _BellIconPainter(color: effectiveColor),
-            ),
-            const SizedBox(width: ACUISpacing.sm),
-          ],
-          AnimatedBuilder(
-            animation: _animation,
-            builder: (context, child) {
-              final currentValue = widget.animated
-                  ? _animation.value.round()
-                  : widget.amount;
-              return Text(
-                _formatBells(currentValue),
-                style: ACUITextStyles.headlineMedium.copyWith(
-                  color: effectiveColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              );
-            },
+    return Semantics(
+      container: true,
+      label: '$formatted Bells',
+      child: ExcludeSemantics(
+        child: Container(
+          padding: widget.padding,
+          decoration: BoxDecoration(
+            color: effectiveBackgroundColor,
+            borderRadius: BorderRadius.circular(ACUIBorderRadius.card),
+            border: Border.all(color: theme.borderLightColor, width: 2),
           ),
-        ],
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.showIcon) ...[
+                CustomPaint(
+                  size: const Size(24, 24),
+                  painter: _BellIconPainter(color: iconColor),
+                ),
+                const SizedBox(width: ACUISpacing.sm),
+              ],
+              AnimatedBuilder(
+                animation: _animation,
+                builder: (context, child) {
+                  final currentValue = widget.animated
+                      ? _animation.value.round()
+                      : widget.amount;
+                  return Text(
+                    _formatBells(currentValue),
+                    style: ACUITextStyles.headlineMedium.copyWith(
+                      color: textColor,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.4,
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

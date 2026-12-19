@@ -1,6 +1,10 @@
 analyzer:
   exclude:
-    - build/**
     - web/**
     - linux/**
-include: package:flutter_lints/flutter.yaml
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    # Demo callbacks intentionally fire navigation/dialog futures without awaiting.
+    discarded_futures: false

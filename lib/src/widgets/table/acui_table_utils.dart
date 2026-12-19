@@ -70,7 +70,7 @@ class ACUITableUtils {
   ///   ACUITableSortDirection.ascending,
   /// );
   /// ```
-  static List<T> sortBy<T, K extends Comparable>(
+  static List<T> sortBy<T, K extends Comparable<dynamic>>(
     List<T> items,
     K Function(T item) keyExtractor,
     ACUITableSortDirection direction,
@@ -236,7 +236,7 @@ class ACUITableUtils {
   ///   pageSize: 10,
   /// );
   /// ```
-  static ACUITableProcessResult<T> process<T, K extends Comparable>(
+  static ACUITableProcessResult<T> process<T, K extends Comparable<dynamic>>(
     List<T> items, {
     bool Function(T item)? filter,
     K Function(T item)? sortBy,
@@ -384,9 +384,9 @@ class ACUITableColumnBuilder<T> {
 
   /// Adds an action column (typically for buttons).
   ACUITableColumnBuilder<T> addActions({
+    required Widget Function(T row) builder,
     String label = '',
     double width = 100,
-    required Widget Function(T row) builder,
   }) {
     _columns.add(
       ACUITableColumn<T>(

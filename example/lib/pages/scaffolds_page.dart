@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
-/// 🏗️ Scaffolds Page - Pre-built screen layouts!
+/// Scaffolds Page - Pre-built screen layouts!
 class ScaffoldsPage extends StatefulWidget {
   const ScaffoldsPage({super.key});
 
@@ -12,77 +13,74 @@ class ScaffoldsPage extends StatefulWidget {
 class _ScaffoldsPageState extends State<ScaffoldsPage> {
   int _selectedScaffoldIndex = 0;
 
-  final List<Map<String, dynamic>> _scaffoldExamples = [
-    {
-      'title': '📱 Simple',
-      'description': 'Layout simple con contenido y app bar',
-      'type': ACUIScaffoldType.simple,
-    },
-    {
-      'title': '🗂️ With Drawer',
-      'description': 'Layout con navegación lateral',
-      'type': ACUIScaffoldType.withDrawer,
-    },
-    {
-      'title': '📊 Dashboard',
-      'description': 'Grid de tarjetas estilo dashboard',
-      'type': ACUIScaffoldType.dashboard,
-    },
-    {
-      'title': '📝 Form',
-      'description': 'Layout centrado para formularios',
-      'type': ACUIScaffoldType.form,
-    },
-    {
-      'title': '📋 List',
-      'description': 'Lista completa scrolleable',
-      'type': ACUIScaffoldType.list,
-    },
-    {
-      'title': '🎮 Split',
-      'description': 'Dos columnas: sidebar + contenido',
-      'type': ACUIScaffoldType.split,
-    },
-    {
-      'title': '🖼️ Gallery',
-      'description': 'Grid gallery para imágenes',
-      'type': ACUIScaffoldType.gallery,
-    },
-    {
-      'title': '💬 Chat',
-      'description': 'Interfaz estilo chat',
-      'type': ACUIScaffoldType.chat,
-    },
-    {
-      'title': '📰 Feed',
-      'description': 'Feed estilo redes sociales',
-      'type': ACUIScaffoldType.feed,
-    },
-    {
-      'title': '⚙️ Settings',
-      'description': 'Página de configuración',
-      'type': ACUIScaffoldType.settings,
-    },
+  final List<_ScaffoldExample> _scaffoldExamples = const [
+    _ScaffoldExample(
+      title: 'Simple',
+      description: 'Layout simple con contenido y app bar',
+      type: ACUIScaffoldType.simple,
+    ),
+    _ScaffoldExample(
+      title: 'With Drawer',
+      description: 'Layout con navegación lateral',
+      type: ACUIScaffoldType.withDrawer,
+    ),
+    _ScaffoldExample(
+      title: 'Dashboard',
+      description: 'Grid de tarjetas estilo dashboard',
+      type: ACUIScaffoldType.dashboard,
+    ),
+    _ScaffoldExample(
+      title: 'Form',
+      description: 'Layout centrado para formularios',
+      type: ACUIScaffoldType.form,
+    ),
+    _ScaffoldExample(
+      title: 'List',
+      description: 'Lista completa scrolleable',
+      type: ACUIScaffoldType.list,
+    ),
+    _ScaffoldExample(
+      title: 'Split',
+      description: 'Dos columnas: sidebar + contenido',
+      type: ACUIScaffoldType.split,
+    ),
+    _ScaffoldExample(
+      title: 'Gallery',
+      description: 'Grid gallery para imágenes',
+      type: ACUIScaffoldType.gallery,
+    ),
+    _ScaffoldExample(
+      title: 'Chat',
+      description: 'Interfaz estilo chat',
+      type: ACUIScaffoldType.chat,
+    ),
+    _ScaffoldExample(
+      title: 'Feed',
+      description: 'Feed estilo redes sociales',
+      type: ACUIScaffoldType.feed,
+    ),
+    _ScaffoldExample(
+      title: 'Settings',
+      description: 'Página de configuración',
+      type: ACUIScaffoldType.settings,
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return ACUIScaffold(
-      type: ACUIScaffoldType.simple,
-      title: '🏗️ Scaffolds Predefinidos',
-      actions: [
-        Container(
-          padding: const EdgeInsets.all(ACUISpacing.sm),
-          child: const Text('🏝️', style: TextStyle(fontSize: 20)),
-        ),
-      ],
+    return DemoScroll(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          const DemoPageHeader(
+            title: 'Scaffolds Predefinidos',
+            subtitle: 'Layouts de pantalla completos y listos para usar.',
+          ),
+          const SizedBox(height: ACUISpacing.xs),
           ACUISection(
-            title: '🎨 Tipos de Pantallas',
+            title: 'Tipos de Pantallas',
             description:
                 '¡Elige el tipo de pantalla que necesitas y personalízala!',
             content: Column(
@@ -95,36 +93,35 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
                     final example = _scaffoldExamples[index];
                     final isSelected = _selectedScaffoldIndex == index;
 
-                    return GestureDetector(
+                    return ACUICard(
+                      hoverable: true,
                       onTap: () =>
                           setState(() => _selectedScaffoldIndex = index),
-                      child: ACUICard(
-                        color: isSelected
-                            ? theme.primaryColor.withValues(alpha: 0.2)
-                            : theme.surfaceColor,
-                        borderColor: isSelected ? theme.primaryColor : null,
-                        padding: const EdgeInsets.all(ACUISpacing.md),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              example['title'],
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: theme.textColor,
-                              ),
+                      color: isSelected
+                          ? theme.primaryColor.withValues(alpha: 0.2)
+                          : theme.surfaceColor,
+                      borderColor: isSelected ? theme.primaryColor : null,
+                      padding: const EdgeInsets.all(ACUISpacing.md),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            example.title,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: theme.textColor,
                             ),
-                            const SizedBox(height: ACUISpacing.xs),
-                            Text(
-                              example['description'],
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: theme.textColor.withValues(alpha: 0.7),
-                              ),
+                          ),
+                          const SizedBox(height: ACUISpacing.xs),
+                          Text(
+                            example.description,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: theme.textColor.withValues(alpha: 0.7),
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     );
                   }),
@@ -137,8 +134,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
                   onPressed: () {
                     _showScaffoldExample(
                       context,
-                      _scaffoldExamples[_selectedScaffoldIndex]['type'],
-                      _scaffoldExamples[_selectedScaffoldIndex]['title'],
+                      _scaffoldExamples[_selectedScaffoldIndex].type,
+                      _scaffoldExamples[_selectedScaffoldIndex].title,
                     );
                   },
                   variant: ACUIButtonVariant.primary,
@@ -152,7 +149,7 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 
           // Documentation section
           ACUISection(
-            title: '📖 Cómo Usar',
+            title: 'Cómo Usar',
             description: 'Código de ejemplo para el scaffold seleccionado',
             content: ACUICard(
               color: theme.surfaceColor,
@@ -161,7 +158,7 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
                 children: [
                   Text(
                     _getCodeExample(
-                      _scaffoldExamples[_selectedScaffoldIndex]['type'],
+                      _scaffoldExamples[_selectedScaffoldIndex].type,
                     ),
                     style: TextStyle(
                       fontSize: 12,
@@ -178,24 +175,17 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 
           // Features section
           ACUISection(
-            title: '✨ Características',
+            title: 'Características',
             content: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildFeature(
-                  '🎯',
                   'Responsive - Se adapta a móvil, tablet y desktop',
                 ),
-                _buildFeature('🎨', 'Personalizable - Colores, padding, etc.'),
-                _buildFeature(
-                  '⚡',
-                  'Fácil de usar - Solo elige el tipo y listo',
-                ),
-                _buildFeature(
-                  '🧩',
-                  'Modular - Combina con otros componentes ACUI',
-                ),
-                _buildFeature('📱', 'Optimizado - Rendimiento perfecto'),
+                _buildFeature('Personalizable - Colores, padding, etc.'),
+                _buildFeature('Fácil de usar - Solo elige el tipo y listo'),
+                _buildFeature('Modular - Combina con otros componentes ACUI'),
+                _buildFeature('Optimizado - Rendimiento perfecto'),
               ],
             ),
           ),
@@ -204,29 +194,19 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
     );
   }
 
-  Widget _buildFeature(String icon, String text) {
+  Widget _buildFeature(String text) {
     final theme = ACUITheme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: ACUISpacing.sm),
-      child: Row(
-        children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
-          const SizedBox(width: ACUISpacing.sm),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(fontSize: 14, color: theme.textColor),
-            ),
-          ),
-        ],
-      ),
+      child: Text(text, style: TextStyle(fontSize: 14, color: theme.textColor)),
     );
   }
 
   String _getCodeExample(ACUIScaffoldType type) {
     switch (type) {
       case ACUIScaffoldType.simple:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.simple,
   title: '¡Mi Pantalla!',
   child: Column(
@@ -241,7 +221,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.withDrawer:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.withDrawer,
   title: 'Con Drawer',
   drawer: ACUIDrawer(
@@ -261,7 +242,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.dashboard:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.dashboard,
   title: 'Dashboard',
   dashboardColumns: 3, // Auto en mobile/tablet
@@ -274,7 +256,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.form:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.form,
   title: 'Formulario',
   formMaxWidth: 500,
@@ -291,7 +274,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.list:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.list,
   title: 'Mi Lista',
   children: [
@@ -302,7 +286,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.split:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.split,
   title: 'Split Layout',
   sidebarWidth: 300,
@@ -317,20 +302,22 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.gallery:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.gallery,
   title: 'Galería',
   galleryColumns: 4, // Auto en mobile/tablet
   galleryAspectRatio: 1.0,
   children: [
-    ACUICard(child: Text('🖼️')),
-    ACUICard(child: Text('🖼️')),
-    ACUICard(child: Text('🖼️')),
+    ACUICard(child: Text('Elemento')),
+    ACUICard(child: Text('Elemento')),
+    ACUICard(child: Text('Elemento')),
   ],
 )''';
 
       case ACUIScaffoldType.chat:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.chat,
   title: 'Chat',
   chatInputBuilder: () => Container(
@@ -344,7 +331,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.feed:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.feed,
   title: 'Feed',
   feedLoadMoreCallback: () async {
@@ -358,7 +346,8 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
 )''';
 
       case ACUIScaffoldType.settings:
-        return '''ACUIScaffold(
+        return '''
+ACUIScaffold(
   type: ACUIScaffoldType.settings,
   title: 'Configuración',
   children: [
@@ -382,7 +371,7 @@ class _ScaffoldsPageState extends State<ScaffoldsPage> {
     String title,
   ) {
     Navigator.of(context).push(
-      PageRouteBuilder(
+      PageRouteBuilder<void>(
         pageBuilder: (context, animation, secondaryAnimation) {
           return _ScaffoldExamplePage(type: type, title: title);
         },
@@ -500,7 +489,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           title: widget.title,
           leading: _buildBackButton(context),
           feedLoadMoreCallback: () async {
-            await Future.delayed(const Duration(seconds: 1));
+            await Future<void>.delayed(const Duration(seconds: 1));
             debugPrint('Loading more...');
           },
           children: _buildFeedContent(theme),
@@ -522,7 +511,10 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
       onTap: () => Navigator.of(context).pop(),
       child: Container(
         padding: const EdgeInsets.all(ACUISpacing.sm),
-        child: const Text('←', style: TextStyle(fontSize: 24)),
+        child: const Text(
+          'Volver',
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
@@ -534,7 +526,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '¡Bienvenido! 🏝️',
+              '¡Bienvenido!',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -566,11 +558,6 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(
-              ['🌸', '🍎', '🐟', '🦋', '🌊', '⭐', '🎨', '🎵'][index],
-              style: const TextStyle(fontSize: 40),
-            ),
-            const SizedBox(height: ACUISpacing.sm),
             Text(
               'Widget ${index + 1}',
               style: TextStyle(
@@ -619,48 +606,22 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
   List<Widget> _buildListContent(ACUIThemeData theme) {
     return List.generate(20, (index) {
       return ACUICard(
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: theme.primaryColor.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
-              ),
-              alignment: Alignment.center,
-              child: Text(
-                ['🏝️', '🎋', '🌺', '🍃', '🦋'][index % 5],
-                style: const TextStyle(fontSize: 20),
-              ),
-            ),
-            const SizedBox(width: ACUISpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Item ${index + 1}',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: theme.textColor,
-                    ),
-                  ),
-                  Text(
-                    'Descripción del item',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: theme.textColor.withValues(alpha: 0.7),
-                    ),
-                  ),
-                ],
-              ),
-            ),
             Text(
-              '→',
+              'Item ${index + 1}',
               style: TextStyle(
-                fontSize: 20,
-                color: theme.textColor.withValues(alpha: 0.5),
+                fontWeight: FontWeight.bold,
+                color: theme.textColor,
+              ),
+            ),
+            const SizedBox(height: ACUISpacing.xxs),
+            Text(
+              'Descripción del item',
+              style: TextStyle(
+                fontSize: 12,
+                color: theme.textColor.withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -704,8 +665,8 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
         color: theme.primaryColor.withValues(alpha: 0.1),
         child: Center(
           child: Text(
-            ['🖼️', '🌅', '🎨', '📸', '🏞️', '🌈'][index % 6],
-            style: const TextStyle(fontSize: 40),
+            'Elemento ${index + 1}',
+            style: TextStyle(fontSize: 14, color: theme.textColor),
           ),
         ),
       );
@@ -745,7 +706,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
     ];
 
     return messages.map((msg) {
-      final isMe = msg['isMe'] as bool;
+      final isMe = msg['isMe']! as bool;
       return Align(
         alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
@@ -756,7 +717,7 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                 ? theme.primaryColor.withValues(alpha: 0.2)
                 : theme.surfaceColor,
             child: Text(
-              msg['text'] as String,
+              msg['text']! as String,
               style: TextStyle(color: theme.textColor),
             ),
           ),
@@ -771,43 +732,23 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: theme.primaryColor.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text('👤', style: TextStyle(fontSize: 20)),
-                ),
-                const SizedBox(width: ACUISpacing.sm),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Usuario ${index + 1}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: theme.textColor,
-                      ),
-                    ),
-                    Text(
-                      'Hace ${index + 1}h',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: theme.textColor.withValues(alpha: 0.6),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+            Text(
+              'Usuario ${index + 1}',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: theme.textColor,
+              ),
+            ),
+            Text(
+              'Hace ${index + 1}h',
+              style: TextStyle(
+                fontSize: 12,
+                color: theme.textColor.withValues(alpha: 0.6),
+              ),
             ),
             const SizedBox(height: ACUISpacing.md),
             Text(
-              '¡Miren mi nueva isla! ${['🌸', '🏝️', '🌊', '🎋', '⭐'][index % 5]}',
+              '¡Miren mi nueva isla!',
               style: TextStyle(color: theme.textColor),
             ),
           ],
@@ -822,9 +763,9 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
         title: 'General',
         content: Column(
           children: [
-            _buildSettingsItem(theme, '🔔', 'Notificaciones'),
-            _buildSettingsItem(theme, '🔊', 'Sonido'),
-            _buildSettingsItem(theme, '🌍', 'Idioma'),
+            _buildSettingsItem(theme, 'Notificaciones'),
+            _buildSettingsItem(theme, 'Sonido'),
+            _buildSettingsItem(theme, 'Idioma'),
           ],
         ),
       ),
@@ -832,36 +773,21 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
         title: 'Cuenta',
         content: Column(
           children: [
-            _buildSettingsItem(theme, '👤', 'Perfil'),
-            _buildSettingsItem(theme, '🔒', 'Privacidad'),
-            _buildSettingsItem(theme, '💳', 'Suscripción'),
+            _buildSettingsItem(theme, 'Perfil'),
+            _buildSettingsItem(theme, 'Privacidad'),
+            _buildSettingsItem(theme, 'Suscripción'),
           ],
         ),
       ),
     ];
   }
 
-  Widget _buildSettingsItem(ACUIThemeData theme, String icon, String title) {
+  Widget _buildSettingsItem(ACUIThemeData theme, String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: ACUISpacing.sm),
       child: ACUICard(
         color: theme.surfaceColor,
-        child: Row(
-          children: [
-            Text(icon, style: const TextStyle(fontSize: 24)),
-            const SizedBox(width: ACUISpacing.md),
-            Expanded(
-              child: Text(title, style: TextStyle(color: theme.textColor)),
-            ),
-            Text(
-              '→',
-              style: TextStyle(
-                fontSize: 20,
-                color: theme.textColor.withValues(alpha: 0.5),
-              ),
-            ),
-          ],
-        ),
+        child: Text(title, style: TextStyle(color: theme.textColor)),
       ),
     );
   }
@@ -881,7 +807,14 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
                 borderRadius: BorderRadius.circular(ACUIBorderRadius.full),
               ),
               alignment: Alignment.center,
-              child: const Text('🏝️', style: TextStyle(fontSize: 32)),
+              child: Text(
+                'MI',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: theme.surfaceColor,
+                ),
+              ),
             ),
             const SizedBox(height: ACUISpacing.sm),
             Text(
@@ -899,19 +832,16 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
           items: [
             ACUIDrawerItem(
               title: 'Inicio',
-              leading: const Text('🏠', style: TextStyle(fontSize: 20)),
               isSelected: _selectedDrawerItem == 'home',
               onTap: () => setState(() => _selectedDrawerItem = 'home'),
             ),
             ACUIDrawerItem(
               title: 'Perfil',
-              leading: const Text('👤', style: TextStyle(fontSize: 20)),
               isSelected: _selectedDrawerItem == 'profile',
               onTap: () => setState(() => _selectedDrawerItem = 'profile'),
             ),
             ACUIDrawerItem(
               title: 'Configuración',
-              leading: const Text('⚙️', style: TextStyle(fontSize: 20)),
               isSelected: _selectedDrawerItem == 'settings',
               onTap: () => setState(() => _selectedDrawerItem = 'settings'),
             ),
@@ -920,4 +850,16 @@ class _ScaffoldExamplePageState extends State<_ScaffoldExamplePage> {
       ],
     );
   }
+}
+
+class _ScaffoldExample {
+  const _ScaffoldExample({
+    required this.title,
+    required this.description,
+    required this.type,
+  });
+
+  final String title;
+  final String description;
+  final ACUIScaffoldType type;
 }

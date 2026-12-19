@@ -1,0 +1,66 @@
+name: ✨ Feature Request
+description: Suggest a new component, theme, utility, or improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape the future of Animal Crossing UI! Please describe the idea and the problem it solves.
+        For open-ended questions or early ideas, consider starting a [Discussion](https://github.com/sazardev/animal_crossing_ui/discussions) instead.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What problem are you trying to solve? Who benefits from this?
+      placeholder: I'm building a ... and I need ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the component, API, theme, or change you'd like to see. A small code sketch helps.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or other approaches you've considered.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the library does this relate to?
+      options:
+        - Buttons & actions
+        - Forms & inputs
+        - Navigation
+        - Feedback & overlays
+        - Data display
+        - Themes & design tokens
+        - Island-inspired components
+        - Utilities & layouts
+        - Documentation & example app
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, screenshots, references, or links to similar implementations.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions for a similar request.
+          required: true
+        - label: This idea fits the design language in PHILOSOPHY.md.
+          required: true
+        - label: I'm willing to help implement this.
+          required: false

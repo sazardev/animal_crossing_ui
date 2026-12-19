@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 /// Data Tables Page - Showcase ACUITable and ACUIDataTable components
 class DataTablesPage extends StatefulWidget {
@@ -12,21 +13,21 @@ class DataTablesPage extends StatefulWidget {
 class _DataTablesPageState extends State<DataTablesPage> {
   // Sample villager data
   final List<_Villager> _villagers = [
-    _Villager('Raymond', 'Cat', 'Smug', 'Oct 1', true),
-    _Villager('Marshal', 'Squirrel', 'Smug', 'Sep 29', true),
-    _Villager('Ankha', 'Cat', 'Snooty', 'Sep 22', false),
-    _Villager('Bob', 'Cat', 'Lazy', 'Jan 1', true),
-    _Villager('Sherb', 'Goat', 'Lazy', 'Jan 18', true),
-    _Villager('Judy', 'Cub', 'Snooty', 'Mar 10', false),
-    _Villager('Dom', 'Sheep', 'Jock', 'Mar 18', true),
-    _Villager('Audie', 'Wolf', 'Peppy', 'Aug 31', true),
-    _Villager('Fauna', 'Deer', 'Normal', 'Mar 26', false),
-    _Villager('Diana', 'Deer', 'Snooty', 'Jan 4', true),
-    _Villager('Maple', 'Cub', 'Normal', 'Jun 15', true),
-    _Villager('Molly', 'Duck', 'Normal', 'Mar 7', true),
-    _Villager('Marina', 'Octopus', 'Normal', 'Jun 26', false),
-    _Villager('Zucker', 'Octopus', 'Lazy', 'Mar 8', true),
-    _Villager('Stitches', 'Cub', 'Lazy', 'Feb 10', true),
+    const _Villager('Raymond', 'Cat', 'Smug', 'Oct 1', true),
+    const _Villager('Marshal', 'Squirrel', 'Smug', 'Sep 29', true),
+    const _Villager('Ankha', 'Cat', 'Snooty', 'Sep 22', false),
+    const _Villager('Bob', 'Cat', 'Lazy', 'Jan 1', true),
+    const _Villager('Sherb', 'Goat', 'Lazy', 'Jan 18', true),
+    const _Villager('Judy', 'Cub', 'Snooty', 'Mar 10', false),
+    const _Villager('Dom', 'Sheep', 'Jock', 'Mar 18', true),
+    const _Villager('Audie', 'Wolf', 'Peppy', 'Aug 31', true),
+    const _Villager('Fauna', 'Deer', 'Normal', 'Mar 26', false),
+    const _Villager('Diana', 'Deer', 'Snooty', 'Jan 4', true),
+    const _Villager('Maple', 'Cub', 'Normal', 'Jun 15', true),
+    const _Villager('Molly', 'Duck', 'Normal', 'Mar 7', true),
+    const _Villager('Marina', 'Octopus', 'Normal', 'Jun 26', false),
+    const _Villager('Zucker', 'Octopus', 'Lazy', 'Mar 8', true),
+    const _Villager('Stitches', 'Cub', 'Lazy', 'Feb 10', true),
   ];
 
   // Sorting state
@@ -43,8 +44,7 @@ class _DataTablesPageState extends State<DataTablesPage> {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -95,7 +95,7 @@ class _DataTablesPageState extends State<DataTablesPage> {
             children: [
               // Simple table
               ACUITable<_Villager>(
-                columns: [
+                columns: const [
                   ACUITableColumn(key: 'name', label: 'Name', sortable: true),
                   ACUITableColumn(
                     key: 'species',
@@ -152,8 +152,12 @@ class _DataTablesPageState extends State<DataTablesPage> {
                   radius: 18,
                   backgroundColor: theme.primaryColor.withValues(alpha: 0.2),
                   child: Text(
-                    _getSpeciesEmoji(v.species),
-                    style: const TextStyle(fontSize: 18),
+                    v.name.isNotEmpty ? v.name[0] : '?',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: theme.primaryColor,
+                    ),
                   ),
                 ),
               ),
@@ -161,27 +165,31 @@ class _DataTablesPageState extends State<DataTablesPage> {
                 key: 'name',
                 label: 'Villager',
                 flex: 2,
-                cellBuilder: (v) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      v.name,
-                      style: ACUITextStyles.bodyMedium.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: theme.textColor,
+                cellBuilder: (v) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        v.name,
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: theme.textColor,
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      v.species,
-                      style: ACUITextStyles.bodySmall.copyWith(
-                        color: theme.textColor.withValues(alpha: 0.6),
+                      Text(
+                        v.species,
+                        style: ACUITextStyles.bodySmall.copyWith(
+                          color: theme.textColor.withValues(alpha: 0.6),
+                        ),
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               ACUITableColumn(
@@ -232,7 +240,8 @@ class _DataTablesPageState extends State<DataTablesPage> {
         const SizedBox(height: ACUISpacing.lg),
 
         // Code example
-        _buildCodeExample(theme, '''ACUITable<Villager>(
+        _buildCodeExample(theme, '''
+ACUITable<Villager>(
   columns: [
     ACUITableColumn(
       key: 'name',
@@ -266,7 +275,7 @@ class _DataTablesPageState extends State<DataTablesPage> {
           description:
               'Advanced table with search, pagination, and row selection.',
           content: ACUIDataTable<_Villager>(
-            columns: [
+            columns: const [
               ACUITableColumn(key: 'name', label: 'Name', sortable: true),
               ACUITableColumn(key: 'species', label: 'Species', sortable: true),
               ACUITableColumn(key: 'personality', label: 'Personality'),
@@ -329,7 +338,8 @@ class _DataTablesPageState extends State<DataTablesPage> {
         const SizedBox(height: ACUISpacing.lg),
 
         // Code example
-        _buildCodeExample(theme, '''ACUIDataTable<Villager>(
+        _buildCodeExample(theme, '''
+ACUIDataTable<Villager>(
   columns: columns,
   rows: villagers,
   rowBuilder: (row, col) => row[col.key],
@@ -381,31 +391,13 @@ class _DataTablesPageState extends State<DataTablesPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Stats cards
-              Row(
+              ResponsiveGrid(
+                minItemWidth: 140,
+                maxColumns: 3,
                 children: [
-                  Expanded(
-                    child: _buildStatCard(
-                      'Total',
-                      '${result.totalItems}',
-                      theme,
-                    ),
-                  ),
-                  const SizedBox(width: ACUISpacing.md),
-                  Expanded(
-                    child: _buildStatCard(
-                      'Filtered',
-                      '${result.filteredItems}',
-                      theme,
-                    ),
-                  ),
-                  const SizedBox(width: ACUISpacing.md),
-                  Expanded(
-                    child: _buildStatCard(
-                      'Pages',
-                      '${result.totalPages}',
-                      theme,
-                    ),
-                  ),
+                  _buildStatCard('Total', '${result.totalItems}', theme),
+                  _buildStatCard('Filtered', '${result.filteredItems}', theme),
+                  _buildStatCard('Pages', '${result.totalPages}', theme),
                 ],
               ),
 
@@ -422,7 +414,7 @@ class _DataTablesPageState extends State<DataTablesPage> {
 
               // Results table
               ACUITable<_Villager>(
-                columns: [
+                columns: const [
                   ACUITableColumn(key: 'name', label: 'Name'),
                   ACUITableColumn(key: 'species', label: 'Species'),
                   ACUITableColumn(key: 'personality', label: 'Personality'),
@@ -445,7 +437,8 @@ class _DataTablesPageState extends State<DataTablesPage> {
         ACUISection(
           title: 'ACUITableColumnBuilder',
           description: 'Fluent API for building column configurations.',
-          content: _buildCodeExample(theme, '''// Fluent column builder
+          content: _buildCodeExample(theme, '''
+// Fluent column builder
 final columns = ACUITableColumnBuilder<Villager>()
   .add(key: 'name', label: 'Name', sortable: true)
   .add(key: 'species', label: 'Species')
@@ -549,21 +542,6 @@ final result = ACUITableUtils.process(
     );
   }
 
-  String _getSpeciesEmoji(String species) {
-    return switch (species) {
-      'Cat' => '🐱',
-      'Squirrel' => '🐿️',
-      'Goat' => '🐐',
-      'Cub' => '🧸',
-      'Sheep' => '🐑',
-      'Wolf' => '🐺',
-      'Deer' => '🦌',
-      'Duck' => '🦆',
-      'Octopus' => '🐙',
-      _ => '🏝️',
-    };
-  }
-
   Color _getPersonalityColor(String personality, ACUIThemeData theme) {
     return switch (personality) {
       'Smug' => const Color(0xFF9C27B0),
@@ -577,7 +555,7 @@ final result = ACUITableUtils.process(
   }
 
   void _showVillagerInfo(_Villager villager, ACUIThemeData theme) {
-    showACUIDialog(
+    showACUIDialog<void>(
       context: context,
       builder: (context) => ACUIDialog(
         title: Text(villager.name),
@@ -602,7 +580,7 @@ final result = ACUITableUtils.process(
   }
 
   void _showSelectedInfo(ACUIThemeData theme) {
-    showACUIDialog(
+    showACUIDialog<void>(
       context: context,
       builder: (context) => ACUIDialog(
         title: const Text('Selected Villagers'),
@@ -613,7 +591,7 @@ final result = ACUITableUtils.process(
               .map(
                 (v) => Padding(
                   padding: const EdgeInsets.only(bottom: ACUISpacing.xs),
-                  child: Text('${_getSpeciesEmoji(v.species)} ${v.name}'),
+                  child: Text(v.name),
                 ),
               )
               .toList(),

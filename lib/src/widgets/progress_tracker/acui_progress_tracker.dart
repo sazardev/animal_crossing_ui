@@ -1,10 +1,13 @@
 import 'package:flutter/widgets.dart';
+
 import '../../core/acui_app.dart';
+import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
 
-/// A progress tracker widget with Animal Crossing style - track your collections! 📊
+/// A progress tracker card for collections: title, optional caller-supplied
+/// icon widget, contrast-aware percentage pill and a labeled progress bar.
 class ACUIProgressTracker extends StatelessWidget {
   const ACUIProgressTracker({
     required this.title,
@@ -19,102 +22,115 @@ class ACUIProgressTracker extends StatelessWidget {
   final String title;
   final int current;
   final int total;
-  final String? icon; // Emoji
+
+  /// Optional leading caller-supplied glyph/emoji (legacy string API).
+  final String? icon;
   final bool showPercentage;
   final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final percentage = (current / total * 100).round();
-    final progress = current / total;
+    final ratio = total <= 0 ? 0.0 : (current / total).clamp(0.0, 1.0);
+    final percentage = (ratio * 100).round();
+    final fillColor = color ?? theme.primaryColor;
+    final onFill = acuiForegroundOn(
+      fillColor,
+      light: const Color(0xFFFFFFFF),
+    );
 
-    return Container(
-      padding: const EdgeInsets.all(ACUISpacing.md),
-      decoration: BoxDecoration(
-        color: theme.surfaceColor,
-        borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Header
-          Row(
+    return Semantics(
+      container: true,
+      label:
+          '$title. $current of $total${showPercentage ? ', $percentage percent' : ''}',
+      child: ExcludeSemantics(
+        child: Container(
+          padding: const EdgeInsets.all(ACUISpacing.md),
+          decoration: BoxDecoration(
+            color: theme.contentColor,
+            borderRadius: BorderRadius.circular(ACUIBorderRadius.lg),
+            border: Border.all(color: theme.borderLightColor, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[
-                Text(icon!, style: const TextStyle(fontSize: 24)),
-                const SizedBox(width: ACUISpacing.sm),
-              ],
-              Expanded(
-                child: Text(
-                  title,
-                  style: ACUITextStyles.bodyLarge.copyWith(
-                    color: theme.textColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              if (showPercentage)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: ACUISpacing.sm,
-                    vertical: ACUISpacing.xxs,
-                  ),
-                  decoration: BoxDecoration(
-                    color: (color ?? theme.primaryColor).withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-                  ),
-                  child: Text(
-                    '$percentage%',
-                    style: ACUITextStyles.labelSmall.copyWith(
-                      color: color ?? theme.primaryColor,
-                      fontWeight: FontWeight.w700,
+              Row(
+                children: [
+                  if (icon != null) ...[
+                    Text(icon!, style: const TextStyle(fontSize: 20)),
+                    const SizedBox(width: ACUISpacing.sm),
+                  ],
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: ACUITextStyles.bodyLarge.copyWith(
+                        color: theme.textColor,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-          // Progress bar
-          Stack(
-            children: [
-              // Background
-              Container(
-                height: 24,
-                decoration: BoxDecoration(
-                  color: theme.backgroundColor,
-                  borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                ),
+                  if (showPercentage)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: ACUISpacing.sm,
+                        vertical: ACUISpacing.xxs,
+                      ),
+                      decoration: BoxDecoration(
+                        color: fillColor.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(
+                          ACUIBorderRadius.sm,
+                        ),
+                      ),
+                      child: Text(
+                        '$percentage%',
+                        style: ACUITextStyles.labelSmall.copyWith(
+                          color: theme.textColor,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                ],
               ),
-              // Progress fill
-              FractionallySizedBox(
-                widthFactor: progress.clamp(0.0, 1.0),
-                child: Container(
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: color ?? theme.primaryColor,
+              const SizedBox(height: ACUISpacing.sm),
+              Stack(
+                children: [
+                  Container(
+                    height: 24,
+                    decoration: BoxDecoration(
+                      color: theme.backgroundColor,
+                      borderRadius: BorderRadius.circular(
+                        ACUIBorderRadius.md,
+                      ),
+                      border: Border.all(
+                        color: theme.borderLightColor,
+                        width: 1,
+                      ),
+                    ),
+                  ),
+                  ClipRRect(
                     borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                  ),
-                ),
-              ),
-              // Count text
-              Positioned.fill(
-                child: Center(
-                  child: Text(
-                    '$current / $total',
-                    style: ACUITextStyles.labelSmall.copyWith(
-                      color: progress > 0.5
-                          ? theme.surfaceColor
-                          : theme.textColor,
-                      fontWeight: FontWeight.w700,
+                    child: FractionallySizedBox(
+                      widthFactor: ratio,
+                      child: Container(height: 24, color: fillColor),
                     ),
                   ),
-                ),
+                  Positioned.fill(
+                    child: Center(
+                      child: Text(
+                        '$current / $total',
+                        style: ACUITextStyles.labelSmall.copyWith(
+                          color: ratio > 0.55 ? onFill : theme.bodyTextColor,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ),
     );
   }

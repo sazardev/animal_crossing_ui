@@ -1,21 +1,3 @@
-# Analysis Options Configuration
-
-This file extends the very_good_analysis package for strict Dart/Flutter linting.
-
-include: package:very_good_analysis/analysis_options.yaml
-
-linter:
-  rules:
-    # Custom rules for Animal Crossing UI package
-    public_member_api_docs: false  # TODO: Enable after adding dartdoc comments
-    lines_longer_than_80_chars: false  # Allow longer lines for readability
-    
-analyzer:
-  exclude:
-    - '**/*.g.dart'
-    - '**/*.freezed.dart'
-  errors:
-    # Treat missing required parameters as errors
-    missing_required_param: error
-    # Treat missing returns as errors
-    missing_return: error
+# Legacy filename kept for compatibility.
+# The single source of truth is analysis_options.yaml (very_good_analysis + reglas del repo).
+include: analysis_options.yaml

@@ -14,7 +14,8 @@ class ExampleApp extends StatefulWidget {
 }
 
 class _ExampleAppState extends State<ExampleApp> {
-  String _currentTheme = 'autumn'; // Default theme
+  String _currentTheme =
+      'island'; // Default to the official Animal Island theme
 
   void _changeTheme(String themeName) {
     setState(() {

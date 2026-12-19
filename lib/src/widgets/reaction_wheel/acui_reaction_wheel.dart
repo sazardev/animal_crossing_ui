@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../theme/acui_motion.dart';
 import '../../theme/acui_text_styles.dart';
 
 /// A reaction item for the wheel
@@ -12,7 +13,8 @@ class ACUIReaction {
   final String? label;
 }
 
-/// A reaction wheel widget with Animal Crossing style - circular reaction picker! 😊
+/// A reaction wheel widget with Animal Crossing style: circular reaction
+/// picker with painted center smiley and accessible reaction buttons.
 class ACUIReactionWheel extends StatefulWidget {
   const ACUIReactionWheel({
     required this.reactions,
@@ -52,8 +54,9 @@ class _ACUIReactionWheelState extends State<ACUIReactionWheel> {
             width: widget.size,
             height: widget.size,
             decoration: BoxDecoration(
-              color: theme.surfaceColor,
+              color: theme.contentColor,
               shape: BoxShape.circle,
+              border: Border.all(color: theme.borderLightColor, width: 2),
             ),
           ),
           // Reaction items
@@ -62,29 +65,41 @@ class _ACUIReactionWheelState extends State<ACUIReactionWheel> {
             final x = math.cos(angle) * radius;
             final y = math.sin(angle) * radius;
 
+            final reaction = widget.reactions[index];
             return Transform.translate(
               offset: Offset(x, y),
-              child: GestureDetector(
-                onTap: () {
-                  widget.onReactionSelected?.call(widget.reactions[index]);
-                },
-                child: MouseRegion(
-                  onEnter: (_) => setState(() => _hoveredIndex = index),
-                  onExit: (_) => setState(() => _hoveredIndex = null),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: _hoveredIndex == index
-                          ? theme.primaryColor
-                          : theme.backgroundColor,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Center(
-                      child: Text(
-                        widget.reactions[index].emoji,
-                        style: const TextStyle(fontSize: 28),
+              child: Semantics(
+                button: true,
+                label: reaction.label ?? reaction.id,
+                child: GestureDetector(
+                  onTap: () {
+                    widget.onReactionSelected?.call(reaction);
+                  },
+                  child: MouseRegion(
+                    onEnter: (_) => setState(() => _hoveredIndex = index),
+                    onExit: (_) => setState(() => _hoveredIndex = null),
+                    child: AnimatedContainer(
+                      duration: ACUIAnimations.fast,
+                      curve: ACUIAnimations.standard,
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: _hoveredIndex == index
+                            ? theme.primaryColor
+                            : theme.backgroundColor,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: theme.borderLightColor,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: Center(
+                        child: ExcludeSemantics(
+                          child: Text(
+                            reaction.emoji,
+                            style: const TextStyle(fontSize: 28),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -101,20 +116,64 @@ class _ACUIReactionWheelState extends State<ACUIReactionWheel> {
               shape: BoxShape.circle,
             ),
             child: Center(
-              child: Text(
-                _hoveredIndex != null
-                    ? widget.reactions[_hoveredIndex!].label ?? ''
-                    : '😊',
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: theme.textColor,
-                  fontSize: _hoveredIndex != null ? 12 : 24,
-                ),
-                textAlign: TextAlign.center,
-              ),
+              child: _hoveredIndex != null
+                  ? Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Text(
+                        widget.reactions[_hoveredIndex!].label ?? '',
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          color: theme.textColor,
+                          fontSize: 12,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  : CustomPaint(
+                      size: Size.square(widget.centerSize * 0.5),
+                      painter: _SmileyPainter(color: theme.primaryColor),
+                    ),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+class _SmileyPainter extends CustomPainter {
+  const _SmileyPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final r = size.shortestSide * 0.46;
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.6
+      ..strokeCap = StrokeCap.round;
+    canvas.drawCircle(center, r, stroke);
+    canvas.drawCircle(
+      center + Offset(-r * 0.34, -r * 0.18),
+      r * 0.09,
+      Paint()..color = color,
+    );
+    canvas.drawCircle(
+      center + Offset(r * 0.34, -r * 0.18),
+      r * 0.09,
+      Paint()..color = color,
+    );
+    canvas.drawArc(
+      Rect.fromCircle(center: center + Offset(0, r * 0.08), radius: r * 0.46),
+      0.25,
+      2.6,
+      false,
+      stroke,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SmileyPainter oldDelegate) => oldDelegate.color != color;
 }

@@ -1,0 +1,31 @@
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: 🚀 Features
+      labels:
+        - enhancement
+        - feature
+    - title: 🐛 Bug Fixes
+      labels:
+        - bug
+        - fix
+    - title: 🎨 Themes & Design
+      labels:
+        - design
+        - theme
+    - title: 📚 Documentation
+      labels:
+        - documentation
+    - title: 📦 Dependencies
+      labels:
+        - dependencies
+    - title: 🧰 Maintenance
+      labels:
+        - chore
+        - ci
+        - refactor
+    - title: Other Changes
+      labels:
+        - "*"

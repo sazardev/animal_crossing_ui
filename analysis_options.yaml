@@ -1,1 +1,43 @@
-include: package:flutter_lints/flutter.yaml
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - example/build/**
+    - example/linux/**
+    - example/web/**
+    - '**/*.g.dart'
+    - '**/*.freezed.dart'
+    - '**/*.gen.dart'
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    missing_required_param: error
+    missing_return: error
+    invalid_annotation_target: ignore
+
+linter:
+  rules:
+    # Public API docs are tracked separately; keep analyzer noise actionable.
+    public_member_api_docs: false
+    # The codebase permits readable lines up to the formatter's 80-column target
+    # for string literals and documentation; avoid noisy failures.
+    lines_longer_than_80_chars: false
+    # Repository style conventions (kept off to avoid noisy churn).
+    always_use_package_imports: false
+    prefer_int_literals: false
+    directives_ordering: false
+    cascade_invocations: false
+    omit_local_variable_types: false
+    comment_references: false
+    avoid_redundant_argument_values: false
+    sort_constructors_first: false
+    sort_child_properties_last: false
+    no_default_cases: false
+    avoid_returning_this: false
+    use_setters_to_change_properties: false
+    unreachable_from_main: false
+    join_return_with_assignment: false
+    leading_newlines_in_multiline_strings: false

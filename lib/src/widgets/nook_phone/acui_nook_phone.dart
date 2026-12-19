@@ -1,12 +1,17 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
 import '../../core/acui_app.dart';
+import '../../theme/acui_color_utils.dart';
+import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
 import '../../utils/acui_responsive.dart';
 
-/// A NookPhone app item
+/// A NookPhone app item. [icon] accepts a short text glyph or emoji supplied
+/// by the caller; the phone chrome itself uses painted indicators only.
 class ACUINookPhoneApp {
   const ACUINookPhoneApp({
     required this.id,
@@ -18,13 +23,13 @@ class ACUINookPhoneApp {
 
   final String id;
   final String name;
-  final String icon; // Emoji
+  final String icon;
   final Color? color;
-  final int? badge; // Notification badge
+  final int? badge;
 }
 
-/// A NookPhone widget with Animal Crossing style - your island phone! 📱
-/// Flat design without gradients or shadows.
+/// A flat NookPhone shell with painted status indicators, app grid and home
+/// bar. App tiles are keyboard/screen-reader friendly buttons.
 class ACUINookPhone extends StatelessWidget {
   const ACUINookPhone({
     required this.apps,
@@ -53,45 +58,48 @@ class ACUINookPhone extends StatelessWidget {
       ),
       padding: EdgeInsets.all(isMobile ? ACUISpacing.md : ACUISpacing.lg),
       decoration: BoxDecoration(
-        color: theme.backgroundColor,
+        color: theme.contentColor,
         borderRadius: BorderRadius.circular(ACUIBorderRadius.xl),
         border: Border.all(
-          color: theme.textColor.withValues(alpha: 0.1),
+          color: theme.borderColor,
           width: isMobile ? 6.0 : 8.0,
         ),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Status bar
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '9:41',
                 style: ACUITextStyles.bodySmall.copyWith(
-                  color: theme.textColor.withValues(alpha: 0.6),
+                  color: theme.textMutedColor,
                 ),
               ),
               Row(
                 children: [
-                  Text('📶', style: const TextStyle(fontSize: 12)),
+                  CustomPaint(
+                    size: const Size(14, 10),
+                    painter: _SignalPainter(color: theme.textMutedColor),
+                  ),
                   const SizedBox(width: 4),
-                  Text('🔋', style: const TextStyle(fontSize: 12)),
+                  CustomPaint(
+                    size: const Size(18, 10),
+                    painter: _BatteryPainter(color: theme.textMutedColor),
+                  ),
                 ],
               ),
             ],
           ),
           SizedBox(height: isMobile ? ACUISpacing.md : ACUISpacing.lg),
-          // App grid
           _buildAppGrid(theme, isMobile),
           SizedBox(height: isMobile ? ACUISpacing.md : ACUISpacing.lg),
-          // Home indicator
           Container(
             width: isMobile ? 80.0 : 100.0,
             height: 4,
             decoration: BoxDecoration(
-              color: theme.textColor.withValues(alpha: 0.3),
+              color: theme.borderColor,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -101,7 +109,8 @@ class ACUINookPhone extends StatelessWidget {
   }
 
   Widget _buildAppGrid(ACUIThemeData theme, bool isMobile) {
-    final rows = (apps.length / columns).ceil();
+    final safeColumns = columns <= 0 ? 1 : columns;
+    final rows = (apps.length / safeColumns).ceil();
 
     return Column(
       children: List.generate(rows, (rowIndex) {
@@ -113,17 +122,15 @@ class ACUINookPhone extends StatelessWidget {
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(columns, (colIndex) {
-              final index = rowIndex * columns + colIndex;
+            children: List.generate(safeColumns, (colIndex) {
+              final index = rowIndex * safeColumns + colIndex;
               if (index >= apps.length) {
                 return SizedBox(
                   width: isMobile ? 56.0 : 64.0,
                   height: isMobile ? 72.0 : 80.0,
                 );
               }
-
-              final app = apps[index];
-              return _buildAppIcon(theme, app, isMobile);
+              return _buildAppIcon(theme, apps[index], isMobile);
             }),
           ),
         );
@@ -137,65 +144,189 @@ class ACUINookPhone extends StatelessWidget {
     bool isMobile,
   ) {
     final iconContainerSize = isMobile ? 48.0 : 56.0;
-    final iconSize = isMobile ? 28.0 : 32.0;
+    final iconSize = isMobile ? 24.0 : 28.0;
+    final tileColor = app.color ?? theme.primaryColor;
+    final foreground = acuiForegroundOn(
+      tileColor,
+      light: ACUIReferenceColors.white,
+    );
+    const badgeColor = ACUIReferenceColors.notificationBadge;
+    final badgeForeground = acuiForegroundOn(
+      badgeColor,
+      light: ACUIReferenceColors.white,
+    );
+    final label = [
+      app.name,
+      if (app.badge != null && app.badge! > 0) '${app.badge} notifications',
+    ].join(', ');
 
-    return GestureDetector(
-      onTap: () => onAppTap?.call(app),
-      child: SizedBox(
-        width: isMobile ? 56.0 : 64.0,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // App icon
-            Stack(
-              clipBehavior: Clip.none,
+    return Semantics(
+      button: true,
+      label: label,
+      child: Focus(
+        onKeyEvent: (node, event) {
+          if (event is KeyDownEvent &&
+              (event.logicalKey == LogicalKeyboardKey.enter ||
+                  event.logicalKey == LogicalKeyboardKey.space)) {
+            onAppTap?.call(app);
+            return KeyEventResult.handled;
+          }
+          return KeyEventResult.ignored;
+        },
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => onAppTap?.call(app),
+          child: SizedBox(
+            width: isMobile ? 56.0 : 64.0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: iconContainerSize,
-                  height: iconContainerSize,
-                  decoration: BoxDecoration(
-                    color: app.color ?? theme.primaryColor,
-                    borderRadius: BorderRadius.circular(ACUIBorderRadius.md),
-                  ),
-                  child: Center(
-                    child: Text(app.icon, style: TextStyle(fontSize: iconSize)),
-                  ),
-                ),
-                // Badge
-                if (app.badge != null && app.badge! > 0)
-                  Positioned(
-                    top: -4,
-                    right: -4,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
+                Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Container(
+                      width: iconContainerSize,
+                      height: iconContainerSize,
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFE74C3C),
-                        shape: BoxShape.circle,
+                        color: tileColor,
+                        borderRadius: BorderRadius.circular(
+                          ACUIBorderRadius.md,
+                        ),
                       ),
-                      child: Text(
-                        '${app.badge! > 99 ? '99+' : app.badge}',
-                        style: ACUITextStyles.labelSmall.copyWith(
-                          color: theme.surfaceColor,
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
+                      child: ExcludeSemantics(
+                        child: Text(
+                          app.icon,
+                          style: TextStyle(
+                            fontSize: iconSize,
+                            fontWeight: FontWeight.w700,
+                            color: foreground,
+                          ),
                         ),
                       ),
                     ),
+                    if (app.badge != null && app.badge! > 0)
+                      Positioned(
+                        top: -4,
+                        right: -4,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 2,
+                          ),
+                          constraints: const BoxConstraints(minWidth: 18),
+                          alignment: Alignment.center,
+                          decoration: const BoxDecoration(
+                            color: badgeColor,
+                            shape: BoxShape.circle,
+                          ),
+                          child: ExcludeSemantics(
+                            child: Text(
+                              app.badge! > 99 ? '99+' : '${app.badge}',
+                              style: ACUITextStyles.labelSmall.copyWith(
+                                color: badgeForeground,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: ACUISpacing.xs),
+                ExcludeSemantics(
+                  child: Text(
+                    app.name,
+                    style: ACUITextStyles.labelSmall.copyWith(
+                      color: theme.textColor,
+                    ),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
+                ),
               ],
             ),
-            const SizedBox(height: ACUISpacing.xs),
-            // App name
-            Text(
-              app.name,
-              style: ACUITextStyles.labelSmall.copyWith(color: theme.textColor),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _SignalPainter extends CustomPainter {
+  const _SignalPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = color;
+    final barWidth = size.width / 5;
+    for (var i = 0; i < 4; i++) {
+      final height = size.height * (0.35 + i * 0.22);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            i * barWidth * 1.25,
+            size.height - height,
+            barWidth,
+            height,
+          ),
+          Radius.circular(barWidth / 3),
+        ),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SignalPainter oldDelegate) => oldDelegate.color != color;
+}
+
+class _BatteryPainter extends CustomPainter {
+  const _BatteryPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    final body = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 0.5, size.width * 0.86, size.height - 1),
+      const Radius.circular(2.5),
+    );
+    canvas.drawRRect(body, stroke);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          size.width * 0.18,
+          size.height * 0.28,
+          size.width * 0.5,
+          size.height * 0.44,
+        ),
+        const Radius.circular(1.5),
+      ),
+      Paint()..color = color,
+    );
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTWH(
+          size.width * 0.9,
+          size.height * 0.3,
+          size.width * 0.1,
+          size.height * 0.4,
+        ),
+        const Radius.circular(1),
+      ),
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BatteryPainter oldDelegate) => oldDelegate.color != color;
 }

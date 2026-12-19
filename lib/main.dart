@@ -26,7 +26,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return Container(
+    return ColoredBox(
       color: theme.backgroundColor,
       child: Column(
         children: [

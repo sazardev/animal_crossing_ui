@@ -1,0 +1,94 @@
+name: 🐛 Bug Report
+description: Something in Animal Crossing UI isn't working as expected.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the form below so we can reproduce and fix it quickly.
+
+        > [!IMPORTANT]
+        > For security vulnerabilities, do **not** open a public issue. Follow [SECURITY.md](https://github.com/sazardev/animal_crossing_ui/blob/master/SECURITY.md) instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the bug.
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Steps or a minimal code snippet that reproduces the issue. A link to a minimal repo or gist is very helpful.
+      placeholder: |
+        1. Build an ACUIApp with ...
+        2. Open a screen with ...
+        3. Tap on ...
+        4. See error
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened? Include full error messages or stack traces if available.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: package-version
+    attributes:
+      label: Package version
+      description: Which version of animal_crossing_ui are you using?
+      placeholder: "0.6.0"
+    validations:
+      required: true
+  - type: input
+    id: flutter-version
+    attributes:
+      label: Flutter version
+      description: Output of `flutter --version`.
+      placeholder: "Flutter 3.50.3 • Dart 3.10.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: platforms
+    attributes:
+      label: Platforms affected
+      description: Select all platforms where you can reproduce the bug.
+      multiple: true
+      options:
+        - Android
+        - iOS
+        - Web
+        - Linux
+        - macOS
+        - Windows
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots, recordings, related issues, or anything else that helps.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this bug hasn't been reported yet.
+          required: true
+        - label: I'm willing to submit a pull request to fix this.
+          required: false

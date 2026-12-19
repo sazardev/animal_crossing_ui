@@ -1,81 +1,12 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
 
-/// Bottom tab navigation bar - like switching NookPhone apps.
-///
-/// ACUIBottomNavigationBar provides tab-based navigation at the bottom of the
-/// screen. Perfect for 3-5 top-level navigation destinations that users switch
-/// between frequently.
-///
-/// ## What it does
-///
-/// Displays a horizontal bar with icon+label items. Tapping an item calls onTap
-/// with the index. Selected item shows in accent color, others are muted.
-///
-/// ## Contract
-///
-/// **Required:**
-/// - `items`: List of ACUIBottomNavigationBarItem (2-5 recommended)
-/// - `currentIndex`: Currently selected tab index
-/// - `onTap`: Callback with tapped index
-///
-/// **Optional:**
-/// - `backgroundColor`: Bar background (default: theme surface)
-/// - `selectedColor`: Selected item color (default: theme primary)
-/// - `unselectedColor`: Unselected items color (default: theme secondary text)
-/// - `height`: Bar height in pixels (default: 68)
-///
-/// ## Quick start
-///
-/// ```dart
-/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
-///
-/// int _currentTab = 0;
-///
-/// ACUIScaffold(
-///   type: ACUIScaffoldType.simple,
-///   bottomNavigationBar: ACUIBottomNavigationBar(
-///     currentIndex: _currentTab,
-///     onTap: (index) => setState(() => _currentTab = index),
-///     items: [
-///       ACUIBottomNavigationBarItem(
-///         icon: Icon(Icons.home),
-///         label: 'Home',
-///       ),
-///       ACUIBottomNavigationBarItem(
-///         icon: Icon(Icons.search),
-///         label: 'Search',
-///       ),
-///       ACUIBottomNavigationBarItem(
-///         icon: Icon(Icons.settings),
-///         label: 'Settings',
-///       ),
-///     ],
-///   ),
-///   child: _pages[_currentTab],
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Item limits:** Use 2-5 items. More than 5 gets crowded. Consider drawer
-/// or tabs for more destinations.
-///
-/// **Page state:** Preserve state when switching tabs:
-/// ```dart
-/// IndexedStack(
-///   index: _currentTab,
-///   children: [
-///     HomePage(),
-///     SearchPage(),
-///     SettingsPage(),
-///   ],
-/// )
-/// ```
-///
-/// See also: ACUIDrawer for side navigation, ACUITabs for content-level tabs
+import '../../core/acui_app.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
+
+/// An Animal Island bottom navigation bar with pill-shaped selected items.
 class ACUIBottomNavigationBar extends StatelessWidget {
   const ACUIBottomNavigationBar({
     required this.items,
@@ -99,80 +30,192 @@ class ACUIBottomNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveBackgroundColor = backgroundColor ?? theme.surfaceColor;
+    final effectiveBackgroundColor = backgroundColor ?? theme.backgroundColor;
     final effectiveSelectedColor = selectedColor ?? theme.primaryColor;
     final effectiveUnselectedColor =
         unselectedColor ?? theme.textSecondaryColor;
 
     return Container(
       height: height,
-      decoration: BoxDecoration(color: effectiveBackgroundColor),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: effectiveBackgroundColor,
+        border: Border(
+          top: BorderSide(color: theme.borderLightColor, width: 2),
+        ),
+      ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(items.length, (index) {
-          final item = items[index];
-          final isSelected = index == currentIndex;
-          final color = isSelected
-              ? effectiveSelectedColor
-              : effectiveUnselectedColor;
-
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => onTap(index),
-              behavior: HitTestBehavior.opaque,
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: ACUISpacing.xs),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (item.icon != null)
-                      DefaultTextStyle(
-                        style: TextStyle(color: color),
-                        child: IconTheme(
-                          data: IconThemeData(color: color, size: 24),
-                          child: item.icon!,
-                        ),
-                      ),
-                    if (item.label != null) ...[
-                      const SizedBox(height: ACUISpacing.xxs),
-                      Text(
-                        item.label!,
-                        style: ACUITextStyles.labelSmall.copyWith(
-                          color: color,
-                          fontWeight: isSelected
-                              ? FontWeight.w600
-                              : FontWeight.w400,
-                        ),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ],
-                ),
+        children: [
+          for (var i = 0; i < items.length; i++)
+            Expanded(
+              child: _BottomNavItem(
+                item: items[i],
+                selected: i == currentIndex,
+                selectedColor: effectiveSelectedColor,
+                unselectedColor: effectiveUnselectedColor,
+                onTap: () => onTap(i),
               ),
             ),
-          );
-        }),
+        ],
       ),
     );
   }
 }
 
-/// Bottom navigation bar tab item with icon and label.
-///
-/// Represents a single tab in ACUIBottomNavigationBar. Must have icon, label,
-/// or both.
+class _BottomNavItem extends StatefulWidget {
+  const _BottomNavItem({
+    required this.item,
+    required this.selected,
+    required this.selectedColor,
+    required this.unselectedColor,
+    required this.onTap,
+  });
+
+  final ACUIBottomNavigationBarItem item;
+  final bool selected;
+  final Color selectedColor;
+  final Color unselectedColor;
+  final VoidCallback onTap;
+
+  @override
+  State<_BottomNavItem> createState() => _BottomNavItemState();
+}
+
+class _BottomNavItemState extends State<_BottomNavItem> {
+  bool _hovered = false;
+  bool _focused = false;
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.enter ||
+        event.logicalKey == LogicalKeyboardKey.space) {
+      widget.onTap();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ACUITheme.of(context);
+    final color = widget.selected
+        ? ACUIReferenceColors.tabActiveText
+        : (_hovered ? theme.textColor : widget.unselectedColor);
+
+    Widget pill = AnimatedContainer(
+      duration: ACUIAnimations.normal,
+      curve: ACUIAnimations.standard,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: widget.selected
+            ? widget.selectedColor
+            : (_hovered
+                  ? theme.primaryColor.withValues(alpha: 0.10)
+                  : ACUIReferenceColors.transparent),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: DefaultTextStyle(
+        style: ACUITextStyles.labelSmall.copyWith(
+          fontSize: 11,
+          fontWeight: widget.selected ? FontWeight.w700 : FontWeight.w600,
+          color: color,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (widget.item.icon != null)
+              ExcludeSemantics(
+                child: IconTheme(
+                  data: IconThemeData(color: color, size: 22),
+                  child: widget.item.icon!,
+                ),
+              ),
+            if (widget.item.label != null) ...[
+              if (widget.item.icon != null) const SizedBox(height: 2),
+              Text(
+                widget.item.label!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: ACUITextStyles.labelSmall.copyWith(
+                  fontSize: 11,
+                  fontWeight: widget.selected
+                      ? FontWeight.w700
+                      : FontWeight.w600,
+                  color: color,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+
+    if (_focused) {
+      pill = CustomPaint(
+        foregroundPainter: _BottomNavFocusRing(color: theme.primaryColor),
+        child: pill,
+      );
+    }
+
+    return Semantics(
+      button: true,
+      selected: widget.selected,
+      child: Focus(
+        onFocusChange: (focused) => setState(() => _focused = focused),
+        onKeyEvent: _handleKey,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          onEnter: (_) => setState(() => _hovered = true),
+          onExit: (_) => setState(() => _hovered = false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: Center(child: pill),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BottomNavFocusRing extends CustomPainter {
+  const _BottomNavFocusRing({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(-2, -2, size.width + 4, size.height + 4),
+      const Radius.circular(999),
+    );
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BottomNavFocusRing oldDelegate) =>
+      oldDelegate.color != color;
+}
+
+/// Item model for [ACUIBottomNavigationBar].
+@immutable
 class ACUIBottomNavigationBarItem {
   const ACUIBottomNavigationBarItem({this.icon, this.label})
-    : assert(icon != null || label != null);
+    : assert(icon != null || label != null, 'Provide an icon or a label');
 
   final Widget? icon;
   final String? label;
 }
 
-/// Icon theme for navigation items
+/// Minimal icon theme inherited widget used by the package (kept for API
+/// compatibility; the Material-free equivalent of Flutter's IconTheme).
 class IconTheme extends InheritedWidget {
   const IconTheme({required this.data, required super.child, super.key});
 
@@ -189,7 +232,7 @@ class IconTheme extends InheritedWidget {
   }
 }
 
-/// Icon theme data
+@immutable
 class IconThemeData {
   const IconThemeData({this.color, this.size});
 

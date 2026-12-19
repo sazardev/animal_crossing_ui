@@ -1,10 +1,16 @@
 name: animal_crossing_ui
-description: A beautiful Flutter UI component library inspired by Animal Crossing. Features 44+ custom widgets, 16+ predefined themes (character & seasonal palettes), dynamic theme builder, and true flat design. Zero Material/Cupertino dependencies.
-version: 0.5.3
+description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ widgets, 15 built-in palettes with light/dark modes, Nunito typography, and no Material/Cupertino."
+version: 0.6.0
 homepage: https://github.com/sazardev/animal_crossing_ui
 repository: https://github.com/sazardev/animal_crossing_ui
 issue_tracker: https://github.com/sazardev/animal_crossing_ui/issues
 documentation: https://pub.dev/documentation/animal_crossing_ui/latest/
+topics:
+  - ui
+  - widgets
+  - theming
+  - design-system
+  - animal-crossing
 
 environment:
   sdk: ^3.10.0
@@ -25,4 +31,17 @@ flutter:
   uses-material-design: false
   assets:
     - lib/src/assets/icons/
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: lib/src/assets/fonts/Nunito-Regular.ttf
+          weight: 400
+        - asset: lib/src/assets/fonts/Nunito-Medium.ttf
+          weight: 500
+        - asset: lib/src/assets/fonts/Nunito-SemiBold.ttf
+          weight: 600
+        - asset: lib/src/assets/fonts/Nunito-Bold.ttf
+          weight: 700
+        - asset: lib/src/assets/fonts/Nunito-Black.ttf
+          weight: 900
 

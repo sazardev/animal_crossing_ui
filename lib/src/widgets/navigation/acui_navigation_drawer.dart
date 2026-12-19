@@ -1,119 +1,15 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
 
-/// Side navigation drawer panel, alternative to ACUIDrawer with different structure.
-///
-/// ## What it does
-///
-/// Vertical navigation panel with optional header/footer. Scrollable list of items.
-/// ACUINavigationDrawerItem for menu entries with selection state. Typically used
-/// in Scaffold drawer or as permanent side panel. Fixed width (defaults to 280px).
-///
-/// ## Contract
-///
-/// **ACUINavigationDrawer**:
-/// - **children**: List of widgets (typically ACUINavigationDrawerItem, required)
-/// - **header**: Optional widget at top (logo, user profile)
-/// - **footer**: Optional widget at bottom (logout, settings)
-/// - **backgroundColor**: Panel background (defaults to theme surfaceColor)
-/// - **width**: Panel width in pixels (defaults to 280)
-///
-/// **ACUINavigationDrawerItem**:
-/// - **label**: Item text (required)
-/// - **onTap**: Tap callback (required)
-/// - **icon**: Optional leading icon
-/// - **selected**: Selection state (defaults to false)
-///
-/// Visual specs:
-/// - Default width: 280px
-/// - Items: Rounded (8px), primary color at 20% opacity when selected
-/// - Footer: Separated by 2px border line
-/// - Scrollable content area
-///
-/// ## Quick start
-///
-/// ```dart
-/// ACUINavigationDrawer(
-///   children: [
-///     ACUINavigationDrawerItem(
-///       label: 'Home',
-///       icon: Icon(Icons.home),
-///       selected: currentPage == 'home',
-///       onTap: () => navigateTo('home'),
-///     ),
-///     ACUINavigationDrawerItem(
-///       label: 'Profile',
-///       icon: Icon(Icons.person),
-///       selected: currentPage == 'profile',
-///       onTap: () => navigateTo('profile'),
-///     ),
-///   ],
-/// )
-///
-/// // With header and footer
-/// ACUINavigationDrawer(
-///   header: Padding(
-///     padding: EdgeInsets.all(ACUISpacing.lg),
-///     child: Column(
-///       children: [
-///         ACUIAvatar(radius: 40),
-///         SizedBox(height: ACUISpacing.sm),
-///         Text('Username', style: ACUITextStyles.titleMedium),
-///       ],
-///     ),
-///   ),
-///   children: navigationItems,
-///   footer: Padding(
-///     padding: EdgeInsets.all(ACUISpacing.md),
-///     child: ACUIButton(
-///       onPressed: logout,
-///       child: Text('Log Out'),
-///     ),
-///   ),
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Selection state**: Track current page and mark selected item:
-/// ```dart
-/// String currentPage = 'home';
-///
-/// ACUINavigationDrawerItem(
-///   label: 'Home',
-///   selected: currentPage == 'home',
-///   onTap: () => setState(() => currentPage = 'home'),
-/// )
-/// ```
-///
-/// **In Scaffold drawer**:
-/// ```dart
-/// Scaffold(
-///   drawer: ACUINavigationDrawer(children: items),
-///   body: content,
-/// )
-/// ```
-///
-/// **Permanent side panel**:
-/// ```dart
-/// Row(
-///   children: [
-///     ACUINavigationDrawer(children: items),
-///     Expanded(child: mainContent),
-///   ],
-/// )
-/// ```
-///
-/// ## Platform notes
-///
-/// - Fixed width panel (280px default)
-/// - Scrollable content
-/// - Optional header/footer
-/// - No Material/Cupertino dependencies
-///
-/// See also: [ACUIDrawer], [Drawer], [ACUIBottomNavigationBar]
+import '../../core/acui_app.dart';
+import '../../theme/acui_colors.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_theme_data.dart';
+import '../../theme/acui_motion.dart';
+import '../common/acui_hover_builder.dart';
+
+/// Sidebar navigation drawer in the cream Animal Island style.
 class ACUINavigationDrawer extends StatelessWidget {
   const ACUINavigationDrawer({
     required this.children,
@@ -133,18 +29,21 @@ class ACUINavigationDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveBackgroundColor = backgroundColor ?? theme.surfaceColor;
-
     return Container(
       width: width,
-      decoration: BoxDecoration(color: effectiveBackgroundColor),
+      decoration: BoxDecoration(
+        color: backgroundColor ?? theme.contentColor,
+        border: Border(
+          right: BorderSide(color: theme.borderLightColor, width: 2),
+        ),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (header != null) header!,
+          ?header,
           Expanded(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(ACUISpacing.sm),
+              padding: const EdgeInsets.all(12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: children,
@@ -152,8 +51,8 @@ class ACUINavigationDrawer extends StatelessWidget {
             ),
           ),
           if (footer != null) ...[
-            Container(height: 2, color: theme.borderColor),
-            footer!,
+            Container(height: 2, color: theme.borderLightColor),
+            ?footer,
           ],
         ],
       ),
@@ -161,8 +60,9 @@ class ACUINavigationDrawer extends StatelessWidget {
   }
 }
 
-/// A navigation drawer item widget.
-class ACUINavigationDrawerItem extends StatelessWidget {
+/// A sidebar row with soft blue selected state (`#B7C6E5`) and hover tint
+/// (`#D6DFF0`).
+class ACUINavigationDrawerItem extends StatefulWidget {
   const ACUINavigationDrawerItem({
     required this.label,
     required this.onTap,
@@ -177,35 +77,121 @@ class ACUINavigationDrawerItem extends StatelessWidget {
   final bool selected;
 
   @override
+  State<ACUINavigationDrawerItem> createState() =>
+      _ACUINavigationDrawerItemState();
+}
+
+class _ACUINavigationDrawerItemState extends State<ACUINavigationDrawerItem> {
+  bool _focused = false;
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.enter ||
+        event.logicalKey == LogicalKeyboardKey.space) {
+      widget.onTap();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
+    return ACUIHoverBuilder(
+      builder: (context, hovered) {
+        return _buildTile(context, theme, hovered);
+      },
+    );
+  }
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(ACUISpacing.md),
-        margin: const EdgeInsets.only(bottom: ACUISpacing.xs),
-        decoration: BoxDecoration(
-          color: selected
-              ? theme.primaryColor.withValues(alpha: 0.2)
-              : const Color(0x00000000),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          children: [
-            if (icon != null) ...[icon!, const SizedBox(width: ACUISpacing.sm)],
-            Expanded(
-              child: Text(
-                label,
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: selected ? theme.primaryColor : theme.textColor,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                ),
+  Widget _buildTile(BuildContext context, ACUIThemeData theme, bool hovered) {
+    final selected = widget.selected;
+    final color = selected
+        ? ACUIReferenceColors.sidebarInk
+        : (hovered ? theme.textColor : theme.bodyTextColor);
+    final fill = selected
+        ? ACUIColors.sidebarActive
+        : (hovered ? ACUIColors.sidebarHover : ACUIReferenceColors.transparent);
+    Widget tile = AnimatedContainer(
+      duration: ACUIAnimations.fast,
+      curve: ACUIAnimations.standard,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      margin: const EdgeInsets.only(bottom: 6),
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        children: [
+          if (widget.icon != null) ...[
+            IconTheme(
+              data: IconThemeData(
+                color: selected
+                    ? ACUIReferenceColors.sidebarInk
+                    : theme.textMutedColor,
+                size: 20,
+              ),
+              child: widget.icon!,
+            ),
+            const SizedBox(width: 10),
+          ],
+          Expanded(
+            child: Text(
+              widget.label,
+              style: ACUITextStyles.labelLarge.copyWith(
+                fontSize: 14,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: color,
               ),
             ),
-          ],
+          ),
+        ],
+      ),
+    );
+    if (_focused) {
+      tile = CustomPaint(
+        foregroundPainter: _NavFocusRing(color: theme.primaryColor),
+        child: tile,
+      );
+    }
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: Focus(
+          onFocusChange: (focused) => setState(() => _focused = focused),
+          onKeyEvent: _handleKey,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: tile,
+          ),
         ),
       ),
     );
   }
+}
+
+class _NavFocusRing extends CustomPainter {
+  const _NavFocusRing({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(-2, -2, size.width + 4, size.height - 4),
+      const Radius.circular(14),
+    );
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_NavFocusRing oldDelegate) => oldDelegate.color != color;
 }

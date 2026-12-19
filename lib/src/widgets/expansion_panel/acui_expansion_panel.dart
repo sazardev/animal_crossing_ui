@@ -1,202 +1,16 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../common/acui_svg_icon.dart';
 
-/// An expandable panel like opening your inventory to see all items.
-///
-/// ACUIExpansionPanel provides a header that can be tapped to reveal or hide
-/// content below. Perfect for FAQs, settings groups, or any collapsible sections.
-/// Smooth 200ms animations make expanding/collapsing feel natural.
-///
-/// ## What it does
-///
-/// Displays a tappable header with title, optional subtitle, and a rotating
-/// arrow icon. When tapped, content area expands or collapses with animation.
-/// Callbacks notify when expansion state changes.
-///
-/// ## Contract
-///
-/// **Required:**
-/// - `title`: Header text (string)
-/// - `content`: Collapsible content widget
-///
-/// **Optional:**
-/// - `subtitle`: Secondary text below title (string)
-/// - `initiallyExpanded`: Start expanded (default: false)
-/// - `onExpansionChanged`: Callback when expanded/collapsed (receives bool)
-///
-/// **Behavior:**
-/// - Tapping header toggles expansion
-/// - Arrow icon rotates 180° when expanding
-/// - Content animates in/out over 200ms
-/// - Smooth easeInOut curve
-///
-/// ## Quick start
-///
-/// ```dart
-/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
-///
-/// // Basic expansion panel
-/// ACUIExpansionPanel(
-///   title: 'Frequently Asked Questions',
-///   content: Text('Answers go here...'),
-/// )
-///
-/// // With subtitle
-/// ACUIExpansionPanel(
-///   title: 'Advanced Settings',
-///   subtitle: 'For power users',
-///   content: Column(
-///     children: [
-///       ACUISwitch(value: _debug, onChanged: (v) => setState(() => _debug = v)),
-///       ACUISwitch(value: _verbose, onChanged: (v) => setState(() => _verbose = v)),
-///     ],
-///   ),
-/// )
-///
-/// // Initially expanded
-/// ACUIExpansionPanel(
-///   title: 'Important Information',
-///   initiallyExpanded: true,
-///   content: Text('This starts expanded'),
-/// )
-///
-/// // With callback
-/// ACUIExpansionPanel(
-///   title: 'Details',
-///   content: YourContent(),
-///   onExpansionChanged: (expanded) {
-///     print('Panel is now ${expanded ? "open" : "closed"}');
-///   },
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **FAQ sections:** Perfect for collapsible Q&A:
-/// ```dart
-/// Column(
-///   children: [
-///     ACUIExpansionPanel(
-///       title: 'How do I reset my password?',
-///       content: Text('Go to Settings > Account > Reset Password'),
-///     ),
-///     SizedBox(height: 8),
-///     ACUIExpansionPanel(
-///       title: 'How do I delete my account?',
-///       content: Text('Contact support at help@example.com'),
-///     ),
-///     SizedBox(height: 8),
-///     ACUIExpansionPanel(
-///       title: 'Is my data secure?',
-///       content: Text('Yes, we use industry-standard encryption...'),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Settings groups:** Organize related settings:
-/// ```dart
-/// ListView(
-///   children: [
-///     ACUIExpansionPanel(
-///       title: 'Notifications',
-///       subtitle: '3 options',
-///       content: Column(
-///         children: [
-///           ACUICheckbox(value: _email, onChanged: _toggleEmail),
-///           ACUICheckbox(value: _push, onChanged: _togglePush),
-///           ACUICheckbox(value: _sms, onChanged: _toggleSMS),
-///         ],
-///       ),
-///     ),
-///     SizedBox(height: 8),
-///     ACUIExpansionPanel(
-///       title: 'Privacy',
-///       subtitle: '2 options',
-///       content: Column(
-///         children: [
-///           ACUISwitch(value: _analytics, onChanged: _toggleAnalytics),
-///           ACUISwitch(value: _tracking, onChanged: _toggleTracking),
-///         ],
-///       ),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// **Controlled expansion:** Expand/collapse programmatically by changing key:
-/// ```dart
-/// // Force rebuild with new initiallyExpanded value
-/// ACUIExpansionPanel(
-///   key: ValueKey(_forceExpanded),
-///   title: 'Details',
-///   initiallyExpanded: _forceExpanded,
-///   content: YourContent(),
-/// )
-///
-/// // Later: change _forceExpanded and call setState
-/// ```
-///
-/// **Performance:** Uses SingleTickerProviderStateMixin for animation - efficient.
-/// Safe to use many panels in a list.
-///
-/// ## Common patterns
-///
-/// **Expandable list items:**
-/// ```dart
-/// ListView.builder(
-///   itemCount: items.length,
-///   itemBuilder: (context, index) {
-///     final item = items[index];
-///     return Padding(
-///       padding: EdgeInsets.symmetric(vertical: 4),
-///       child: ACUIExpansionPanel(
-///         title: item.title,
-///         subtitle: item.subtitle,
-///         content: Padding(
-///           padding: EdgeInsets.all(16),
-///           child: Text(item.details),
-///         ),
-///       ),
-///     );
-///   },
-/// )
-/// ```
-///
-/// **Multi-level expansion:** Nest panels for deep hierarchies:
-/// ```dart
-/// ACUIExpansionPanel(
-///   title: 'Category 1',
-///   content: Column(
-///     children: [
-///       ACUIExpansionPanel(
-///         title: 'Subcategory 1.1',
-///         content: Text('Details...'),
-///       ),
-///       ACUIExpansionPanel(
-///         title: 'Subcategory 1.2',
-///         content: Text('Details...'),
-///       ),
-///     ],
-///   ),
-/// )
-/// ```
-///
-/// ## Composition
-///
-/// Works beautifully with:
-/// - `ACUICard`: Wrap panels in cards for elevation
-/// - `ACUISection`: Use panels within sections
-/// - `ACUIScaffold`: Build FAQ or settings screens
-///
-/// ## Platform notes
-///
-/// - **All platforms:** Smooth animations work consistently
-/// - **Touch:** Entire header is tappable for easy interaction
-/// - **Accessibility:** Title and subtitle readable by screen readers
-///
-/// See also: ACUISection for always-visible labeled sections
+import '../../core/acui_app.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_motion.dart';
+import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_painters.dart';
+
+/// An accordion-style panel matching the Animal Island "Collapse" card:
+/// cream surface, 2px tan border, 18px corners, teal circular caret that
+/// rotates 180° and a smooth 300ms content reveal.
 class ACUIExpansionPanel extends StatefulWidget {
   const ACUIExpansionPanel({
     required this.title,
@@ -204,6 +18,8 @@ class ACUIExpansionPanel extends StatefulWidget {
     this.subtitle,
     this.initiallyExpanded = false,
     this.onExpansionChanged,
+    this.margin = const EdgeInsets.only(bottom: 12),
+    this.enabled = true,
     super.key,
   });
 
@@ -212,6 +28,8 @@ class ACUIExpansionPanel extends StatefulWidget {
   final Widget content;
   final bool initiallyExpanded;
   final ValueChanged<bool>? onExpansionChanged;
+  final EdgeInsets margin;
+  final bool enabled;
 
   @override
   State<ACUIExpansionPanel> createState() => _ACUIExpansionPanelState();
@@ -219,31 +37,23 @@ class ACUIExpansionPanel extends StatefulWidget {
 
 class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _expandAnimation;
-  late Animation<double> _iconRotation;
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 300),
+  );
+  late final Animation<double> _expandAnimation = CurvedAnimation(
+    parent: _controller,
+    curve: ACUIAnimations.standard,
+  );
   late bool _isExpanded;
+  bool _hovered = false;
+  bool _focused = false;
 
   @override
   void initState() {
     super.initState();
     _isExpanded = widget.initiallyExpanded;
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 200),
-      vsync: this,
-    );
-    _expandAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeInOut,
-    );
-    _iconRotation = Tween<double>(
-      begin: 0.0,
-      end: 0.5,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
-
-    if (_isExpanded) {
-      _controller.value = 1.0;
-    }
+    if (_isExpanded) _controller.value = 1;
   }
 
   @override
@@ -252,7 +62,8 @@ class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
     super.dispose();
   }
 
-  void _toggleExpansion() {
+  void _toggle() {
+    if (!widget.enabled) return;
     setState(() {
       _isExpanded = !_isExpanded;
       if (_isExpanded) {
@@ -260,80 +71,189 @@ class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
       } else {
         _controller.reverse();
       }
-      widget.onExpansionChanged?.call(_isExpanded);
     });
+    widget.onExpansionChanged?.call(_isExpanded);
+  }
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || !widget.enabled) {
+      return KeyEventResult.ignored;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.enter ||
+        event.logicalKey == LogicalKeyboardKey.space) {
+      _toggle();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(BuildContext context) {
-    final themeData = ACUITheme.of(context);
+    final theme = ACUITheme.of(context);
+    Widget header = MouseRegion(
+      cursor: widget.enabled
+          ? SystemMouseCursors.click
+          : SystemMouseCursors.forbidden,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: widget.enabled ? _toggle : null,
+        child: AnimatedContainer(
+          duration: ACUIAnimations.fast,
+          curve: ACUIAnimations.standard,
+          color: _hovered && widget.enabled
+              ? theme.secondaryBackgroundColor.withValues(alpha: 0.45)
+              : ACUIReferenceColors.transparent,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+          child: Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: _hovered && widget.enabled
+                      ? theme.primaryActiveColor
+                      : theme.primaryColor,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: theme.primaryColor.withValues(alpha: 0.3),
+                      blurRadius: 4,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, _) {
+                    return CustomPaint(
+                      size: const Size(16, 16),
+                      painter: ACUICaretPainter(
+                        color: ACUIReferenceColors.white,
+                        strokeWidth: 2.4,
+                        progress: _controller.value,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      widget.title,
+                      style: ACUITextStyles.titleMedium.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        height: 1.4,
+                        color: theme.textColor,
+                      ),
+                    ),
+                    if (widget.subtitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        widget.subtitle!,
+                        style: ACUITextStyles.bodySmall.copyWith(
+                          color: theme.textMutedColor,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    if (_focused && widget.enabled) {
+      header = CustomPaint(
+        foregroundPainter: _PanelFocusRing(color: theme.primaryColor),
+        child: header,
+      );
+    }
 
     return Container(
+      margin: widget.margin,
       decoration: BoxDecoration(
-        color: themeData.surfaceColor,
-        borderRadius: BorderRadius.circular(12),
+        color: theme.backgroundColor,
+        borderRadius: BorderRadius.circular(ACUIBorderRadius.collapse),
+        border: Border.all(color: theme.borderColor, width: 2),
       ),
-      child: Column(
-        children: [
-          // Header
-          GestureDetector(
-            onTap: _toggleExpansion,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  // Title and subtitle
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          widget.title,
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: themeData.textColor,
-                          ),
-                        ),
-                        if (widget.subtitle != null) ...[
-                          const SizedBox(height: 4),
-                          Text(
-                            widget.subtitle!,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: themeData.textColor.withValues(alpha: 0.7),
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-
-                  // Expand/collapse icon
-                  RotationTransition(
-                    turns: _iconRotation,
-                    child: ACUISvgIcon(
-                      'arrow_down',
-                      size: 20,
-                      color: themeData.textColor,
-                    ),
-                  ),
-                ],
+      clipBehavior: Clip.antiAlias,
+      child: Opacity(
+        opacity: widget.enabled ? 1 : 0.6,
+        child: Column(
+          children: [
+            Semantics(
+              button: true,
+              expanded: _isExpanded,
+              enabled: widget.enabled,
+              child: Focus(
+                canRequestFocus: widget.enabled,
+                onFocusChange: (focused) => setState(() => _focused = focused),
+                onKeyEvent: _handleKey,
+                child: header,
               ),
             ),
-          ),
-
-          // Expanded content
-          SizeTransition(
-            sizeFactor: _expandAnimation,
-            axisAlignment: -1.0,
-            child: Container(
-              padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
-              child: widget.content,
+            SizeTransition(
+              sizeFactor: _expandAnimation,
+              // ignore: deprecated_member_use - Kept for Flutter >=3.0 compatibility.
+              axisAlignment: -1,
+              child: ExcludeSemantics(
+                excluding: !_isExpanded,
+                child: IgnorePointer(
+                  ignoring: !_isExpanded,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: DefaultTextStyle(
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          fontSize: 14,
+                          height: 1.7,
+                          color: theme.textSecondaryColor,
+                        ),
+                        child: widget.content,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+class _PanelFocusRing extends CustomPainter {
+  const _PanelFocusRing({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rrect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(2, 2, size.width - 4, size.height - 4),
+      const Radius.circular(ACUIBorderRadius.collapse - 2),
+    );
+    canvas.drawRRect(
+      rrect,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PanelFocusRing oldDelegate) => oldDelegate.color != color;
 }

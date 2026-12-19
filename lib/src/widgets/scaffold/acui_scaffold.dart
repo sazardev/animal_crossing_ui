@@ -1,30 +1,24 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
 import '../../core/acui_app.dart';
+import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_spacing.dart';
+import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_responsive.dart';
 import '../app_bar/acui_app_bar.dart';
+import '../cards/acui_card.dart';
 import '../drawer/acui_drawer.dart';
 import '../navigation/acui_bottom_navigation_bar.dart';
-import '../cards/acui_card.dart';
 
-/// Predefined screen layout architectures for common use cases.
-///
-/// These scaffold types provide instant structure for your screens without
-/// having to build layout logic from scratch. Like choosing a house layout
-/// from Tom Nook's catalog.
-///
-/// Available layouts:
-/// - `simple`: Basic scrollable content with optional app bar
-/// - `withDrawer`: Side navigation drawer + content
-/// - `dashboard`: Responsive grid for cards/widgets
-/// - `form`: Centered form container
-/// - `list`: Full-height scrollable list
-/// - `split`: Two-column (sidebar + main content)
-/// - `gallery`: Image/item grid layout
-/// - `chat`: Messaging interface
-/// - `feed`: Social media feed style
-/// - `settings`: Settings page with sections
+part 'parts/scaffold_app_bar.dart';
+part 'parts/scaffold_layouts_basic.dart';
+part 'parts/scaffold_layouts_composite.dart';
+part 'parts/scaffold_layouts_grid.dart';
+
 enum ACUIScaffoldType {
   simple,
   withDrawer,
@@ -436,6 +430,16 @@ class ACUIScaffold extends StatefulWidget {
 class _ACUIScaffoldState extends State<ACUIScaffold> {
   bool _isDrawerOpen = false;
 
+  void _toggleDrawer() {
+    setState(() => _isDrawerOpen = !_isDrawerOpen);
+    widget.onDrawerChanged?.call(_isDrawerOpen);
+  }
+
+  void _closeDrawer() {
+    setState(() => _isDrawerOpen = false);
+    widget.onDrawerChanged?.call(false);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
@@ -443,308 +447,29 @@ class _ACUIScaffoldState extends State<ACUIScaffold> {
     final isTablet = ACUIResponsive.isTablet(context);
     final isDesktop = ACUIResponsive.isDesktop(context);
 
-    return Container(
+    return ColoredBox(
       color: widget.backgroundColor ?? theme.backgroundColor,
       child: Column(
         children: [
-          // App Bar (if enabled)
-          if (widget.showAppBar) _buildAppBar(context, theme),
-
-          // Main Content
+          if (widget.showAppBar)
+            buildScaffoldAppBar(
+              widget: widget,
+              theme: theme,
+              onToggleDrawer: _toggleDrawer,
+            ),
           Expanded(
-            child: _buildContent(context, theme, isMobile, isTablet, isDesktop),
-          ),
-
-          // Bottom Navigation (if provided)
-          if (widget.bottomNavigationBar != null) widget.bottomNavigationBar!,
-        ],
-      ),
-    );
-  }
-
-  Widget _buildAppBar(BuildContext context, ACUIThemeData theme) {
-    if (widget.appBar != null) return widget.appBar!;
-
-    // Use primary color for app bar background (following ACUI philosophy)
-    // ACUIAppBar automatically applies contrast color to child text widgets
-    return ACUIAppBar(
-      leading:
-          widget.leading ??
-          (widget.drawer != null
-              ? GestureDetector(
-                  onTap: () {
-                    setState(() => _isDrawerOpen = !_isDrawerOpen);
-                    widget.onDrawerChanged?.call(_isDrawerOpen);
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.all(ACUISpacing.sm),
-                    child: const Text('☰', style: TextStyle(fontSize: 24)),
-                  ),
-                )
-              : null),
-      title: widget.title != null ? Text(widget.title!) : null,
-      actions: widget.actions,
-      backgroundColor: theme.primaryColor,
-    );
-  }
-
-  Widget _buildContent(
-    BuildContext context,
-    ACUIThemeData theme,
-    bool isMobile,
-    bool isTablet,
-    bool isDesktop,
-  ) {
-    Widget content;
-
-    switch (widget.type) {
-      case ACUIScaffoldType.simple:
-        content = _buildSimpleLayout();
-        break;
-      case ACUIScaffoldType.withDrawer:
-        content = _buildWithDrawerLayout();
-        break;
-      case ACUIScaffoldType.dashboard:
-        content = _buildDashboardLayout(isMobile, isTablet, isDesktop);
-        break;
-      case ACUIScaffoldType.form:
-        content = _buildFormLayout();
-        break;
-      case ACUIScaffoldType.list:
-        content = _buildListLayout();
-        break;
-      case ACUIScaffoldType.split:
-        content = _buildSplitLayout(isMobile);
-        break;
-      case ACUIScaffoldType.gallery:
-        content = _buildGalleryLayout(isMobile, isTablet, isDesktop);
-        break;
-      case ACUIScaffoldType.chat:
-        content = _buildChatLayout();
-        break;
-      case ACUIScaffoldType.feed:
-        content = _buildFeedLayout();
-        break;
-      case ACUIScaffoldType.settings:
-        content = _buildSettingsLayout();
-        break;
-    }
-
-    // Add floating action button if provided
-    if (widget.floatingActionButton != null) {
-      content = Stack(
-        children: [
-          content,
-          Positioned(
-            right: ACUISpacing.lg,
-            bottom: ACUISpacing.lg,
-            child: widget.floatingActionButton!,
-          ),
-        ],
-      );
-    }
-
-    return content;
-  }
-
-  // 📱 Simple Layout - Just content, nice and clean
-  Widget _buildSimpleLayout() {
-    return SingleChildScrollView(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-      child: widget.child ?? Column(children: widget.children),
-    );
-  }
-
-  // 🗂️ With Drawer Layout - Side navigation
-  Widget _buildWithDrawerLayout() {
-    return Stack(
-      children: [
-        // Main content
-        Padding(
-          padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-          child: widget.child ?? Column(children: widget.children),
-        ),
-
-        // Drawer overlay
-        if (_isDrawerOpen && widget.drawer != null)
-          GestureDetector(
-            onTap: () {
-              setState(() => _isDrawerOpen = false);
-              widget.onDrawerChanged?.call(false);
-            },
-            child: Container(
-              color: const Color(0x80000000),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: GestureDetector(
-                  onTap: () {}, // Prevent closing when tapping drawer
-                  child: widget.drawer!,
-                ),
-              ),
+            child: buildScaffoldContent(
+              context: context,
+              widget: widget,
+              isMobile: isMobile,
+              isTablet: isTablet,
+              isDesktop: isDesktop,
+              isDrawerOpen: _isDrawerOpen,
+              onCloseDrawer: _closeDrawer,
             ),
           ),
-      ],
-    );
-  }
-
-  // 📊 Dashboard Layout - Grid of cards
-  Widget _buildDashboardLayout(bool isMobile, bool isTablet, bool isDesktop) {
-    final columns =
-        widget.dashboardColumns ??
-        (isDesktop ? 4 : (isTablet ? 3 : (isMobile ? 2 : 2)));
-    final spacing = widget.dashboardSpacing ?? ACUISpacing.md;
-
-    return SingleChildScrollView(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-      child: Wrap(
-        spacing: spacing,
-        runSpacing: spacing,
-        children: widget.children.map((child) {
-          final width =
-              (MediaQuery.of(context).size.width -
-                  (widget.padding?.horizontal ?? ACUISpacing.lg * 2) -
-                  (spacing * (columns - 1))) /
-              columns;
-          return SizedBox(width: width, child: child);
-        }).toList(),
-      ),
-    );
-  }
-
-  // 📝 Form Layout - Centered card with form
-  Widget _buildFormLayout() {
-    final maxWidth = widget.formMaxWidth ?? 500.0;
-    final formPadding =
-        widget.formPadding ?? const EdgeInsets.all(ACUISpacing.lg);
-
-    return Center(
-      child: SingleChildScrollView(
-        padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
-          child: ACUICard(
-            padding: formPadding,
-            child: widget.child ?? Column(children: widget.children),
-          ),
-        ),
-      ),
-    );
-  }
-
-  // 📋 List Layout - Full-height scrollable list
-  Widget _buildListLayout() {
-    return ListView.separated(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-      itemCount: widget.children.length,
-      separatorBuilder: (context, index) =>
-          const SizedBox(height: ACUISpacing.sm),
-      itemBuilder: (context, index) => widget.children[index],
-    );
-  }
-
-  // 🎮 Split Layout - Sidebar + Content
-  Widget _buildSplitLayout(bool isMobile) {
-    final sidebarWidth = widget.sidebarWidth ?? 280.0;
-
-    if (isMobile) {
-      // On mobile, show as tabs or stack
-      return _buildSimpleLayout();
-    }
-
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // Sidebar
-        if (widget.sidebarContent != null)
-          SizedBox(width: sidebarWidth, child: widget.sidebarContent!),
-        if (widget.sidebarContent != null)
-          const SizedBox(width: ACUISpacing.md),
-
-        // Main content
-        Expanded(
-          child: SingleChildScrollView(
-            padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-            child: widget.child ?? Column(children: widget.children),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // 🖼️ Gallery Layout - Grid of images/items
-  Widget _buildGalleryLayout(bool isMobile, bool isTablet, bool isDesktop) {
-    final columns =
-        widget.galleryColumns ??
-        (isDesktop ? 5 : (isTablet ? 4 : (isMobile ? 3 : 3)));
-    final spacing = widget.gallerySpacing ?? ACUISpacing.sm;
-    final aspectRatio = widget.galleryAspectRatio ?? 1.0;
-
-    return GridView.builder(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: columns,
-        crossAxisSpacing: spacing,
-        mainAxisSpacing: spacing,
-        childAspectRatio: aspectRatio,
-      ),
-      itemCount: widget.children.length,
-      itemBuilder: (context, index) => widget.children[index],
-    );
-  }
-
-  // 💬 Chat Layout - Messages + Input
-  Widget _buildChatLayout() {
-    return Column(
-      children: [
-        // Chat header (optional)
-        if (widget.chatHeaderBuilder != null) widget.chatHeaderBuilder!(),
-
-        // Messages list
-        Expanded(
-          child: ListView.builder(
-            padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.md),
-            reverse: true,
-            itemCount: widget.children.length,
-            itemBuilder: (context, index) =>
-                widget.children[widget.children.length - 1 - index],
-          ),
-        ),
-
-        // Input area
-        if (widget.chatInputBuilder != null) widget.chatInputBuilder!(),
-      ],
-    );
-  }
-
-  // 📰 Feed Layout - Social media style feed
-  Widget _buildFeedLayout() {
-    return ListView.separated(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.md),
-      itemCount: widget.children.length,
-      separatorBuilder: (context, index) =>
-          const SizedBox(height: ACUISpacing.md),
-      itemBuilder: (context, index) {
-        // Load more when reaching near end
-        if (index == widget.children.length - 2) {
-          widget.feedLoadMoreCallback?.call();
-        }
-        return widget.children[index];
-      },
-    );
-  }
-
-  // ⚙️ Settings Layout - Grouped settings sections
-  Widget _buildSettingsLayout() {
-    return SingleChildScrollView(
-      padding: widget.padding ?? const EdgeInsets.all(ACUISpacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: widget.children.map((child) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: ACUISpacing.md),
-            child: child,
-          );
-        }).toList(),
+          if (widget.bottomNavigationBar != null) widget.bottomNavigationBar!,
+        ],
       ),
     );
   }

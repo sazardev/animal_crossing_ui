@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../theme/acui_text_styles.dart';
 
 /// A labeled section like organizing your island into different areas.
 ///
@@ -158,9 +159,7 @@ class ACUISection extends StatelessWidget {
                     // Title
                     Text(
                       title,
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                      style: ACUITextStyles.headlineSmall.copyWith(
                         color: themeData.textColor,
                       ),
                     ),
@@ -170,9 +169,8 @@ class ACUISection extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text(
                         description!,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: themeData.textColor.withValues(alpha: 0.7),
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          color: themeData.textMutedColor,
                         ),
                       ),
                     ],

@@ -1,189 +1,47 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import '../../core/acui_app.dart';
-import '../../theme/acui_spacing.dart';
-import '../../theme/acui_text_styles.dart';
-import '../../utils/acui_border_radius.dart';
 
-/// Button style variations for your island interface.
-///
-/// Think of these like the different button prompts in Animal Crossing:
-/// some are bold and colorful, others are subtle and friendly.
+import '../../core/acui_app.dart';
+import '../../theme/acui_reference_tokens.dart';
+import '../../theme/acui_text_styles.dart';
+import '../../theme/acui_theme_data.dart';
+import '../../theme/acui_motion.dart';
+import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_painters.dart';
+import '../../utils/acui_shadows.dart';
+
+part 'parts/button_parts.dart';
+part 'parts/button_outlined_variants.dart';
+part 'parts/button_primary_variants.dart';
+part 'parts/button_style.dart';
+part 'parts/button_text_variants.dart';
+
+/// Button style variants matching the Animal Island design language.
 enum ACUIButtonVariant {
-  /// Primary button - your main action, like "Yes, I'll take it" at Nook's Cranny.
-  /// Solid background with the theme's primary color.
+  /// Game button: cream surface with the signature pixel-stacked 3D shadow.
   primary,
 
-  /// Secondary button - alternative actions, like "Maybe later" options.
-  /// Outlined style that's friendly but less attention-grabbing.
+  /// Default outlined button with soft elevation shadow.
   secondary,
 
-  /// Text button - subtle actions, like info buttons that don't distract.
-  /// No background, just the text with optional color.
+  /// Dashed outline button for secondary / placeholder actions.
+  dashed,
+
+  /// Minimal text button with a soft cream hover background.
   text,
+
+  /// Teal link-style button with no background.
+  link,
 }
 
-/// Predefined button sizes that feel just right.
-///
-/// Small for compact UIs, medium for most cases, large for hero actions.
+/// Predefined button sizes.
 enum ACUIButtonSize { small, medium, large }
 
-/// A button widget that feels like pressing A on your controller.
+/// A tactile Animal Crossing style button.
 ///
-/// ACUIButton is your go-to interactive element with the signature Animal Crossing
-/// look: rounded corners, flat design, and delightful animations. No Material or
-/// Cupertino dependencies - just pure island vibes.
-///
-/// ## What it does
-///
-/// Creates a tappable button with automatic hover states, press animations, and
-/// three style variants (primary, secondary, text). Responds to user interaction
-/// with smooth color transitions and optional disabled states.
-///
-/// ## Contract
-///
-/// **Required:**
-/// - `onPressed`: Callback when button is tapped (null = disabled state)
-/// - `child`: The button content (usually Text widget)
-///
-/// **Optional:**
-/// - `variant`: Style variant (default: primary)
-/// - `size`: Button size (default: medium)
-/// - `color`: Override background color
-/// - `textColor`: Override text color
-/// - `borderColor`: Override border color (for secondary variant)
-/// - `fullWidth`: Stretch to fill available width
-/// - `disabled`: Explicitly disable the button
-///
-/// **States:**
-/// - Normal: Default appearance
-/// - Hover: Slightly lighter color on desktop/web
-/// - Pressed: Animated scale down for tactile feedback
-/// - Disabled: Reduced opacity, no interaction
-///
-/// ## Quick start
-///
-/// ```dart
-/// import 'package:animal_crossing_ui/animal_crossing_ui.dart';
-///
-/// // Basic primary button
-/// ACUIButton(
-///   onPressed: () => print('Button pressed!'),
-///   child: Text('Visit Island'),
-/// )
-///
-/// // Secondary button with custom size
-/// ACUIButton(
-///   variant: ACUIButtonVariant.secondary,
-///   size: ACUIButtonSize.large,
-///   onPressed: _handleSecondaryAction,
-///   child: Text('Maybe Later'),
-/// )
-///
-/// // Text button for subtle actions
-/// ACUIButton(
-///   variant: ACUIButtonVariant.text,
-///   onPressed: _showMoreInfo,
-///   child: Text('Learn More'),
-/// )
-///
-/// // Disabled button (two ways)
-/// ACUIButton(
-///   onPressed: null, // Setting to null disables it
-///   child: Text('Unavailable'),
-/// )
-/// // or
-/// ACUIButton(
-///   disabled: true,
-///   onPressed: _someAction,
-///   child: Text('Unavailable'),
-/// )
-/// ```
-///
-/// ## Key options
-///
-/// **Variants explained:**
-/// - `primary`: Most attention, solid color background
-/// - `secondary`: Less prominent, outlined border
-/// - `text`: Minimal, just colored text
-///
-/// **Sizes reference:**
-/// - `small`: 32px height, compact padding
-/// - `medium`: 44px height, comfortable tapping
-/// - `large`: 52px height, hero actions
-///
-/// **Full width mode:**
-/// ```dart
-/// ACUIButton(
-///   fullWidth: true, // Button stretches to container width
-///   onPressed: _submit,
-///   child: Text('Continue'),
-/// )
-/// ```
-///
-/// **Custom colors:**
-/// ```dart
-/// ACUIButton(
-///   color: ACUIColors.cherryBlossom, // Custom background
-///   textColor: Colors.white, // Custom text color
-///   onPressed: _action,
-///   child: Text('Special Action'),
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Performance:** Button uses implicit animations for hover/press states.
-/// No performance concerns even with many buttons in a list.
-///
-/// **Responsive behavior:** Automatically adjusts tap targets for mobile
-/// (44px minimum) while respecting your chosen size on desktop.
-///
-/// **Accessibility:** Respects platform semantics. Use disabled state instead
-/// of removing buttons to maintain consistent layout.
-///
-/// **Common patterns:**
-/// ```dart
-/// // Loading state
-/// ACUIButton(
-///   disabled: isLoading,
-///   onPressed: _submit,
-///   child: isLoading
-///     ? ACUILoadingSpinner(size: 20)
-///     : Text('Submit'),
-/// )
-///
-/// // Form actions row
-/// Row(
-///   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-///   children: [
-///     ACUIButton(
-///       variant: ACUIButtonVariant.secondary,
-///       onPressed: _cancel,
-///       child: Text('Cancel'),
-///     ),
-///     ACUIButton(
-///       onPressed: _confirm,
-///       child: Text('Confirm'),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// ## Composition
-///
-/// Works beautifully with:
-/// - `ACUICard`: Place buttons in card footers
-/// - `ACUIDialog`: Use for dialog actions
-/// - `ACUIScaffold`: Add as floating action button
-/// - `ACUILoadingSpinner`: Show loading state in button
-///
-/// ## Platform notes
-///
-/// - **Mobile/Tablet:** Touch-optimized with 44dp minimum tap target
-/// - **Desktop/Web:** Hover effects enabled automatically
-/// - **Keyboard:** Supports focus and Enter/Space activation
-///
-/// See also: ACUITextField for form inputs, ACUIDialog for confirmations
+/// Supports primary 3D, secondary, dashed, text and link variants plus
+/// `danger`, `ghost`, `loading`, `icon`, `fullWidth` and keyboard activation
+/// (Enter / Space with a teal focus ring).
 class ACUIButton extends StatefulWidget {
   const ACUIButton({
     required this.onPressed,
@@ -195,6 +53,10 @@ class ACUIButton extends StatefulWidget {
     this.borderColor,
     this.fullWidth = false,
     this.disabled = false,
+    this.danger = false,
+    this.ghost = false,
+    this.loading = false,
+    this.icon,
     super.key,
   });
 
@@ -207,114 +69,210 @@ class ACUIButton extends StatefulWidget {
   final Color? borderColor;
   final bool fullWidth;
   final bool disabled;
+  final bool danger;
+  final bool ghost;
+  final bool loading;
+  final Widget? icon;
 
   @override
   State<ACUIButton> createState() => _ACUIButtonState();
 }
 
 class _ACUIButtonState extends State<ACUIButton> {
-  bool _isPressed = false;
+  bool _hovered = false;
+  bool _pressed = false;
+  bool _focused = false;
 
-  double get _scale => _isPressed ? 0.95 : 1.0;
+  bool get _isDisabled => widget.disabled || widget.onPressed == null;
 
-  EdgeInsets get _padding {
-    switch (widget.size) {
-      case ACUIButtonSize.small:
-        return const EdgeInsets.symmetric(
-          horizontal: ACUISpacing.md,
-          vertical: ACUISpacing.xs,
-        );
-      case ACUIButtonSize.medium:
-        return const EdgeInsets.symmetric(
-          horizontal: ACUISpacing.lg,
-          vertical: ACUISpacing.sm,
-        );
-      case ACUIButtonSize.large:
-        return const EdgeInsets.symmetric(
-          horizontal: ACUISpacing.xl,
-          vertical: ACUISpacing.md,
-        );
-    }
+  bool get _isLoadingPrimary =>
+      widget.loading &&
+      widget.variant == ACUIButtonVariant.primary &&
+      !widget.ghost;
+
+  bool get _isInteractive => !_isDisabled && !widget.loading;
+
+  void _handleFocusChange(bool focused) {
+    if (_focused != focused) setState(() => _focused = focused);
   }
 
-  double get _borderRadius {
-    switch (widget.size) {
-      case ACUIButtonSize.small:
-        return ACUIBorderRadius.md;
-      case ACUIButtonSize.medium:
-        return ACUIBorderRadius.lg;
-      case ACUIButtonSize.large:
-        return ACUIBorderRadius.xl;
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    final isActivationKey =
+        event.logicalKey == LogicalKeyboardKey.enter ||
+        event.logicalKey == LogicalKeyboardKey.space;
+    if (!isActivationKey) return KeyEventResult.ignored;
+    if (event is KeyDownEvent) {
+      setState(() => _pressed = true);
+      return KeyEventResult.handled;
     }
-  }
-
-  TextStyle get _textStyle {
-    switch (widget.size) {
-      case ACUIButtonSize.small:
-        return ACUITextStyles.labelMedium;
-      case ACUIButtonSize.medium:
-        return ACUITextStyles.labelLarge;
-      case ACUIButtonSize.large:
-        return ACUITextStyles.titleMedium;
+    if (event is KeyUpEvent) {
+      setState(() => _pressed = false);
+      widget.onPressed?.call();
+      return KeyEventResult.handled;
     }
+    return KeyEventResult.ignored;
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final isDisabled = widget.disabled || widget.onPressed == null;
-
-    Color backgroundColor;
-    Color foregroundColor;
-
-    switch (widget.variant) {
-      case ACUIButtonVariant.primary:
-        backgroundColor = isDisabled
-            ? theme.disabledColor
-            : (widget.color ?? theme.primaryColor);
-        foregroundColor = widget.textColor ?? theme.surfaceColor;
-        break;
-      case ACUIButtonVariant.secondary:
-        backgroundColor = const Color(0x00000000); // Transparent
-        foregroundColor = isDisabled
-            ? theme.disabledColor
-            : (widget.textColor ?? theme.primaryColor);
-        break;
-      case ACUIButtonVariant.text:
-        backgroundColor = const Color(0x00000000); // Transparent
-        foregroundColor = isDisabled
-            ? theme.disabledColor
-            : (widget.textColor ?? theme.primaryColor);
-        break;
-    }
-
-    Widget button = Container(
-      padding: _padding,
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(_borderRadius),
-      ),
-      child: DefaultTextStyle(
-        style: _textStyle.copyWith(color: foregroundColor),
-        textAlign: TextAlign.center,
-        child: widget.child,
-      ),
+    final isDisabled = _isDisabled;
+    final resolver = _ButtonStyleResolver(
+      theme: theme,
+      variant: widget.variant,
+      size: widget.size,
+      color: widget.color,
+      textColor: widget.textColor,
+      borderColor: widget.borderColor,
+      danger: widget.danger,
+      ghost: widget.ghost,
+      disabled: isDisabled,
+      loading: widget.loading,
+      hovered: _hovered,
+      pressed: _pressed,
     );
+    final metrics = resolver.metrics;
+    final visual = resolver.resolve();
+
+    final content = _ButtonContent(
+      icon: widget.icon,
+      loading: widget.loading,
+      foreground: visual.foreground,
+      fontSize: metrics.fontSize,
+      fullWidth: widget.fullWidth,
+      child: widget.child,
+    );
+
+    final radius = BorderRadius.circular(metrics.radius);
+    final isDashed = widget.variant == ACUIButtonVariant.dashed;
+    final animated = AnimatedContainer(
+      duration: ACUIAnimations.normal,
+      curve: ACUIAnimations.standard,
+      height: metrics.height,
+      padding: metrics.padding,
+      transform: Matrix4.translationValues(0, visual.translateY, 0),
+      decoration: BoxDecoration(
+        color: visual.background,
+        borderRadius: radius,
+        border: Border.all(
+          color: isDashed ? ACUIReferenceColors.transparent : visual.border,
+          width: _isLoadingPrimary ? 4 : 2,
+        ),
+        boxShadow: visual.shadows,
+      ),
+      child: content,
+    );
+
+    Widget button = isDashed
+        ? CustomPaint(
+            foregroundPainter: ACUIDashedBorderPainter(
+              color: visual.border,
+              strokeWidth: 2,
+              radius: metrics.radius,
+              dashLength: 6,
+              gapLength: 4,
+            ),
+            child: animated,
+          )
+        : animated;
 
     if (widget.fullWidth) {
       button = SizedBox(width: double.infinity, child: button);
     }
-
-    return GestureDetector(
-      onTapDown: isDisabled ? null : (_) => setState(() => _isPressed = true),
-      onTapUp: isDisabled ? null : (_) => setState(() => _isPressed = false),
-      onTapCancel: isDisabled ? null : () => setState(() => _isPressed = false),
-      onTap: isDisabled ? null : widget.onPressed,
-      child: AnimatedScale(
-        scale: _scale,
-        duration: const Duration(milliseconds: 100),
-        curve: Curves.easeOut,
+    button = Opacity(opacity: visual.opacity, child: button);
+    if (_focused && _isInteractive) {
+      button = CustomPaint(
+        foregroundPainter: _FocusRingPainter(
+          color: theme.primaryColor,
+          radius: metrics.radius + 2,
+        ),
         child: button,
+      );
+    }
+
+    return Semantics(
+      button: true,
+      enabled: _isInteractive,
+      child: Focus(
+        canRequestFocus: _isInteractive,
+        onFocusChange: _handleFocusChange,
+        onKeyEvent: _handleKeyEvent,
+        child: MouseRegion(
+          cursor: _isDisabled
+              ? SystemMouseCursors.forbidden
+              : (_isInteractive
+                    ? SystemMouseCursors.click
+                    : SystemMouseCursors.basic),
+          onEnter: (_) {
+            if (_isInteractive) setState(() => _hovered = true);
+          },
+          onExit: (_) => setState(() {
+            _hovered = false;
+            _pressed = false;
+          }),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTapDown: _isInteractive
+                ? (_) => setState(() => _pressed = true)
+                : null,
+            onTapUp: _isInteractive
+                ? (_) => setState(() => _pressed = false)
+                : null,
+            onTapCancel: _isInteractive
+                ? () => setState(() => _pressed = false)
+                : null,
+            onTap: _isInteractive ? widget.onPressed : null,
+            child: button,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ButtonContent extends StatelessWidget {
+  const _ButtonContent({
+    required this.child,
+    required this.icon,
+    required this.loading,
+    required this.foreground,
+    required this.fontSize,
+    required this.fullWidth,
+  });
+
+  final Widget child;
+  final Widget? icon;
+  final bool loading;
+  final Color foreground;
+  final double fontSize;
+  final bool fullWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final labelStyle = ACUITextStyles.labelLarge.copyWith(
+      fontSize: fontSize,
+      fontWeight: FontWeight.w600,
+      letterSpacing: fontSize * 0.02,
+      height: 1,
+      color: foreground,
+    );
+    return DefaultTextStyle(
+      style: labelStyle,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      child: Row(
+        mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (loading) ...[
+            _ButtonSpinner(color: foreground, size: fontSize + 4),
+            const SizedBox(width: 8),
+          ] else if (icon != null) ...[
+            icon!,
+            const SizedBox(width: 8),
+          ],
+          Flexible(child: child),
+        ],
       ),
     );
   }

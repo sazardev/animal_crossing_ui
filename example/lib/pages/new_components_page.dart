@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 class NewComponentsPage extends StatefulWidget {
   const NewComponentsPage({super.key});
@@ -24,8 +25,8 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
+      maxWidth: 900,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -91,7 +92,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Selecciona una fruta:',
+                    'Selecciona una fruta: ',
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -102,23 +103,11 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                   ACUIDropdown<String>(
                     value: _selectedDropdown,
                     items: const [
-                      ACUIDropdownItem(
-                        value: 'apple',
-                        child: Text('🍎 Manzana'),
-                      ),
-                      ACUIDropdownItem(
-                        value: 'orange',
-                        child: Text('🍊 Naranja'),
-                      ),
-                      ACUIDropdownItem(
-                        value: 'peach',
-                        child: Text('🍑 Durazno'),
-                      ),
-                      ACUIDropdownItem(
-                        value: 'cherry',
-                        child: Text('🍒 Cereza'),
-                      ),
-                      ACUIDropdownItem(value: 'pear', child: Text('🍐 Pera')),
+                      ACUIDropdownItem(value: 'apple', child: Text('Manzana')),
+                      ACUIDropdownItem(value: 'orange', child: Text('Naranja')),
+                      ACUIDropdownItem(value: 'peach', child: Text('Durazno')),
+                      ACUIDropdownItem(value: 'cherry', child: Text('Cereza')),
+                      ACUIDropdownItem(value: 'pear', child: Text('Pera')),
                     ],
                     onChanged: (value) {
                       setState(() => _selectedDropdown = value);
@@ -172,126 +161,60 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
 
           // Loading Animations
           ACUISection(
-            title: 'Loading Animations 🎮',
+            title: 'Loading Animations',
             description: '6 estilos de animación inspirados en Animal Crossing',
-            content: Column(
+            content: ResponsiveGrid(
+              minItemWidth: 230,
+              maxColumns: 3,
               children: [
-                // Row 1: Spinner, Dots, Typing
-                ACUICard(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      Column(
-                        children: [
-                          const ACUILoadingSpinner(
-                            style: ACUILoadingStyle.spinner,
-                            size: 40,
-                          ),
-                          const SizedBox(height: ACUISpacing.sm),
-                          Text(
-                            'Spinner',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.textColor.withValues(alpha: 0.7),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          const ACUILoadingSpinner(
-                            style: ACUILoadingStyle.dots,
-                            size: 40,
-                          ),
-                          const SizedBox(height: ACUISpacing.sm),
-                          Text(
-                            'Dots',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.textColor.withValues(alpha: 0.7),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Column(
-                        children: [
-                          const ACUILoadingSpinner(
-                            style: ACUILoadingStyle.leaf,
-                            size: 50,
-                          ),
-                          const SizedBox(height: ACUISpacing.sm),
-                          Text(
-                            'Leaf',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.textColor.withValues(alpha: 0.7),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                _loadingCard(
+                  theme,
+                  'Spinner',
+                  const ACUILoadingSpinner(
+                    style: ACUILoadingStyle.spinner,
+                    size: 40,
                   ),
                 ),
-                const SizedBox(height: ACUISpacing.md),
-                // Row 2: Bells
-                ACUICard(
-                  child: Column(
-                    children: [
-                      const ACUILoadingSpinner(
-                        style: ACUILoadingStyle.bells,
-                        size: 50,
-                      ),
-                      const SizedBox(height: ACUISpacing.sm),
-                      Text(
-                        'Bouncing Bells',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: theme.textColor.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
+                _loadingCard(
+                  theme,
+                  'Dots',
+                  const ACUILoadingSpinner(
+                    style: ACUILoadingStyle.dots,
+                    size: 40,
                   ),
                 ),
-                const SizedBox(height: ACUISpacing.md),
-                // Row 3: Typing
-                ACUICard(
-                  child: Column(
-                    children: [
-                      ACUILoadingSpinner(
-                        style: ACUILoadingStyle.typing,
-                        text: 'Cargando tu isla...',
-                        color: theme.primaryColor,
-                      ),
-                      const SizedBox(height: ACUISpacing.sm),
-                      Text(
-                        'Typing Animation',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: theme.textColor.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
+                _loadingCard(
+                  theme,
+                  'Leaf',
+                  const ACUILoadingSpinner(
+                    style: ACUILoadingStyle.leaf,
+                    size: 50,
                   ),
                 ),
-                const SizedBox(height: ACUISpacing.md),
-                // Row 4: Falling Letters
-                ACUICard(
-                  child: Column(
-                    children: [
-                      const ACUILoadingSpinner(
-                        style: ACUILoadingStyle.fallingLetters,
-                        text: 'LOADING',
-                        size: 40,
-                      ),
-                      const SizedBox(height: ACUISpacing.sm),
-                      Text(
-                        'Falling Letters',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: theme.textColor.withValues(alpha: 0.7),
-                        ),
-                      ),
-                    ],
+                _loadingCard(
+                  theme,
+                  'Bouncing Bells',
+                  const ACUILoadingSpinner(
+                    style: ACUILoadingStyle.bells,
+                    size: 50,
+                  ),
+                ),
+                _loadingCard(
+                  theme,
+                  'Typing Animation',
+                  ACUILoadingSpinner(
+                    style: ACUILoadingStyle.typing,
+                    text: 'Cargando tu isla...',
+                    color: theme.primaryColor,
+                  ),
+                ),
+                _loadingCard(
+                  theme,
+                  'Falling Letters',
+                  const ACUILoadingSpinner(
+                    style: ACUILoadingStyle.fallingLetters,
+                    text: 'LOADING',
+                    size: 40,
                   ),
                 ),
               ],
@@ -350,7 +273,6 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                 child: ACUIEmptyState(
                   title: 'No hay villagers',
                   message: 'Aún no has invitado a ningún villager a tu isla.',
-                  icon: Text('🏝️', style: TextStyle(fontSize: 48)),
                   actionLabel: 'Invitar Villagers',
                   action: () {
                     showACUISnackbar(
@@ -369,36 +291,33 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
           ACUISection(
             title: 'Container',
             description: 'Container flexible personalizable',
-            content: Row(
+            content: ResponsiveGrid(
+              minItemWidth: 180,
+              maxColumns: 2,
               children: [
-                Expanded(
-                  child: ACUIContainer(
-                    padding: const EdgeInsets.all(ACUISpacing.md),
-                    color: theme.primaryColor.withValues(alpha: 0.1),
-                    child: Center(
-                      child: Text(
-                        'Container 1',
-                        style: TextStyle(
-                          color: theme.textColor,
-                          fontWeight: FontWeight.w600,
-                        ),
+                ACUIContainer(
+                  padding: const EdgeInsets.all(ACUISpacing.md),
+                  color: theme.primaryColor.withValues(alpha: 0.1),
+                  child: Center(
+                    child: Text(
+                      'Container 1',
+                      style: TextStyle(
+                        color: theme.textColor,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(width: ACUISpacing.sm),
-                Expanded(
-                  child: ACUIContainer(
-                    padding: const EdgeInsets.all(ACUISpacing.md),
-                    color: theme.secondaryColor.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
-                    child: Center(
-                      child: Text(
-                        'Container 2',
-                        style: TextStyle(
-                          color: theme.textColor,
-                          fontWeight: FontWeight.w600,
-                        ),
+                ACUIContainer(
+                  padding: const EdgeInsets.all(ACUISpacing.md),
+                  color: theme.secondaryColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(20),
+                  child: Center(
+                    child: Text(
+                      'Container 2',
+                      style: TextStyle(
+                        color: theme.textColor,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
@@ -441,11 +360,11 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: ACUISpacing.sm),
-                      _buildResourceRow(theme, '🪵', 'Madera', '250'),
+                      _buildResourceRow(theme, 'Madera', '250'),
                       const SizedBox(height: ACUISpacing.xs),
-                      _buildResourceRow(theme, '🪨', 'Piedra', '180'),
+                      _buildResourceRow(theme, 'Piedra', '180'),
                       const SizedBox(height: ACUISpacing.xs),
-                      _buildResourceRow(theme, '🌸', 'Flores', '45'),
+                      _buildResourceRow(theme, 'Flores', '45'),
                     ],
                   ),
                 ),
@@ -455,9 +374,9 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
 
           const SizedBox(height: ACUISpacing.xl),
 
-          // Toast Notifications 🍞
+          // Toast Notifications
           ACUISection(
-            title: 'Toast Notifications 🍞',
+            title: 'Toast Notifications',
             description:
                 'Notificaciones flotantes superpuestas - ¡muy útil para apps!',
             content: Column(
@@ -467,7 +386,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Tipos de Toast:',
+                        'Tipos de Toast: ',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -481,7 +400,6 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                           ACUIToastController.instance.showSuccess(
                             '¡Isla guardada correctamente!',
                             title: 'Éxito',
-                            icon: '✓',
                           );
                         },
                         variant: ACUIButtonVariant.primary,
@@ -517,7 +435,6 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                         onPressed: () {
                           ACUIToastController.instance.showInfo(
                             'Nuevo villager disponible en la isla',
-                            icon: '🏝️',
                           );
                         },
                         variant: ACUIButtonVariant.primary,
@@ -532,7 +449,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Posiciones:',
+                        'Posiciones: ',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -584,7 +501,7 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Text(
-                        'Duración personalizada:',
+                        'Duración personalizada: ',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
@@ -673,31 +590,36 @@ class _NewComponentsPageState extends State<NewComponentsPage> {
     );
   }
 
-  Widget _buildResourceRow(
-    dynamic theme,
-    String icon,
-    String name,
-    String count,
-  ) {
-    return Row(
-      children: [
-        Text(icon, style: const TextStyle(fontSize: 20)),
-        const SizedBox(width: ACUISpacing.sm),
-        Expanded(
-          child: Text(
-            name,
-            style: TextStyle(fontSize: 14, color: theme.textColor),
+  Widget _loadingCard(ACUIThemeData theme, String label, Widget spinner) {
+    return ACUICard(
+      child: Column(
+        children: [
+          SizedBox(height: 72, child: Center(child: spinner)),
+          const SizedBox(height: ACUISpacing.sm),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: theme.textColor.withValues(alpha: 0.7),
+            ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildResourceRow(ACUIThemeData theme, String name, String count) {
+    return ACUIListTile(
+      title: Text(name, style: TextStyle(fontSize: 14, color: theme.textColor)),
+      trailing: Text(
+        count,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.bold,
+          color: theme.primaryColor,
         ),
-        Text(
-          count,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: theme.primaryColor,
-          ),
-        ),
-      ],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     );
   }
 }

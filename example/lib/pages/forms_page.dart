@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 class FormsPage extends StatefulWidget {
   const FormsPage({super.key});
@@ -24,142 +25,146 @@ class _FormsPageState extends State<FormsPage> {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
+      maxWidth: 680,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Text Fields',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUITextField(
-            controller: _textController,
-            placeholder: 'Enter your name...',
+          const DemoPageHeader(
+            title: 'Forms',
+            subtitle: 'Text fields, toggles, sliders and pickers.',
           ),
           const SizedBox(height: ACUISpacing.sm),
-
-          ACUITextField(placeholder: 'Password', obscureText: true),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUITextField(placeholder: 'Multiline text...', maxLines: 3),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Checkboxes & Switches',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          Row(
-            children: [
-              ACUICheckbox(
-                value: _checkboxValue,
-                onChanged: (value) => setState(() => _checkboxValue = value),
+          ACUISection(
+            title: 'Text Fields',
+            description: 'Single line, password, multiline and clearable.',
+            content: ACUICard(
+              child: Column(
+                children: [
+                  ACUITextField(
+                    controller: _textController,
+                    placeholder: 'Enter your name...',
+                    allowClear: true,
+                  ),
+                  const SizedBox(height: ACUISpacing.sm),
+                  const ACUITextField(
+                    placeholder: 'Password',
+                    obscureText: true,
+                  ),
+                  const SizedBox(height: ACUISpacing.sm),
+                  const ACUITextField(
+                    placeholder: 'Multiline text...',
+                    maxLines: 3,
+                  ),
+                ],
               ),
-              const SizedBox(width: ACUISpacing.sm),
-              Text(
-                'Checkbox',
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: theme.textColor,
+            ),
+          ),
+          ACUISection(
+            title: 'Checkboxes & Switches',
+            description: 'List tiles with native toggle controls.',
+            content: ACUICard(
+              padding: const EdgeInsets.symmetric(
+                horizontal: ACUISpacing.sm,
+                vertical: ACUISpacing.xs,
+              ),
+              child: Column(
+                children: [
+                  ACUIListTile(
+                    title: Text(
+                      'Checkbox',
+                      style: ACUITextStyles.bodyMedium.copyWith(
+                        color: theme.textColor,
+                      ),
+                    ),
+                    trailing: ACUICheckbox(
+                      value: _checkboxValue,
+                      onChanged: (value) =>
+                          setState(() => _checkboxValue = value),
+                    ),
+                    onTap: () =>
+                        setState(() => _checkboxValue = !_checkboxValue),
+                  ),
+                  const ACUIDivider(),
+                  ACUIListTile(
+                    title: Text(
+                      'Switch',
+                      style: ACUITextStyles.bodyMedium.copyWith(
+                        color: theme.textColor,
+                      ),
+                    ),
+                    trailing: ACUISwitch(
+                      value: _switchValue,
+                      onChanged: (value) =>
+                          setState(() => _switchValue = value),
+                    ),
+                    onTap: () => setState(() => _switchValue = !_switchValue),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          ACUISection(
+            title: 'Slider',
+            description: 'Native island slider with live value.',
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ACUISlider(
+                  value: _sliderValue,
+                  onChanged: (value) => setState(() => _sliderValue = value),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          Row(
-            children: [
-              ACUISwitch(
-                value: _switchValue,
-                onChanged: (value) => setState(() => _switchValue = value),
-              ),
-              const SizedBox(width: ACUISpacing.sm),
-              Text(
-                'Switch',
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: theme.textColor,
+                const SizedBox(height: ACUISpacing.xs),
+                Text(
+                  'Value: ${(_sliderValue * 100).toStringAsFixed(0)}%',
+                  style: ACUITextStyles.bodyMedium.copyWith(
+                    color: theme.textSecondaryColor,
+                  ),
                 ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Slider',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+              ],
             ),
           ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUISlider(
-            value: _sliderValue,
-            onChanged: (value) => setState(() => _sliderValue = value),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-          Text(
-            'Value: ${(_sliderValue * 100).toStringAsFixed(0)}%',
-            style: ACUITextStyles.bodyMedium.copyWith(
-              color: theme.textSecondaryColor,
+          ACUISection(
+            title: 'Pickers',
+            description: 'Date and time pickers with native dialogs.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              children: [
+                ACUIButton(
+                  onPressed: () async {
+                    final date = await showACUIDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                    );
+                    if (date != null && context.mounted) {
+                      showACUISnackbar(
+                        context: context,
+                        message:
+                            'Selected: ${date.year}-${date.month}-${date.day}',
+                      );
+                    }
+                  },
+                  child: const Text('Show Date Picker'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () async {
+                    final time = await showACUITimePicker(
+                      context: context,
+                      initialTime: const TimeOfDay(hour: 12, minute: 0),
+                    );
+                    if (time != null && context.mounted) {
+                      showACUISnackbar(
+                        context: context,
+                        message: 'Selected: ${time.format12Hour()}',
+                      );
+                    }
+                  },
+                  child: const Text('Show Time Picker'),
+                ),
+              ],
             ),
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Pickers',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIButton(
-            onPressed: () async {
-              final date = await showACUIDatePicker(
-                context: context,
-                initialDate: DateTime.now(),
-              );
-              if (date != null && context.mounted) {
-                showACUISnackbar(
-                  context: context,
-                  message: 'Selected: ${date.year}-${date.month}-${date.day}',
-                );
-              }
-            },
-            child: const Text('Show Date Picker'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            onPressed: () async {
-              final time = await showACUITimePicker(
-                context: context,
-                initialTime: const TimeOfDay(hour: 12, minute: 0),
-              );
-              if (time != null && context.mounted) {
-                showACUISnackbar(
-                  context: context,
-                  message: 'Selected: ${time.format12Hour()}',
-                );
-              }
-            },
-            child: const Text('Show Time Picker'),
           ),
         ],
       ),

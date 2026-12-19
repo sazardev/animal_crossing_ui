@@ -7,15 +7,15 @@ environment:
   sdk: ^3.10.0
 
 dependencies:
-  flutter:
-    sdk: flutter
   animal_crossing_ui:
     path: ../
+  flutter:
+    sdk: flutter
   google_fonts: ^6.1.0
-  hugeicons: ^0.0.7
 
 dev_dependencies:
   flutter_lints: ^5.0.0
+  very_good_analysis: ^10.0.0
 
 flutter:
   uses-material-design: false

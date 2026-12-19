@@ -1,107 +1,28 @@
 import 'dart:math' as math;
+
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
 import '../../core/acui_app.dart';
+import '../../theme/acui_colors.dart';
+import '../../theme/acui_motion.dart';
+import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
 import '../../utils/acui_border_radius.dart';
+import '../../utils/acui_shadows.dart';
+import '../checkbox/acui_checkbox.dart';
+import '../common/acui_svg_icon.dart';
+import '../empty_state/acui_empty_state.dart';
 import '../search/acui_search_bar.dart';
 import 'acui_table.dart';
 
-/// Advanced data table with pagination, search, and selection.
-///
-/// ACUIDataTable extends ACUITable with features for handling large datasets:
-/// pagination, search/filtering, row selection, and bulk actions. Like the
-/// museum's complete fossil catalog with search and organization.
-///
-/// ## What it does
-///
-/// Provides a full-featured data table with:
-/// - Pagination with configurable page sizes
-/// - Search bar with real-time filtering
-/// - Single or multi-row selection with checkboxes
-/// - Bulk action toolbar when rows are selected
-/// - Responsive layout that adapts to screen size
-///
-/// ## Contract
-///
-/// **Required:**
-/// - `columns`: List of ACUITableColumn defining the table structure
-/// - `rows`: Complete list of data (pagination handled internally)
-/// - `rowBuilder`: Function that extracts cell values from row data
-///
-/// **Pagination options:**
-/// - `paginated`: Enable pagination (default: true)
-/// - `pageSize`: Rows per page (default: 10)
-/// - `pageSizeOptions`: Available page size options
-/// - `onPageChanged`: Callback when page changes
-///
-/// **Search options:**
-/// - `searchable`: Show search bar (default: true)
-/// - `searchHint`: Placeholder text for search
-/// - `searchFilter`: Custom filter function
-/// - `onSearch`: Callback when search text changes
-///
-/// **Selection options:**
-/// - `selectable`: Enable row selection (default: false)
-/// - `multiSelect`: Allow multiple row selection (default: true)
-/// - `selectedRows`: Currently selected rows
-/// - `onSelectionChanged`: Callback when selection changes
-/// - `bulkActions`: Widgets to show when rows are selected
-///
-/// ## Quick start
-///
-/// ```dart
-/// // Paginated table with search
-/// ACUIDataTable<Villager>(
-///   columns: [
-///     ACUITableColumn(key: 'name', label: 'Name', sortable: true),
-///     ACUITableColumn(key: 'species', label: 'Species'),
-///     ACUITableColumn(key: 'personality', label: 'Personality'),
-///   ],
-///   rows: allVillagers,
-///   rowBuilder: (row, col) => switch (col.key) {
-///     'name' => row.name,
-///     'species' => row.species,
-///     'personality' => row.personality,
-///     _ => '',
-///   },
-///   searchFilter: (row, query) =>
-///     row.name.toLowerCase().contains(query.toLowerCase()),
-/// )
-///
-/// // With selection and bulk actions
-/// ACUIDataTable<Item>(
-///   columns: columns,
-///   rows: items,
-///   rowBuilder: rowBuilder,
-///   selectable: true,
-///   onSelectionChanged: (selected) => setState(() => _selected = selected),
-///   bulkActions: [
-///     ACUIButton(
-///       onPressed: () => deleteSelected(_selected),
-///       child: Text('Delete (${_selected.length})'),
-///     ),
-///   ],
-/// )
-/// ```
-///
-/// ## Developer tips
-///
-/// **Performance**: For very large datasets (1000+ rows), consider server-side
-/// pagination with onPageChanged callback instead of client-side filtering.
-///
-/// **Custom search**: Implement searchFilter for complex search logic:
-/// ```dart
-/// searchFilter: (row, query) {
-///   final q = query.toLowerCase();
-///   return row.name.toLowerCase().contains(q) ||
-///          row.email.toLowerCase().contains(q) ||
-///          row.tags.any((t) => t.toLowerCase().contains(q));
-/// }
-/// ```
-///
-/// See also: ACUITable for simpler tables, ACUIListView for simple lists
+part 'parts/data_table_grid.dart';
+part 'parts/data_table_page_size.dart';
+part 'parts/data_table_pagination.dart';
+part 'parts/data_table_toolbar.dart';
+
 class ACUIDataTable<T> extends StatefulWidget {
   const ACUIDataTable({
     required this.columns,
@@ -234,18 +155,14 @@ class _ACUIDataTableState<T> extends State<ACUIDataTable<T>> {
 
   List<T> get _paginatedRows {
     if (!widget.paginated) return _filteredRows;
-
     final start = _currentPage * _currentPageSize;
     final end = math.min(start + _currentPageSize, _filteredRows.length);
-
     if (start >= _filteredRows.length) {
-      // Reset to first page if current page is out of bounds
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) setState(() => _currentPage = 0);
       });
       return _filteredRows.take(_currentPageSize).toList();
     }
-
     return _filteredRows.sublist(start, end);
   }
 
@@ -256,7 +173,7 @@ class _ACUIDataTableState<T> extends State<ACUIDataTable<T>> {
 
   bool get _allSelected {
     if (_paginatedRows.isEmpty) return false;
-    return _paginatedRows.every((row) => _selectedRows.contains(row));
+    return _paginatedRows.every(_selectedRows.contains);
   }
 
   void _handleSearch(String query) {
@@ -272,17 +189,17 @@ class _ACUIDataTableState<T> extends State<ACUIDataTable<T>> {
       _currentPageSize = size;
       _currentPage = 0;
     });
-    widget.onPageChanged?.call(0, size);
+    widget.onPageChanged?.call(_currentPage, _currentPageSize);
   }
 
   void _handlePageChange(int page) {
     setState(() => _currentPage = page);
-    widget.onPageChanged?.call(page, _currentPageSize);
+    widget.onPageChanged?.call(_currentPage, _currentPageSize);
   }
 
   void _handleSelectAll(bool? selected) {
     setState(() {
-      if (selected == true) {
+      if (selected ?? false) {
         _selectedRows.addAll(_paginatedRows);
       } else {
         _selectedRows.removeAll(_paginatedRows);
@@ -293,17 +210,11 @@ class _ACUIDataTableState<T> extends State<ACUIDataTable<T>> {
 
   void _handleRowSelect(T row, bool? selected) {
     setState(() {
-      if (widget.multiSelect) {
-        if (selected == true) {
-          _selectedRows.add(row);
-        } else {
-          _selectedRows.remove(row);
-        }
+      if (selected ?? false) {
+        if (!widget.multiSelect) _selectedRows.clear();
+        _selectedRows.add(row);
       } else {
-        _selectedRows.clear();
-        if (selected == true) {
-          _selectedRows.add(row);
-        }
+        _selectedRows.remove(row);
       }
     });
     widget.onSelectionChanged?.call(_selectedRows.toList());
@@ -312,363 +223,60 @@ class _ACUIDataTableState<T> extends State<ACUIDataTable<T>> {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Toolbar: Search + Bulk Actions
-        _buildToolbar(theme),
-
-        // Table
+        _DataTableToolbar(
+          theme: theme,
+          padding: widget.toolbarPadding,
+          searchable: widget.searchable,
+          searchController: _searchController,
+          searchHint: widget.searchHint,
+          onSearch: _handleSearch,
+          selectedCount: _selectedRows.length,
+          showRowCount: widget.showRowCount,
+          rowCount: _filteredRows.length,
+          bulkActions: widget.bulkActions,
+        ),
         _buildTable(theme),
-
-        // Pagination
         if (widget.paginated) _buildPagination(theme),
       ],
     );
   }
 
-  Widget _buildToolbar(ACUIThemeData theme) {
-    final hasSelection = _selectedRows.isNotEmpty;
-
-    return Container(
-      padding: widget.toolbarPadding,
-      child: Row(
-        children: [
-          // Search bar
-          if (widget.searchable)
-            Expanded(
-              child: ACUISearchBar(
-                controller: _searchController,
-                placeholder: widget.searchHint,
-                onChanged: _handleSearch,
-              ),
-            ),
-
-          if (widget.searchable && (hasSelection || widget.showRowCount))
-            const SizedBox(width: ACUISpacing.md),
-
-          // Row count or selection info
-          if (hasSelection)
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: ACUISpacing.md,
-                vertical: ACUISpacing.sm,
-              ),
-              decoration: BoxDecoration(
-                color: theme.primaryColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-              ),
-              child: Text(
-                '${_selectedRows.length} selected',
-                style: ACUITextStyles.bodyMedium.copyWith(
-                  color: theme.primaryColor,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            )
-          else if (widget.showRowCount && !widget.searchable)
-            Text(
-              '${_filteredRows.length} items',
-              style: ACUITextStyles.bodySmall.copyWith(
-                color: theme.textColor.withValues(alpha: 0.6),
-              ),
-            ),
-
-          // Bulk actions
-          if (hasSelection && widget.bulkActions.isNotEmpty) ...[
-            const SizedBox(width: ACUISpacing.md),
-            ...widget.bulkActions.map(
-              (action) => Padding(
-                padding: const EdgeInsets.only(left: ACUISpacing.sm),
-                child: action,
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
   Widget _buildTable(ACUIThemeData theme) {
-    // Build columns with selection checkbox
-    final effectiveColumns = <ACUITableColumn<T>>[
-      if (widget.selectable)
-        ACUITableColumn<T>(
-          key: '__select__',
-          label: '',
-          width: 48,
-          headerBuilder: widget.multiSelect
-              ? () => _buildCheckbox(
-                  _allSelected,
-                  (v) => _handleSelectAll(v),
-                  theme,
-                )
-              : null,
-          cellBuilder: (row) => _buildCheckbox(
-            _selectedRows.contains(row),
-            (v) => _handleRowSelect(row, v),
-            theme,
-          ),
-        ),
-      ...widget.columns,
-    ];
-
-    return ACUITable<T>(
-      columns: effectiveColumns,
+    return _DataTableGrid<T>(
+      theme: theme,
+      widget: widget,
       rows: _paginatedRows,
-      rowBuilder: widget.rowBuilder,
-      onRowTap: widget.onRowTap,
-      onSort: widget.onSort,
-      sortColumnKey: widget.sortColumnKey,
-      sortDirection: widget.sortDirection,
-      striped: widget.striped,
-      showHeader: widget.showHeader,
-      headerColor: widget.headerColor,
-      rowColor: widget.rowColor,
-      alternateRowColor: widget.alternateRowColor,
-      borderColor: widget.borderColor,
-      padding: widget.padding,
-      rowHeight: widget.rowHeight,
-      headerHeight: widget.headerHeight,
-      emptyWidget:
-          widget.emptyWidget ??
-          Padding(
-            padding: const EdgeInsets.all(ACUISpacing.xl),
-            child: Column(
-              children: [
-                Text('🔍', style: const TextStyle(fontSize: 48)),
-                const SizedBox(height: ACUISpacing.md),
-                Text(
-                  _searchQuery.isNotEmpty
-                      ? 'No results found for "$_searchQuery"'
-                      : 'No data available',
-                  style: ACUITextStyles.bodyMedium.copyWith(
-                    color: theme.textColor.withValues(alpha: 0.5),
-                  ),
-                ),
-              ],
-            ),
-          ),
-    );
-  }
-
-  Widget _buildCheckbox(
-    bool checked,
-    void Function(bool?) onChanged,
-    ACUIThemeData theme,
-  ) {
-    return GestureDetector(
-      onTap: () => onChanged(!checked),
-      child: Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          color: checked ? theme.primaryColor : theme.surfaceColor,
-          borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-          border: Border.all(
-            color: checked ? theme.primaryColor : theme.borderColor,
-            width: 2,
-          ),
-        ),
-        child: checked
-            ? Center(
-                child: Text(
-                  '✓',
-                  style: TextStyle(
-                    color: theme.surfaceColor,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              )
-            : null,
-      ),
+      allSelected: _allSelected,
+      selectedRows: _selectedRows,
+      searchQuery: _searchQuery,
+      onSelectAll: _handleSelectAll,
+      onRowSelect: _handleRowSelect,
     );
   }
 
   Widget _buildPagination(ACUIThemeData theme) {
-    final startRow = _currentPage * _currentPageSize + 1;
+    final startRow = _filteredRows.isEmpty
+        ? 0
+        : _currentPage * _currentPageSize + 1;
     final endRow = math.min(
       (_currentPage + 1) * _currentPageSize,
       _filteredRows.length,
     );
-
-    return Container(
+    return _DataTablePagination(
+      theme: theme,
       padding: widget.toolbarPadding,
-      child: Row(
-        children: [
-          // Rows per page selector
-          Text(
-            'Rows per page:',
-            style: ACUITextStyles.bodySmall.copyWith(
-              color: theme.textColor.withValues(alpha: 0.7),
-            ),
-          ),
-          const SizedBox(width: ACUISpacing.sm),
-          _buildPageSizeDropdown(theme),
-
-          const Spacer(),
-
-          // Page info
-          Text(
-            '$startRow-$endRow of ${_filteredRows.length}',
-            style: ACUITextStyles.bodySmall.copyWith(
-              color: theme.textColor.withValues(alpha: 0.7),
-            ),
-          ),
-
-          const SizedBox(width: ACUISpacing.md),
-
-          // Navigation buttons
-          _buildPageButton(
-            icon: '‹',
-            enabled: _currentPage > 0,
-            onTap: () => _handlePageChange(_currentPage - 1),
-            theme: theme,
-          ),
-          const SizedBox(width: ACUISpacing.xs),
-          _buildPageButton(
-            icon: '›',
-            enabled: _currentPage < _totalPages - 1,
-            onTap: () => _handlePageChange(_currentPage + 1),
-            theme: theme,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPageSizeDropdown(ACUIThemeData theme) {
-    return GestureDetector(
-      onTap: () => _showPageSizeMenu(theme),
-      child: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: ACUISpacing.sm,
-          vertical: ACUISpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          border: Border.all(color: theme.borderColor),
-          borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              '$_currentPageSize',
-              style: ACUITextStyles.bodyMedium.copyWith(color: theme.textColor),
-            ),
-            const SizedBox(width: ACUISpacing.xs),
-            Text(
-              '▼',
-              style: TextStyle(
-                fontSize: 10,
-                color: theme.textColor.withValues(alpha: 0.5),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _showPageSizeMenu(ACUIThemeData theme) {
-    final RenderBox button = context.findRenderObject() as RenderBox;
-    final RenderBox overlay =
-        Overlay.of(context).context.findRenderObject() as RenderBox;
-    final Offset offset = button.localToGlobal(Offset.zero, ancestor: overlay);
-
-    showGeneralDialog(
-      context: context,
-      barrierColor: const Color(0x00000000),
-      barrierDismissible: true,
-      barrierLabel: 'Page size menu',
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return Stack(
-          children: [
-            GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: Container(color: const Color(0x00000000)),
-            ),
-            Positioned(
-              left: offset.dx,
-              bottom: overlay.size.height - offset.dy,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: theme.surfaceColor,
-                  borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-                  border: Border.all(color: theme.borderColor),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: widget.pageSizeOptions.map((size) {
-                    return GestureDetector(
-                      onTap: () {
-                        Navigator.pop(context);
-                        _handlePageSizeChange(size);
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: ACUISpacing.md,
-                          vertical: ACUISpacing.sm,
-                        ),
-                        child: Text(
-                          '$size',
-                          style: ACUITextStyles.bodyMedium.copyWith(
-                            color: theme.textColor,
-                            fontWeight: size == _currentPageSize
-                                ? FontWeight.w600
-                                : FontWeight.normal,
-                          ),
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Widget _buildPageButton({
-    required String icon,
-    required bool enabled,
-    required VoidCallback onTap,
-    required ACUIThemeData theme,
-  }) {
-    return GestureDetector(
-      onTap: enabled ? onTap : null,
-      child: Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(
-          color: enabled
-              ? theme.surfaceColor
-              : theme.backgroundColor.withValues(alpha: 0.5),
-          borderRadius: BorderRadius.circular(ACUIBorderRadius.sm),
-          border: Border.all(
-            color: enabled
-                ? theme.borderColor
-                : theme.borderColor.withValues(alpha: 0.3),
-          ),
-        ),
-        child: Center(
-          child: Text(
-            icon,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: enabled
-                  ? theme.textColor
-                  : theme.textColor.withValues(alpha: 0.3),
-            ),
-          ),
-        ),
-      ),
+      startRow: startRow,
+      endRow: endRow,
+      totalRows: _filteredRows.length,
+      currentPage: _currentPage,
+      totalPages: _totalPages,
+      pageSize: _currentPageSize,
+      pageSizeOptions: widget.pageSizeOptions,
+      onPageChanged: _handlePageChange,
+      onPageSizeChanged: _handlePageSizeChange,
     );
   }
 }

@@ -1,0 +1,165 @@
+# STACK.md — Stack, tooling y quality gates
+
+Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se configura, cómo se ejecuta y qué se exige antes de commit/push. Para reglas de diseño ver `DESIGN.md`; para reglas de trabajo ver `AGENTS.md`.
+
+## 1. Entorno y versiones
+
+| Herramienta / paquete | Versión / restricción |
+| --- | --- |
+| Flutter (entorno actual) | 3.50.3 stable (revisión `493b58a7f9`, 2026-12-10) |
+| Dart SDK (entorno actual) | 3.14.3 stable |
+| `environment` del paquete | `sdk: ^3.10.0`, `flutter: >=3.0.0` |
+| Package raíz | `animal_crossing_ui` `0.6.0` |
+| Demo (`example/`) | `animal_crossing_ui_example` `1.0.0`, path dependency `../` |
+| Plataformas demo | Linux y web (scaffolding en `example/linux`, `example/web`) |
+
+### Dependencias
+
+**Raíz (`pubspec.yaml`)**
+
+- Runtime: `flutter` (SDK), `flutter_svg: ^2.0.10`.
+- Dev: `flutter_test` (SDK), `flutter_lints: ^6.0.0`, `very_good_analysis: ^10.0.0`.
+- Assets: fuentes Nunito en `lib/src/assets/fonts/`, iconos SVG en `lib/src/assets/icons/`.
+
+**Demo (`example/pubspec.yaml`)**
+
+- Runtime: `animal_crossing_ui` (path `../`), `flutter` (SDK), `google_fonts: ^6.1.0`.
+- Dev: `flutter_lints: ^5.0.0`, `very_good_analysis: ^10.0.0`.
+- `uses-material-design: false`.
+
+**Política de dependencias**
+
+- No agregar dependencias runtime sin justificación y revisión previa; el paquete debe seguir siendo Flutter-primitives + `flutter_svg`.
+- Licencias compatibles (MIT/Apache/BSD); verificar mantenimiento y tamaño.
+- `pubspec.lock` se regenera con `flutter pub get`; nunca editarlo a mano.
+- `flutter pub outdated` es informativo; no actualizar versiones fuera del alcance sin pedirlo.
+
+## 2. Analyzer, linter y formatter
+
+### `analysis_options.yaml` (raíz = fuente de verdad)
+
+Incluye `package:very_good_analysis/analysis_options.yaml` y añade:
+
+- **Exclusiones**: `build/**`, `example/build/**`, `example/linux/**`, `example/web/**`, `**/*.g.dart`, `**/*.freezed.dart`, `**/*.gen.dart`.
+- **Modo estricto**: `strict-casts: true`, `strict-inference: true`, `strict-raw-types: true`.
+- **Errores**: `missing_required_param: error`, `missing_return: error`, `invalid_annotation_target: ignore`.
+- **Reglas desactivadas y motivo** (convenciones del repo / ruido histórico; no son fallos de seguridad):
+  - `public_member_api_docs`: docs públicas se revisan en PR; activarlo cuando toda la API esté documentada.
+  - `lines_longer_than_80_chars`: el formatter ya fija 80 columnas; se permiten strings/docs largos.
+  - `always_use_package_imports`: el repo usa imports relativos internos.
+  - `prefer_int_literals`: Flutter usa `double` en métricas (`16.0`, etc.).
+  - `directives_ordering`, `cascade_invocations`, `omit_local_variable_types`, `comment_references`, `avoid_redundant_argument_values`, `sort_constructors_first`, `sort_child_properties_last`: estilo heredado; no bloquean el gate.
+  - `no_default_cases`, `avoid_returning_this`, `use_setters_to_change_properties`, `unreachable_from_main`, `join_return_with_assignment`, `leading_newlines_in_multiline_strings`: estilo heredado / APIs fluidas / strings de ejemplo.
+
+`example/analysis_options.yaml` incluye `../analysis_options.yaml` y desactiva `discarded_futures` solo en la demo, porque los callbacks de UI lanzan navegación/diálogos sin `await` intencionalmente.
+
+`analysis_options_custom.yaml` es legado: incluye `analysis_options.yaml` para evitar configuración duplicada.
+
+**Estado actual:** `flutter analyze --no-pub` en raíz (incluye `example/`) y en `example/` debe terminar con **0 issues**.
+
+### Formatter
+
+- `dart format` sobre `lib/`, `test/`, `example/lib/` (y `example/test/` si existe).
+- Ancho de línea 80 por defecto. El hook falla si hay archivos staged sin formatear.
+- Script: `bash tool/format.sh` para formatear; `bash tool/format.sh --check` para verificar.
+
+### Linter
+
+- Base `very_good_analysis` (incluye seguridad, performance, tipos, async, const, colecciones, etc.) + `flutter_lints` como dependencia heredada del ecosistema (very_good es el conjunto activo).
+- `// ignore:` sin explicación falla por `document_ignores`.
+- No usar `// ignore_for_file` para silenciar deuda; corregir o justificar por línea.
+
+## 3. Git hooks y scripts
+
+Los hooks viven versionados en `.githooks/` y se activan con:
+
+```bash
+bash tool/install-hooks.sh   # git config core.hooksPath .githooks
+```
+
+En un clon nuevo hay que ejecutarlo una vez. Verificar con `git config --get core.hooksPath` (debe responder `.githooks`).
+
+| Script / hook | Qué hace |
+| --- | --- |
+| `tool/format.sh [--check]` | Formatea o verifica `lib`, `test`, `example/lib`, `example/test`. |
+| `tool/security_scan.sh [--staged]` | Bloquea archivos sensibles (`.env*`, `.secrets/`, `*.pem`, `*.key`, `id_rsa`, etc.) y patrones de secretos (llaves privadas, AWS, GitHub, Slack, OpenAI, Google API, Stripe, asignaciones genéricas). |
+| `tool/file_budget.sh [--staged]` | Valida presupuestos de líneas: `lib/**` ≤ 500, `example/lib/**` ≤ 800, `test/**` ≤ 1200. `tool/file_budget_allowlist.txt` contiene deuda legacy (demo pages largas) y no debe crecer sin plan. |
+| `tool/check.sh` | Gate completo: formato, analyze raíz, analyze example, tests (excluye `_visual_audit_test.dart`), security scan, file budgets. |
+| `tool/install-hooks.sh` | Configura `core.hooksPath` y permisos de ejecución. |
+| `.githooks/pre-commit` | Sobre archivos staged: security scan, `dart format --set-exit-if-changed` de Dart staged, file budgets y `flutter analyze --no-pub`. |
+| `.githooks/pre-push` | Ejecuta `tool/check.sh` completo. |
+
+**Notas importantes**
+
+- `tool/check.sh` ejecuta tests explícitamente excluyendo `test/_visual_audit_test.dart` porque esa auditoría depende de goldens externos (`/tmp/opencode/shots`). Para trabajo visual: `flutter test test/_visual_audit_test.dart` y revisar diferencias manualmente.
+- Los hooks no deben saltarse con `--no-verify`; si fallan, se corrige el código o se documenta el fallo preexistente.
+- Los scripts usan `bash`, `git`, `dart`, `flutter` y utilidades estándar (`grep`, `find`, `wc`); no requieren Node/Python.
+
+## 4. Comandos de desarrollo
+
+```bash
+# Desde la raíz
+flutter pub get
+(cd example && flutter pub get)
+
+# Calidad
+bash tool/format.sh
+flutter analyze --no-pub
+(cd example && flutter analyze --no-pub)
+flutter test --no-pub
+bash tool/check.sh
+
+# Demo
+cd example
+flutter run -d linux
+flutter run -d chrome
+flutter build web --release
+flutter build linux --debug
+```
+
+Gate rápido antes de terminar una edición:
+
+```bash
+dart format lib test example/lib && flutter analyze --no-pub
+```
+
+Gate completo (pre-push):
+
+```bash
+bash tool/check.sh
+```
+
+## 5. Estructura del repositorio
+
+```text
+lib/
+  animal_crossing_ui.dart          # Barrel/API pública
+  src/
+    core/                          # ACUIApp, ACUITheme
+    theme/                         # Tokens, paleta, texto, motion y presets
+    utils/                         # Responsive, validators, layouts, painters, transiciones
+    widgets/<componente>/          # Un widget público por carpeta; parts/ para estilo/piezas
+example/                           # Demo app (Linux + web)
+  lib/pages/                       # Páginas de demostración
+  lib/widgets/demo_layout.dart     # Helpers de layout de la demo (DemoScroll, ResponsiveGrid)
+test/                              # Tests de widgets/unidades y auditoría visual manual
+tool/                              # Scripts de calidad, formato, seguridad, hooks
+.githooks/                         # pre-commit y pre-push versionados
+docs/                              # AGENTS.md, DESIGN.md, STACK.md, ARCHITECTURE.md, PHILOSOPHY.md, etc.
+```
+
+## 6. CI
+
+`.github/workflows/ci.yml` ejecuta en Ubuntu con Flutter stable: `flutter pub get`, `dart format --output=none --set-exit-if-changed lib test example/lib`, `flutter analyze`, `flutter test --coverage` y publica cobertura. Permisos `contents: read` y concurrencia cancelable.
+
+Recomendación: mantener CI alineado con `bash tool/check.sh` (mismos comandos, más `security_scan` y `file_budget` si se desea bloquear secretos/tamaños en PR).
+
+## 7. Troubleshooting
+
+- **`flutter analyze` falla con `uri_does_not_exist` o paquetes faltantes:** ejecutar `flutter pub get` en raíz y `(cd example && flutter pub get)`.
+- **El hook no corre:** verificar `git config --get core.hooksPath`; reinstalar con `bash tool/install-hooks.sh`.
+- **`dart format --set-exit-if-changed` falla en staged:** ejecutar `bash tool/format.sh`, revisar `git diff` y re-stagear.
+- **`file_budget.sh` falla:** dividir el archivo en `parts/` o widgets colaboradores; no agregar allowlist sin plan.
+- **`security_scan.sh` marca falso positivo en docs/código:** reformular el ejemplo para no incluir el literal completo; no desactivar el hook.
+- **Visual audit difiere:** los goldens viven fuera del repo y dependen del entorno/fuentes; regenerar o revisar manualmente, no bloquear el gate estándar por ello.
+- **Empieza a fallar `very_good_analysis` tras actualizar dependencias:** revisar reglas nuevas, corregir o justificar override en `analysis_options.yaml` con comentario.

@@ -14,7 +14,8 @@ class ACUISvgIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
-    final effectiveColor = color ?? theme.textColor;
+    final inherited = DefaultTextStyle.of(context).style.color;
+    final effectiveColor = color ?? inherited ?? theme.textColor;
 
     return SvgPicture.asset(
       'packages/animal_crossing_ui/lib/src/assets/icons/$iconName.svg',
@@ -25,7 +26,7 @@ class ACUISvgIcon extends StatelessWidget {
   }
 }
 
-/// Available ACUI SVG icons
+/// Available ACUI SVG icons bundled with the package.
 class ACUISvgIcons {
   ACUISvgIcons._();
 
@@ -33,15 +34,8 @@ class ACUISvgIcons {
   static const String arrowRight = 'arrow_right';
   static const String arrowUp = 'arrow_up';
   static const String arrowDown = 'arrow_down';
-  static const String chevronUp = 'chevron_up';
-  static const String chevronDown = 'chevron_down';
-  static const String chevronLeft = 'chevron_left';
-  static const String chevronRight = 'chevron_right';
-  static const String close = 'close';
-  static const String check = 'check';
   static const String calendar = 'calendar';
+  static const String check = 'check';
   static const String clock = 'clock';
-  static const String search = 'search';
-  static const String filter = 'filter';
-  static const String sort = 'sort';
+  static const String close = 'close';
 }

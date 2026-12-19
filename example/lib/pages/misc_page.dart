@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 class MiscPage extends StatefulWidget {
   const MiscPage({super.key});
@@ -15,157 +16,69 @@ class _MiscPageState extends State<MiscPage> {
   Widget build(BuildContext context) {
     final theme = ACUITheme.of(context);
 
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Loading Animations 🎮',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
+          const DemoPageHeader(
+            title: 'Loading, Progress & Misc',
+            subtitle:
+                'Loading animations, progress indicators, dividers and colors.',
           ),
           const SizedBox(height: ACUISpacing.sm),
-          Text(
-            'Animal Crossing-inspired loading styles!',
-            style: ACUITextStyles.bodyMedium.copyWith(
-              color: theme.textSecondaryColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.lg),
-
-          // Spinner style
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          ACUISection(
+            title: 'Loading Animations',
+            description: 'Six built-in animation styles.',
+            content: ResponsiveGrid(
+              minItemWidth: 250,
+              maxColumns: 3,
               children: [
-                Text(
+                _buildLoadingCard(
+                  theme,
                   'Classic Spinner',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                const Center(
-                  child: ACUILoadingSpinner(
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.spinner,
                     size: 50,
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          // Dots style (thinking)
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+                _buildLoadingCard(
+                  theme,
                   'Thinking Dots',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                const Center(
-                  child: ACUILoadingSpinner(
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.dots,
                     size: 50,
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          // Typing animation
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+                _buildLoadingCard(
+                  theme,
                   'Typing Animation',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                Center(
-                  child: ACUILoadingSpinner(
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.typing,
                     text: 'Setting up your island...',
                     size: 50,
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          // Falling letters
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+                _buildLoadingCard(
+                  theme,
                   'Falling Letters',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                const Center(
-                  child: ACUILoadingSpinner(
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.fallingLetters,
                     text: 'LOADING',
                     size: 40,
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          // Leaf animation
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Pulsing Leaf 🍃',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                const Center(
-                  child: ACUILoadingSpinner(
+                _buildLoadingCard(
+                  theme,
+                  'Pulsing Leaf',
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.leaf,
                     size: 60,
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          // Bells animation
-          ACUICard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Bouncing Bells 🔔',
-                  style: ACUITextStyles.titleMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-                const SizedBox(height: ACUISpacing.md),
-                const Center(
-                  child: ACUILoadingSpinner(
+                _buildLoadingCard(
+                  theme,
+                  'Bouncing Bells',
+                  const ACUILoadingSpinner(
                     style: ACUILoadingStyle.bells,
                     size: 50,
                   ),
@@ -173,139 +86,136 @@ class _MiscPageState extends State<MiscPage> {
               ],
             ),
           ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Progress Indicators',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+          const ACUISection(
+            title: 'Progress Indicators',
+            description: 'Linear progress bars at different values.',
+            content: Column(
+              children: [
+                ACUILinearProgress(),
+                SizedBox(height: ACUISpacing.sm),
+                ACUILinearProgress(value: 0.5),
+                SizedBox(height: ACUISpacing.sm),
+                ACUILinearProgress(value: 0.8),
+              ],
             ),
           ),
-          const SizedBox(height: ACUISpacing.md),
-
-          const ACUILinearProgress(),
-          const SizedBox(height: ACUISpacing.sm),
-          const ACUILinearProgress(value: 0.5),
-          const SizedBox(height: ACUISpacing.sm),
-          const ACUILinearProgress(value: 0.8),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Dividers',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          Text(
-            'Content above divider',
-            style: ACUITextStyles.bodyMedium.copyWith(color: theme.textColor),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.sm),
-          Text(
-            'Content below divider',
-            style: ACUITextStyles.bodyMedium.copyWith(color: theme.textColor),
-          ),
-
-          const SizedBox(height: ACUISpacing.md),
-
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'Left',
+          ACUISection(
+            title: 'Dividers',
+            description: 'Horizontal and vertical dividers.',
+            content: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Content above divider',
                   style: ACUITextStyles.bodyMedium.copyWith(
                     color: theme.textColor,
                   ),
                 ),
-              ),
-              ACUIVerticalDivider(width: 40),
-              Expanded(
-                child: Center(
+                const SizedBox(height: ACUISpacing.sm),
+                const ACUIDivider(),
+                const SizedBox(height: ACUISpacing.sm),
+                Text(
+                  'Content below divider',
+                  style: ACUITextStyles.bodyMedium.copyWith(
+                    color: theme.textColor,
+                  ),
+                ),
+                const SizedBox(height: ACUISpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Left',
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          color: theme.textColor,
+                        ),
+                      ),
+                    ),
+                    const ACUIVerticalDivider(width: 40),
+                    Expanded(
+                      child: Center(
+                        child: Text(
+                          'Center',
+                          style: ACUITextStyles.bodyMedium.copyWith(
+                            color: theme.textColor,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const ACUIVerticalDivider(width: 40),
+                    Expanded(
+                      child: Text(
+                        'Right',
+                        textAlign: TextAlign.right,
+                        style: ACUITextStyles.bodyMedium.copyWith(
+                          color: theme.textColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          ACUISection(
+            title: 'Animations',
+            description: 'Bounce animation toggle.',
+            content: Column(
+              children: [
+                ACUIButton(
+                  onPressed: () {
+                    setState(() => _isLoading = !_isLoading);
+                  },
                   child: Text(
-                    'Center',
-                    style: ACUITextStyles.bodyMedium.copyWith(
-                      color: theme.textColor,
+                    _isLoading ? 'Stop Animation' : 'Start Animation',
+                  ),
+                ),
+                if (_isLoading) ...[
+                  const SizedBox(height: ACUISpacing.lg),
+                  ACUIBounceAnimation(
+                    child: Text(
+                      'Bounce',
+                      style: ACUITextStyles.titleLarge.copyWith(
+                        color: theme.primaryColor,
+                      ),
                     ),
                   ),
-                ),
-              ),
-              ACUIVerticalDivider(width: 40),
-              Expanded(
-                child: Text(
-                  'Right',
-                  textAlign: TextAlign.right,
-                  style: ACUITextStyles.bodyMedium.copyWith(
-                    color: theme.textColor,
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Animations',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+                ],
+              ],
             ),
+          ),
+          ACUISection(
+            title: 'Theme Colors',
+            description: 'Colors resolved from the active theme.',
+            content: ResponsiveGrid(
+              minItemWidth: 160,
+              maxColumns: 3,
+              children: [
+                _buildColorSwatch('Primary', theme.primaryColor),
+                _buildColorSwatch('Secondary', theme.secondaryColor),
+                _buildColorSwatch('Success', theme.successColor),
+                _buildColorSwatch('Warning', theme.warningColor),
+                _buildColorSwatch('Error', theme.errorColor),
+                _buildColorSwatch('Info', theme.infoColor),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoadingCard(ACUIThemeData theme, String title, Widget spinner) {
+    return ACUICard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: ACUITextStyles.titleMedium.copyWith(color: theme.textColor),
           ),
           const SizedBox(height: ACUISpacing.md),
-
-          Center(
-            child: ACUIButton(
-              onPressed: () {
-                setState(() => _isLoading = !_isLoading);
-              },
-              child: Text(_isLoading ? 'Stop Animation' : 'Start Animation'),
-            ),
-          ),
-
-          if (_isLoading) ...[
-            const SizedBox(height: ACUISpacing.lg),
-            const Center(
-              child: ACUIBounceAnimation(
-                child: Text('🌟', style: TextStyle(fontSize: 48)),
-              ),
-            ),
-          ],
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Theme Colors',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIGridView(
-            crossAxisCount: 2,
-            childAspectRatio: 3,
-            children: [
-              _buildColorSwatch('Primary', theme.primaryColor),
-              _buildColorSwatch('Secondary', theme.secondaryColor),
-              _buildColorSwatch('Success', theme.successColor),
-              _buildColorSwatch('Warning', theme.warningColor),
-              _buildColorSwatch('Error', theme.errorColor),
-              _buildColorSwatch('Info', theme.infoColor),
-            ],
-          ),
+          SizedBox(height: 90, child: Center(child: spinner)),
         ],
       ),
     );
@@ -313,6 +223,7 @@ class _MiscPageState extends State<MiscPage> {
 
   Widget _buildColorSwatch(String label, Color color) {
     return Container(
+      height: 64,
       padding: const EdgeInsets.all(ACUISpacing.sm),
       decoration: BoxDecoration(
         color: color,

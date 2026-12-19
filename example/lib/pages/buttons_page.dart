@@ -1,105 +1,115 @@
 import 'package:flutter/widgets.dart';
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import '../widgets/demo_layout.dart';
 
 class ButtonsPage extends StatelessWidget {
   const ButtonsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = ACUITheme.of(context);
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(ACUISpacing.lg),
+    return DemoScroll(
+      maxWidth: 920,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Button Variants',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIButton(
-            onPressed: () => showACUISnackbar(
-              context: context,
-              message: 'Primary button pressed!',
-            ),
-            child: const Text('Primary Button'),
+          const DemoPageHeader(
+            title: 'Buttons',
+            subtitle: 'Variants, sizes and states.',
           ),
           const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            variant: ACUIButtonVariant.secondary,
-            onPressed: () => showACUISnackbar(
-              context: context,
-              message: 'Secondary button pressed!',
-            ),
-            child: const Text('Secondary Button'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            variant: ACUIButtonVariant.text,
-            onPressed: () => showACUISnackbar(
-              context: context,
-              message: 'Text button pressed!',
-            ),
-            child: const Text('Text Button'),
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Button Sizes',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
-            ),
-          ),
-          const SizedBox(height: ACUISpacing.md),
-
-          ACUIButton(
-            size: ACUIButtonSize.small,
-            onPressed: () {},
-            child: const Text('Small'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            size: ACUIButtonSize.medium,
-            onPressed: () {},
-            child: const Text('Medium'),
-          ),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            size: ACUIButtonSize.large,
-            onPressed: () {},
-            child: const Text('Large'),
-          ),
-
-          const SizedBox(height: ACUISpacing.xl),
-          const ACUIDivider(),
-          const SizedBox(height: ACUISpacing.xl),
-
-          Text(
-            'Button States',
-            style: ACUITextStyles.headlineMedium.copyWith(
-              color: theme.textColor,
+          ACUISection(
+            title: 'Button Variants',
+            description: 'Primary, secondary and text button styles.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              children: [
+                ACUIButton(
+                  onPressed: () => showACUISnackbar(
+                    context: context,
+                    message: 'Primary button pressed!',
+                  ),
+                  child: const Text('Primary Button'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.secondary,
+                  onPressed: () => showACUISnackbar(
+                    context: context,
+                    message: 'Secondary button pressed!',
+                  ),
+                  child: const Text('Secondary Button'),
+                ),
+                ACUIButton(
+                  variant: ACUIButtonVariant.text,
+                  onPressed: () => showACUISnackbar(
+                    context: context,
+                    message: 'Text button pressed!',
+                  ),
+                  child: const Text('Text Button'),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: ACUISpacing.md),
-
-          const ACUIButton(onPressed: null, child: Text('Disabled Button')),
-          const SizedBox(height: ACUISpacing.sm),
-
-          ACUIButton(
-            fullWidth: true,
-            onPressed: () {},
-            child: const Text('Full Width Button'),
+          ACUISection(
+            title: 'Button Sizes',
+            description: 'Small, medium and large buttons.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                ACUIButton(
+                  size: ACUIButtonSize.small,
+                  onPressed: () {},
+                  child: const Text('Small'),
+                ),
+                ACUIButton(
+                  size: ACUIButtonSize.medium,
+                  onPressed: () {},
+                  child: const Text('Medium'),
+                ),
+                ACUIButton(
+                  size: ACUIButtonSize.large,
+                  onPressed: () {},
+                  child: const Text('Large'),
+                ),
+              ],
+            ),
+          ),
+          ACUISection(
+            title: 'Button States',
+            description: 'Disabled, loading, danger and full-width states.',
+            content: Wrap(
+              spacing: ACUISpacing.md,
+              runSpacing: ACUISpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const ACUIButton(onPressed: null, child: Text('Disabled')),
+                ACUIButton(
+                  disabled: true,
+                  onPressed: () {},
+                  child: const Text('Disabled Prop'),
+                ),
+                ACUIButton(
+                  loading: true,
+                  onPressed: () {},
+                  child: const Text('Loading'),
+                ),
+                ACUIButton(
+                  danger: true,
+                  onPressed: () {},
+                  child: const Text('Danger'),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 320),
+                  child: ACUIButton(
+                    fullWidth: true,
+                    onPressed: () {},
+                    child: const Text('Full Width'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
