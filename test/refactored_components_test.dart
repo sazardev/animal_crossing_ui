@@ -55,6 +55,40 @@ void main() {
       expect(find.text('Scaffold body'), findsOneWidget);
     });
 
+    testWidgets('scaffold withDrawer scrolls tall content on short viewports', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        wrapApp(
+          SizedBox(
+            height: 320,
+            child: ACUIScaffold(
+              type: ACUIScaffoldType.withDrawer,
+              title: 'Island Home',
+              drawer: ACUIDrawer(
+                sections: [
+                  ACUIDrawerSection(
+                    items: [
+                      ACUIDrawerItem(title: 'Home', onTap: () {}),
+                    ],
+                  ),
+                ],
+              ),
+              child: Column(
+                children: [
+                  for (var i = 0; i < 20; i++)
+                    SizedBox(height: 40, child: Text('Row $i')),
+                ],
+              ),
+            ),
+          ),
+          size: const Size(360, 600),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('Row 0'), findsOneWidget);
+    });
+
     testWidgets('menu opens and returns selected value', (tester) async {
       String? selected;
       await tester.pumpWidget(

@@ -50,7 +50,10 @@ Widget buildDrawerLayout({
 }) {
   return Stack(
     children: [
-      Padding(padding: _defaultPadding(widget), child: _primaryContent(widget)),
+      SingleChildScrollView(
+        padding: _defaultPadding(widget),
+        child: _primaryContent(widget),
+      ),
       if (isDrawerOpen && widget.drawer != null)
         Positioned.fill(
           child: GestureDetector(
