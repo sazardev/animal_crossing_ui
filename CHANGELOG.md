@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2026-12-19
+
+### Fixed
+- Resolved the three `avoid_types_on_closure_parameters` analyzer infos in `ACUIApp` and `ACUIBellCounter` so pub.dev static analysis scores 50/50 (160/160 pub points).
+- Removed an unresolved `[Nunito]` dartdoc reference in `ACUITextStyles`.
+
+### Changed
+- Updated root development lint tooling resolution (`very_good_analysis` 10.3.0, `lints` 6.1.0) and bumped version references to `0.8.1`.
+
 ## [0.8.0] - 2026-12-19
 
 ### Added

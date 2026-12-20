@@ -1,7 +1,7 @@
 {
   "name": "Animal Crossing UI",
   "package": "animal_crossing_ui",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ widgets, 15 light/dark palettes and a 58-component Widgetbook.",
   "homepage": "https://animal-crossing-ui.sazardev.stream/",
   "repository": "https://github.com/sazardev/animal_crossing_ui",

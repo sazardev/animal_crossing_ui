@@ -318,7 +318,7 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
   String _formatBells(int amount) {
     return amount.toString().replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-      (Match m) => '${m[1]},',
+      (m) => '${m[1]},',
     );
   }
 

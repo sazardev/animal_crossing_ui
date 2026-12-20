@@ -37,7 +37,7 @@ class ACUIApp extends StatelessWidget {
           color: effectiveTheme.primaryColor,
           debugShowCheckedModeBanner: false,
           home: home,
-          pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) {
+          pageRouteBuilder: <T>(settings, builder) {
             return PageRouteBuilder<T>(
               settings: settings,
               pageBuilder: (context, animation, secondaryAnimation) {

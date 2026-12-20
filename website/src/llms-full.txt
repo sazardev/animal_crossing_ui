@@ -4,7 +4,7 @@
 > widgets, 15 light/dark palettes, 10 screen architectures, custom-painted island components,
 > a 58-component Widgetbook catalog, a live demo and one-command AI-agent setup.
 
-- Package: `animal_crossing_ui` v0.8.0
+- Package: `animal_crossing_ui` v0.8.1
 - Repository: https://github.com/sazardev/animal_crossing_ui
 - Website: https://animal-crossing-ui.sazardev.stream/
 - pub.dev: https://pub.dev/packages/animal_crossing_ui
@@ -38,7 +38,7 @@ Or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.0
+  animal_crossing_ui: ^0.8.1
 ```
 
 ```dart

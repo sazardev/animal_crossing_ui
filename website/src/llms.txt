@@ -6,7 +6,7 @@ Animal Crossing UI (`animal_crossing_ui`) is a standalone Flutter widget library
 
 ## Quick facts
 
-- Package: `animal_crossing_ui` v0.8.0
+- Package: `animal_crossing_ui` v0.8.1
 - Ecosystem: Flutter (`>=3.0.0`) · Dart SDK `^3.10.0`
 - Platforms: Android, iOS, web, Windows, macOS, Linux
 - License: MIT (open source)
@@ -33,7 +33,7 @@ Or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.0
+  animal_crossing_ui: ^0.8.1
 ```
 
 ## Quick start
