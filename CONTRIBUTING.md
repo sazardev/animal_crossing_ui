@@ -142,10 +142,16 @@ instead.
 
 ## Maintainer Release Checklist
 
-1. Update the version in `pubspec.yaml` and `pubspec.lock` (via `flutter pub get`).
-2. Add the release notes to [CHANGELOG.md](CHANGELOG.md).
-3. Run `flutter analyze`, `flutter test`, and `flutter pub publish --dry-run`.
-4. Commit with `chore: release vX.Y.Z`, tag `vX.Y.Z`, and push the tag.
-5. Publish with `flutter pub publish`.
+1. Land user-facing changes as Conventional Commits (`feat:`, `fix:`, `perf:`, `refactor:`…).
+2. Bump the version in `pubspec.yaml` and refresh lockfiles with `flutter pub get` (root,
+   `example/` and `storybook/`).
+3. Generate the release notes from commits and update [CHANGELOG.md](CHANGELOG.md):
+   `dart tool/changelog.dart release X.Y.Z --write` (review the generated section and enrich it
+   when useful).
+4. Run `bash tool/check.sh` and `flutter pub publish --dry-run`.
+5. Commit with `chore: release vX.Y.Z`, tag `vX.Y.Z`, and push `master` and the tag.
+   Pushing the tag runs `.github/workflows/release.yml`, which regenerates the GitHub Release
+   notes from commits since the previous tag.
+6. Publish with `flutter pub publish`.
 
 Thank you for helping make Animal Crossing UI warmer and better for everyone!

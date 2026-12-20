@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    name: Generate notes from commits and publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Generate release notes from commits
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          dart tool/changelog.dart notes --version "$VERSION" > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "No release notes were generated for $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
+          cat release-notes.md
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" \
+              --title "Animal Crossing UI $GITHUB_REF_NAME" \
+              --notes-file release-notes.md
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              --title "Animal Crossing UI $GITHUB_REF_NAME" \
+              --notes-file release-notes.md
+          fi

@@ -141,6 +141,7 @@ Este repositorio es una librería Flutter **Material-free / Cupertino-free** con
 ## 9. Git y commits
 
 - Commits en **Conventional Commits**: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `ci:`, `style:`. Breaking change con `!` o footer `BREAKING CHANGE:`.
+- Releases: `dart tool/changelog.dart release X.Y.Z --write` genera la sección de `CHANGELOG.md` desde los commits; el workflow `Release` publica las notas del GitHub Release al empujar el tag `vX.Y.Z`.
 - Un cambio lógico por commit/PR; incluir tests y docs relacionados.
 - Hook pre-commit: scan de secretos, formato de archivos Dart staged, analyzer y presupuestos de archivos.
 - Hook pre-push: `tool/check.sh` completo.
