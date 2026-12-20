@@ -60,6 +60,11 @@ lib/
     utils/                         # Responsive, layouts, validators, transitions
 example/                           # Interactive showcase app
 storybook/                         # Widgetbook catalog (stories, addons and knobs)
+website/                           # Showcase site source + build script (Cloudflare)
+bin/                               # `setup_agent` CLI entrypoint
+.opencode/                         # ACUI skill, designer subagent and screen command
+screenshots/                       # Real screenshots used on pub.dev and README
+doc/components/                   # Markdown component catalog (props, examples, a11y)
 test/                              # Widget and unit tests
 assets/                            # README banner and repository assets
 PHILOSOPHY.md                      # Design language guide
@@ -87,7 +92,8 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full reference.
 1. Create `lib/src/widgets/<component_name>/acui_<component_name>.dart`.
 2. Build it from Flutter primitives using the current theme tokens.
 3. Export it from `lib/animal_crossing_ui.dart` (alphabetical/grouped with related widgets).
-4. Document the public API with dartdoc comments and at least one usage example.
+4. Document the public API with dartdoc comments and at least one usage example, and add an entry
+   to the Markdown catalog in `doc/components/` (plus the index in `doc/components/README.md`).
 5. Add widget tests under `test/` covering the main states and interactions.
 6. Demo it in the example app under `example/lib/pages/`.
 7. Add or update its Widgetbook story under `storybook/lib/src/stories/` (playground, states or

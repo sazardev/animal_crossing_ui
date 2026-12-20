@@ -22,7 +22,7 @@ class ACUIInventoryItem {
   final Color? color;
 }
 
-/// An inventory grid widget with Animal Crossing style - just like your pockets! 🎒
+/// An inventory grid widget with Animal Crossing style, just like your pockets.
 class ACUIInventoryGrid extends StatefulWidget {
   const ACUIInventoryGrid({
     required this.items,

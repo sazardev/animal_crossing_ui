@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <title>Animal Crossing UI — Cozy, Material-free Flutter design system</title>
+  <meta name="description" content="Animal Crossing UI is a cozy, Material-free Flutter design system and widget library: 60+ widgets, 15 light/dark palettes, custom-painted island components, a live demo, Widgetbook and one-command AI-agent setup.">
+  <meta name="keywords" content="Animal Crossing UI, Flutter UI kit, Flutter widget library, Material-free Flutter, Cupertino-free, Dart design system, cozy UI, island UI, Flutter themes, Widgetbook, AI agent Flutter">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="sazardev">
+  <meta name="theme-color" content="#F8F8F0">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://animal-crossing-ui.sazardev.stream/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Animal Crossing UI">
+  <meta property="og:title" content="Animal Crossing UI — Cozy, Material-free Flutter design system">
+  <meta property="og:description" content="60+ handcrafted Flutter widgets, 15 light/dark palettes, custom-painted island components, zero Material or Cupertino. Real screenshots, live demo, Storybook and AI-agent setup.">
+  <meta property="og:url" content="https://animal-crossing-ui.sazardev.stream/">
+  <meta property="og:image" content="https://animal-crossing-ui.sazardev.stream/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Animal Crossing UI — Cozy Flutter UI that feels like home">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Animal Crossing UI — Cozy, Material-free Flutter design system">
+  <meta name="twitter:description" content="60+ handcrafted Flutter widgets, 15 palettes, custom-painted island components and zero Material or Cupertino.">
+  <meta name="twitter:image" content="https://animal-crossing-ui.sazardev.stream/assets/og-image.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLM guide">
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="Full LLM guide">
+  <link rel="alternate" type="text/markdown" href="./agents.md" title="Agent guide">
+  <link rel="preload" href="./assets/fonts/Nunito-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://animal-crossing-ui.sazardev.stream/#software",
+        "name": "Animal Crossing UI",
+        "alternateName": "ACUI",
+        "version": "0.8.0",
+        "description": "Cozy, flat, Material-free Flutter design system and widget library with 60+ widgets, 15 light/dark palettes, custom-painted island components and a 58-component Widgetbook catalog.",
+        "programmingLanguage": "Dart",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/sazardev/animal_crossing_ui",
+        "url": "https://pub.dev/packages/animal_crossing_ui",
+        "downloadUrl": "https://pub.dev/packages/animal_crossing_ui",
+        "homepage": "https://animal-crossing-ui.sazardev.stream/",
+        "operatingSystem": "Android, iOS, Web, Windows, macOS, Linux",
+        "keywords": "Flutter, Dart, UI kit, widget library, design system, Material-free, Cupertino-free, Animal Crossing, theming, Widgetbook, AI agents",
+        "screenshot": [
+          "https://animal-crossing-ui.sazardev.stream/assets/shots/game-components.webp",
+          "https://animal-crossing-ui.sazardev.stream/assets/shots/themes-light.webp",
+          "https://animal-crossing-ui.sazardev.stream/assets/shots/forms.webp",
+          "https://animal-crossing-ui.sazardev.stream/assets/shots/storybook.webp"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "sazardev",
+          "url": "https://github.com/sazardev"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://animal-crossing-ui.sazardev.stream/#website",
+        "name": "Animal Crossing UI",
+        "url": "https://animal-crossing-ui.sazardev.stream/",
+        "description": "Showcase, live demo, Widgetbook and documentation for the Animal Crossing UI Flutter design system.",
+        "inLanguage": "en",
+        "about": { "@id": "https://animal-crossing-ui.sazardev.stream/#software" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://animal-crossing-ui.sazardev.stream/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Animal Crossing UI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Animal Crossing UI is a standalone, Material-free Flutter design system and widget library with 60+ handcrafted components, 15 light/dark palettes, 10 scaffold layouts and custom-painted island widgets inspired by Animal Crossing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Animal Crossing UI free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Animal Crossing UI is MIT licensed and open source. The package, docs, example app, storybook and showcase website are public on GitHub and pub.dev."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Animal Crossing UI require Material or Cupertino?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The package is built only on Flutter primitives and sets uses-material-design: false. Its only runtime dependency is flutter_svg and the Nunito font is bundled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add dark mode and custom themes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pass dark: true to any of the 15 presets for darkTheme, or call ACUIThemePresets.getTheme(name, dark: true). Build brand palettes with ACUIThemePresets.custom or one-color schemes with monochromatic. ACUIApp follows the system brightness automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI coding agents use Animal Crossing UI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Run dart run animal_crossing_ui:setup_agent --target all in a Flutter project to install an ACUI skill, designer subagent, screen command and AGENTS.md guidance for OpenCode, Claude Code, Cursor and Codex-style agents. Machine-readable guides are also available at /llms.txt, /llms-full.txt and /agents.md."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does Animal Crossing UI support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Animal Crossing UI supports Android, iOS, web, Windows, macOS and Linux with Dart ^3.10.0 and Flutter >=3.0.0."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8.5 4.8-14 14-14 0 9.2-5.5 14-14 14Z"/><path d="M5 19c3-5 6.5-8.5 11-11"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.6a2 2 0 0 0 1.5-3.3 1.7 1.7 0 0 1 1.3-2.8H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.6 3.1 8 7.5 9.8 4.4-1.8 7.5-5.2 7.5-9.8V6L12 3Z"/><path d="m8.7 12 2.2 2.2 4.4-4.6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 10.9 10 9 12 3.5Z"/><path d="M19 16.5v3M17.5 18h3M5 4v2.4M3.8 5.2h2.4"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9.5h17M9.5 9.5V20"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="m12 3.5 2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8 2.4-5Z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8 7.5h8M8 11h5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.8A2.3 2.3 0 0 0 13.2 4.5H6.8A2.3 2.3 0 0 0 4.5 6.8v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6M19 5l-8.5 8.5M9.5 6.5H6.5A2 2 0 0 0 4.5 8.5v9A2 2 0 0 0 6.5 19.5h9a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .8a11.2 11.2 0 0 0-3.5 21.8c.6.1.8-.2.8-.5v-2c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.6 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3.1 1.2a10.8 10.8 0 0 1 5.7 0C17.1 4 18 4.3 18 4.3c.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.2 11.2 0 0 0 12 .8Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.6 8.6 0 0 1 8.8 4 8.8 8.8 0 1 0 20 15.2Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.5 12h2.2M17.3 12h2.2M6.7 6.7l1.6 1.6M15.7 15.7l1.6 1.6M17.3 6.7l-1.6 1.6M8.3 15.7l-1.6 1.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m4.5 7.8 7.5 4.2 7.5-4.2M12 12v9M8 5.2l8 4.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.3-7.5-9.4A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.9C19.5 15.7 12 20 12 20Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Animal Crossing UI home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><use href="#i-leaf"/></svg>
+        </span>
+        <span class="brand-text">Animal Crossing <strong>UI</strong></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="#showcase">Showcase</a>
+        <a href="#features">Features</a>
+        <a href="#themes">Themes</a>
+        <a href="#agents">Agents</a>
+        <a href="#components">Components</a>
+        <a href="#develop">Code</a>
+        <a href="#docs">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-link" href="https://github.com/sazardev/animal_crossing_ui" target="_blank" rel="noopener" aria-label="Animal Crossing UI on GitHub">
+          <svg><use href="#i-github"/></svg>
+        </a>
+        <a class="btn btn-small btn-sun" href="https://pub.dev/packages/animal_crossing_ui" target="_blank" rel="noopener">
+          <svg class="btn-icon"><use href="#i-package"/></svg>
+          pub.dev
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+          <svg><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-blob hero-blob-a" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> v0.8.0 · live on pub.dev</span>
+            <span class="eyebrow eyebrow-soft">Flutter design system</span>
+          </div>
+          <h1>Flutter UI that feels like <span class="highlight">home<span class="scribble" aria-hidden="true"></span></span>.</h1>
+          <p class="hero-lead">
+            The cozy, <strong>Material-free</strong> Flutter design system inspired by island life — 60+ handcrafted
+            components, 15 light &amp; dark palettes, custom-painted game widgets, live demos and one-command
+            setup for AI coding agents.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="./demo/" target="_blank" rel="noopener">
+              <svg class="btn-icon"><use href="#i-play"/></svg>
+              Try the live demo
+            </a>
+            <a class="btn btn-secondary" href="./storybook/" target="_blank" rel="noopener">
+              <svg class="btn-icon"><use href="#i-book"/></svg>
+              Open Storybook
+            </a>
+          </div>
+
+          <div class="install-chip">
+            <span class="chip-prompt" aria-hidden="true">$</span>
+            <code>flutter pub add animal_crossing_ui</code>
+            <button class="copy-mini" type="button" data-copy="flutter pub add animal_crossing_ui" aria-label="Copy install command">
+              <svg><use href="#i-copy"/></svg>
+            </button>
+          </div>
+
+          <dl class="stats-row">
+            <div class="stat"><dt>Widgets</dt><dd>60+</dd></div>
+            <div class="stat"><dt>Palettes</dt><dd>15</dd></div>
+            <div class="stat"><dt>Material deps</dt><dd>0</dd></div>
+            <div class="stat"><dt>Stories</dt><dd>76</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-label="Real screenshots of the Animal Crossing UI example app">
+          <div class="hero-palette-card" aria-hidden="true">
+            <span style="--c:#19C8B9"></span>
+            <span style="--c:#FFCC00"></span>
+            <span style="--c:#FF8C42"></span>
+            <span style="--c:#6FBA2C"></span>
+            <span style="--c:#F27B8B"></span>
+          </div>
+
+          <div class="browser-frame hero-browser">
+            <div class="browser-bar">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-url">animal-crossing-ui.sazardev.stream/demo</span>
+              <span class="browser-live"><span class="pulse-dot"></span> Live</span>
+            </div>
+            <img src="./assets/shots/game-components.webp" width="1440" height="900" alt="Animal Crossing UI example app showing the Bell Counter, Dialog Box and Star Rating components" fetchpriority="high" decoding="async">
+          </div>
+
+          <div class="phone-frame hero-phone">
+            <img src="./assets/shots/mobile.webp" width="780" height="1688" alt="Mobile view of the Animal Crossing UI example app" decoding="async">
+          </div>
+
+          <div class="floating-badge badge-top">
+            <span class="badge-icon"><svg><use href="#i-sparkles"/></svg></span>
+            <span><strong>Zero Material</strong><small>Pure Flutter primitives</small></span>
+          </div>
+
+          <div class="floating-badge badge-bottom">
+            <span class="badge-icon badge-icon-sun"><svg><use href="#i-game"/></svg></span>
+            <span><strong>58 components</strong><small>76 live story cases</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>60+ widgets</span><i></i><span>15 palettes + light &amp; dark</span><i></i><span>Zero Material / Cupertino</span><i></i><span>CustomPainter game art</span><i></i><span>58 catalog components</span><i></i><span>76 Widgetbook stories</span><i></i><span>10 scaffold layouts</span><i></i><span>Agent-ready in one command</span><i></i><span>MIT licensed</span><i></i>
+        <span>60+ widgets</span><i></i><span>15 palettes + light &amp; dark</span><i></i><span>Zero Material / Cupertino</span><i></i><span>CustomPainter game art</span><i></i><span>58 catalog components</span><i></i><span>76 Widgetbook stories</span><i></i><span>10 scaffold layouts</span><i></i><span>Agent-ready in one command</span><i></i><span>MIT licensed</span><i></i>
+      </div>
+    </div>
+
+    <!-- SHOWCASE -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Real screenshots · real Flutter app</span>
+          <h2>See it in action — no mockups, no stock art.</h2>
+          <p>Every frame below was captured directly from the example app and the Widgetbook catalog running on Flutter Web, at desktop and mobile sizes.</p>
+        </header>
+
+        <div class="gallery-toolbar reveal">
+          <div class="filter-row" role="group" aria-label="Filter screenshots">
+            <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-pill" type="button" data-filter="example" aria-pressed="false">Example app</button>
+            <button class="filter-pill" type="button" data-filter="themes" aria-pressed="false">Themes</button>
+            <button class="filter-pill" type="button" data-filter="storybook" aria-pressed="false">Widgetbook</button>
+          </div>
+          <span class="gallery-hint">Click any frame to zoom</span>
+        </div>
+
+        <div class="shots-grid" id="shots-grid">
+          <article class="shot-card span-7 reveal" data-category="themes">
+            <div class="shot-media theme-media">
+              <img id="theme-shot-img" src="./assets/shots/themes-light.webp" width="1440" height="900" alt="Theme gallery page of the Animal Crossing UI example app in light mode" loading="lazy" decoding="async">
+              <div class="shot-toggle" role="group" aria-label="Theme gallery brightness">
+                <button type="button" class="is-active" data-theme-shot="light" aria-pressed="true"><svg><use href="#i-sun"/></svg>Light</button>
+                <button type="button" data-theme-shot="dark" aria-pressed="false"><svg><use href="#i-moon"/></svg>Dark</button>
+              </div>
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-mint">Themes</span>
+                <h3>15 palettes. One cozy system.</h3>
+                <p>Character, seasonal and utility presets — each with a light and a dark variant, previewed live in the example app.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/themes-light.webp" data-title="Theme gallery — light mode" data-desc="Character, seasonal and utility palettes in the example app." aria-label="Open theme gallery screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-5 reveal" data-category="storybook">
+            <div class="shot-media">
+              <img src="./assets/shots/storybook.webp" width="1440" height="900" alt="Widgetbook catalog showing the ACUIButton story gallery and knobs" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-blue">Widgetbook</span>
+                <h3>Every state, catalogued.</h3>
+                <p>58 components and 76 use cases with knobs, theme addons and viewport presets.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/storybook.webp" data-title="Widgetbook catalog — ACUIButton gallery" data-desc="58 components, 76 use cases, live knobs and theme addons." aria-label="Open Widgetbook screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-6 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/game-components.webp" width="1440" height="900" alt="Bell Counter and Dialog Box game components in the example app" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-coral">Game · Island</span>
+                <h3>Island components, painted in code.</h3>
+                <p>Bell counters, typewriter speech boxes, star ratings and more — all custom-painted with no emoji or icon fonts.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/game-components.webp" data-title="Game components — Bell Counter & Dialog Box" data-desc="Custom-painted island widgets from the example app." aria-label="Open game components screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-6 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/game-collection.webp" width="1440" height="900" alt="Catalog cards, weather widget, fossil display and fruit counter in the example app" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-coral">Collections</span>
+                <h3>Catalog cards, weather &amp; harvests.</h3>
+                <p>Owned badges, weather glyphs, fossil tiles and fruit counters for playful, game-like product surfaces.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/game-collection.webp" data-title="Game collection widgets" data-desc="Catalog cards, weather, fossil display and fruit counter." aria-label="Open collection widgets screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/forms.webp" width="1440" height="900" alt="Forms page with text fields, checkboxes, switches and slider" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-green">Forms</span>
+                <h3>Inputs with personality.</h3>
+                <p>Pill text fields, animated toggles and a tactile slider.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/forms.webp" data-title="Forms — text fields, toggles & slider" data-desc="Cream pill inputs, animated checkboxes and switches." aria-label="Open forms screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/navigation.webp" width="1440" height="900" alt="Navigation page with tabs, chips, avatars, badges and menu trigger" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-sun">Navigation</span>
+                <h3>Tabs, tags &amp; friends.</h3>
+                <p>Pill tab bars, removable tags, avatars, badges and menus.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/navigation.webp" data-title="Navigation — tabs, tags, avatars & badges" data-desc="Navigation widgets from the example app." aria-label="Open navigation screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/dialog.webp" width="1440" height="900" alt="Blob-shaped modal dialog open over the Dialog page" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-pink">Overlays</span>
+                <h3>Dialogs with a soft silhouette.</h3>
+                <p>Organic blob modals, alerts, snackbars and overlay routes.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/dialog.webp" data-title="Game dialog — organic blob surface" data-desc="Modal dialog with fade + zoom entrance and blob clip path." aria-label="Open dialog screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/game-typography.webp" width="1440" height="900" alt="Dialog box, star rating and inventory grid in the example app" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-coral">Details</span>
+                <h3>Stars, speech &amp; pockets.</h3>
+                <p>Star ratings with tiny faces, dialogue boxes and pocket grids.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/game-typography.webp" data-title="Speech box, star rating & inventory" data-desc="Expressive island details from the example app." aria-label="Open speech box and star rating screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/layouts.webp" width="1440" height="900" alt="Prebuilt form layout page with welcome header, fields and actions" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-green">Layouts</span>
+                <h3>Ready-made screen patterns.</h3>
+                <p>Forms, grids, sections and centered layouts built from ACUI primitives.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/layouts.webp" data-title="Prebuilt form layout" data-desc="Composable layouts using ACUI components." aria-label="Open layouts screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="shot-card span-4 reveal" data-category="example">
+            <div class="shot-media">
+              <img src="./assets/shots/lists.webp" width="1440" height="900" alt="Lists and grids page with list tiles and numbered card grid" loading="lazy" decoding="async">
+            </div>
+            <div class="shot-caption">
+              <div>
+                <span class="shot-tag tag-sun">Display</span>
+                <h3>Lists, grids &amp; cards.</h3>
+                <p>Spaced lists, responsive grids, cards and data tables.</p>
+              </div>
+              <button class="shot-open" type="button" data-full="./assets/shots/lists.webp" data-title="Lists & grids" data-desc="List tiles, responsive grids and cards from the example app." aria-label="Open lists screenshot">
+                <svg><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DEMOS -->
+    <section class="section live-section" id="live">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Interactive · runs in your browser</span>
+          <h2>Don't just look. Go play with it.</h2>
+          <p>Both Flutter Web apps are bundled with this site. Open the full example app or tweak knobs in the Widgetbook storybook — no install required.</p>
+        </header>
+
+        <div class="live-grid">
+          <article class="live-card live-card-mint reveal">
+            <div class="live-copy">
+              <span class="live-kicker"><svg><use href="#i-play"/></svg> Live example app</span>
+              <h3>Explore every widget in a real app.</h3>
+              <p>15 pages of components, themes, layouts, scaffolds and game widgets, with a desktop sidebar and mobile drawer.</p>
+              <ul class="tick-list">
+                <li><svg><use href="#i-check"/></svg>Switch themes live</li>
+                <li><svg><use href="#i-check"/></svg>Open dialogs, menus and pickers</li>
+                <li><svg><use href="#i-check"/></svg>Resize from desktop to phone</li>
+              </ul>
+              <a class="btn btn-primary" href="./demo/" target="_blank" rel="noopener">
+                Open live demo
+                <svg class="btn-icon"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <div class="live-visual">
+              <div class="browser-frame browser-frame-small live-browser">
+                <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">/demo</span></div>
+                <img src="./assets/shots/game-collection.webp" width="1440" height="900" alt="Preview of the live example app" loading="lazy" decoding="async">
+              </div>
+              <div class="phone-frame live-phone">
+                <img src="./assets/shots/mobile.webp" width="780" height="1688" alt="Mobile preview of the live example app" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </article>
+
+          <article class="live-card live-card-sun reveal">
+            <div class="live-copy">
+              <span class="live-kicker"><svg><use href="#i-book"/></svg> Live Widgetbook</span>
+              <h3>A story for every state.</h3>
+              <p>Browse 58 components in isolation with live knobs, ACUI theme presets, viewports, text scale, zoom and inspector.</p>
+              <ul class="tick-list">
+                <li><svg><use href="#i-check"/></svg>58 components · 76 use cases</li>
+                <li><svg><use href="#i-check"/></svg>Playground, States and Gallery stories</li>
+                <li><svg><use href="#i-check"/></svg>All five ACUI theme families</li>
+              </ul>
+              <a class="btn btn-secondary" href="./storybook/" target="_blank" rel="noopener">
+                Open Storybook
+                <svg class="btn-icon"><use href="#i-external"/></svg>
+              </a>
+            </div>
+            <div class="live-visual live-visual-storybook">
+              <div class="browser-frame browser-frame-small live-browser">
+                <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">/storybook</span></div>
+                <img src="./assets/shots/storybook.webp" width="1440" height="900" alt="Preview of the live Widgetbook storybook" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Batteries included</span>
+          <h2>A design language, not a skin.</h2>
+          <p>Every widget shares the same tokens, motion, accessibility rules and flat-with-soft-depth philosophy — so your whole app feels cohesive from day one.</p>
+        </header>
+
+        <div class="features-grid">
+          <article class="feature-card span-7 feature-featured reveal">
+            <div class="feature-icon icon-mint"><svg><use href="#i-package"/></svg></div>
+            <h3>No Material. No Cupertino.</h3>
+            <p>Built only on Flutter primitives. The package ships with <code>uses-material-design: false</code>, bundles Nunito, and keeps <code>flutter_svg</code> as its only runtime dependency.</p>
+            <div class="code-pill">
+              <span class="code-dot"></span>
+              <code>import 'package:flutter/widgets.dart';</code>
+              <span class="pill-tag">0 Material widgets</span>
+            </div>
+          </article>
+
+          <article class="feature-card span-5 reveal">
+            <div class="feature-icon icon-sun"><svg><use href="#i-palette"/></svg></div>
+            <h3>15 palettes + custom builder</h3>
+            <p>Character, seasonal and utility presets — each with light and dark variants. Build your own from a single brand color with <code>ACUIThemePresets.custom</code>.</p>
+            <div class="feature-swatches" aria-hidden="true">
+              <span style="--c:#19C8B9"></span><span style="--c:#F4D03F"></span><span style="--c:#6B8E23"></span><span style="--c:#4A90E2"></span><span style="--c:#E91E63"></span><span style="--c:#D2691E"></span><span style="--c:#5F9EA0"></span><span style="--c:#B39DDB"></span>
+            </div>
+            <a class="text-link" href="#themes">Play with themes <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="feature-card span-4 reveal">
+            <div class="feature-icon icon-blue"><svg><use href="#i-shield"/></svg></div>
+            <h3>Accessible by default</h3>
+            <p>Visible focus rings, Enter/Space activation, semantic buttons and toggles, contrast-aware ink and 44px touch targets.</p>
+            <ul class="mini-ticks">
+              <li><svg><use href="#i-check"/></svg>Keyboard friendly</li>
+              <li><svg><use href="#i-check"/></svg>Screen-reader semantics</li>
+              <li><svg><use href="#i-check"/></svg>WCAG-aware text contrast</li>
+            </ul>
+          </article>
+
+          <article class="feature-card span-4 reveal">
+            <div class="feature-icon icon-pink"><svg><use href="#i-sparkles"/></svg></div>
+            <h3>Motion with charm</h3>
+            <p>Tactile press states, pixel-stacked shadows, typewriter dialogue, animated counters, splash checkboxes and smooth page transitions.</p>
+            <div class="motion-demo" aria-hidden="true">
+              <span class="motion-bubble">Hover</span>
+              <span class="motion-bubble is-pop">Pop</span>
+              <span class="motion-bubble is-bounce">Boing</span>
+            </div>
+          </article>
+
+          <article class="feature-card span-4 reveal">
+            <div class="feature-icon icon-green"><svg><use href="#i-layout"/></svg></div>
+            <h3>10 scaffold layouts</h3>
+            <p>Simple, with drawer, dashboard, form, list, split, gallery, chat, feed and settings — responsive out of the box.</p>
+            <div class="scaffold-tags" aria-hidden="true">
+              <span>simple</span><span>dashboard</span><span>split</span><span>gallery</span><span>chat</span><span>feed</span>
+            </div>
+          </article>
+
+          <article class="feature-card span-5 reveal">
+            <div class="feature-icon icon-coral"><svg><use href="#i-game"/></svg></div>
+            <h3>Game-ready island widgets</h3>
+            <p>Bell counters, villager cards, NookPhone shells, fossil tiles, catalog cards, message bottles, reaction wheels and achievement badges — all painted with <code>CustomPainter</code>.</p>
+            <a class="text-link" href="#showcase">See them in action <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="feature-card span-7 reveal">
+            <div class="feature-icon icon-mint"><svg><use href="#i-table"/></svg></div>
+            <h3>Data tables that get real work done</h3>
+            <p><code>ACUIDataTable</code> adds client-side pagination, search, selection, bulk actions and sorting on top of a responsive table — with utilities for filtering, grouping and processing data.</p>
+            <div class="mini-table" aria-hidden="true">
+              <div class="mini-table-row mini-table-head"><span>Villager</span><span>Species</span><span>Status</span></div>
+              <div class="mini-table-row"><span>Raymond</span><span>Cat</span><span class="status-pill status-ok">Donated</span></div>
+              <div class="mini-table-row"><span>Isabelle</span><span>Dog</span><span class="status-pill status-soft">Catalogued</span></div>
+              <div class="mini-table-row"><span>Blathers</span><span>Owl</span><span class="status-pill status-soft">Museum</span></div>
+            </div>
+          </article>
+
+          <article class="feature-card span-6 reveal">
+            <div class="feature-icon icon-sun"><svg><use href="#i-book"/></svg></div>
+            <h3>Documented down to the props</h3>
+            <p>A complete Markdown component catalog covers every public widget, helper and enum, alongside dartdoc, a 5-family Widgetbook and automated CI checks.</p>
+            <div class="doc-stats" aria-hidden="true">
+              <div><strong>58</strong><span>components</span></div>
+              <div><strong>76</strong><span>stories</span></div>
+              <div><strong>100%</strong><span>public API covered</span></div>
+            </div>
+          </article>
+
+          <article class="feature-card span-6 reveal">
+            <div class="feature-icon icon-blue"><svg><use href="#i-code"/></svg></div>
+            <h3>Typed, tokenized and testable</h3>
+            <p>Strict-cast Dart, generic widgets, centralized design tokens and widget tests for interactions, themes, accessibility and narrow layouts.</p>
+            <div class="platform-row" aria-hidden="true">
+              <span>Android</span><span>iOS</span><span>Web</span><span>Windows</span><span>macOS</span><span>Linux</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEME PLAYGROUND -->
+    <section class="section themes-section" id="themes">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Theme playground</span>
+          <h2>One switch. A whole new season.</h2>
+          <p>Pick a preset and toggle light or dark. The preview updates with the real palette values from <code>ACUIThemePresets</code>.</p>
+        </header>
+
+        <div class="theme-studio reveal">
+          <aside class="theme-controls" aria-label="Theme controls">
+            <div class="control-label">Brightness</div>
+            <div class="segmented" role="group" aria-label="Brightness">
+              <button type="button" class="is-active" data-brightness="light" aria-pressed="true"><svg><use href="#i-sun"/></svg>Light</button>
+              <button type="button" data-brightness="dark" aria-pressed="false"><svg><use href="#i-moon"/></svg>Dark</button>
+            </div>
+
+            <div class="control-label">Preset</div>
+            <div class="preset-grid" id="preset-grid" role="group" aria-label="Theme preset"></div>
+
+            <div class="theme-code" aria-live="polite">
+              <code id="theme-code">ACUIThemePresets.island(dark: false)</code>
+              <button type="button" class="copy-mini copy-mini-dark" data-copy="ACUIThemePresets.island(dark: false)" id="theme-code-copy" aria-label="Copy theme snippet">
+                <svg><use href="#i-copy"/></svg>
+              </button>
+            </div>
+            <p class="micro">14 named presets plus <code>monochromatic()</code> and <code>custom()</code>. Light/dark values mirror the package source.</p>
+          </aside>
+
+          <div class="theme-stage">
+            <div class="theme-app" id="theme-preview" aria-live="polite">
+              <div class="theme-app-bar">
+                <span class="app-avatar" aria-hidden="true"><svg><use href="#i-leaf"/></svg></span>
+                <div class="theme-app-title">
+                  <strong>Island Home</strong>
+                  <small id="theme-subtitle">Cozy default · light</small>
+                </div>
+                <span class="theme-pill" id="theme-pill">Island</span>
+              </div>
+
+              <div class="theme-main-card">
+                <span class="theme-mini-label">GOOD MORNING, ISLANDER</span>
+                <h3 id="theme-headline">Your island is looking cozy.</h3>
+                <p id="theme-body">Warm surfaces, soft borders and just enough shadow to feel tactile — this is what every ACUI widget inherits.</p>
+                <div class="theme-tags">
+                  <span class="p-tag p-tag-primary">Cozy</span>
+                  <span class="p-tag p-tag-secondary">Sunny</span>
+                  <span class="p-tag p-tag-outline">Island life</span>
+                </div>
+                <div class="theme-actions">
+                  <button type="button" class="p-btn p-btn-primary">Plant flowers</button>
+                  <button type="button" class="p-btn p-btn-ghost">Maybe later</button>
+                </div>
+              </div>
+
+              <div class="theme-stats">
+                <div class="p-stat">
+                  <span>Island rating</span>
+                  <strong>4.8 <small>/ 5</small></strong>
+                  <div class="p-progress"><i id="theme-progress"></i></div>
+                </div>
+                <div class="p-stat p-stat-right">
+                  <span>Daily progress</span>
+                  <strong>72%</strong>
+                  <div class="p-toggle" aria-hidden="true"><i></i></div>
+                </div>
+              </div>
+
+              <div class="theme-swatches" id="theme-swatches" aria-label="Active palette swatches"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPER EXPERIENCE -->
+    <section class="section dev-section" id="develop">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Developer experience</span>
+          <h2>Cozy on the outside. Boring and clean inside.</h2>
+          <p>One import, a single theme ancestor and tokens you can trust. Start in seconds with Flutter's own package manager.</p>
+        </header>
+
+        <div class="dev-grid">
+          <div class="code-window reveal">
+            <div class="code-window-bar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="code-tabs" role="tablist" aria-label="Code examples">
+                <button type="button" role="tab" id="tab-quickstart" aria-selected="true" aria-controls="panel-quickstart" data-code-tab="quickstart" class="is-active">Quick start</button>
+                <button type="button" role="tab" id="tab-theming" aria-selected="false" aria-controls="panel-theming" data-code-tab="theming">Theming</button>
+                <button type="button" role="tab" id="tab-table" aria-selected="false" aria-controls="panel-table" data-code-tab="table">Data table</button>
+              </div>
+              <button type="button" class="copy-inline" id="copy-code-button" aria-label="Copy code snippet">
+                <svg><use href="#i-copy"/></svg><span>Copy</span>
+              </button>
+            </div>
+
+            <div class="code-body">
+              <pre class="code-panel is-active" role="tabpanel" id="panel-quickstart" aria-labelledby="tab-quickstart" data-code-panel="quickstart"><code><span class="c-key">import</span> <span class="c-str">'package:flutter/widgets.dart'</span>;
+<span class="c-key">import</span> <span class="c-str">'package:animal_crossing_ui/animal_crossing_ui.dart'</span>;
+
+<span class="c-key">void</span> <span class="c-fn">main</span>() =&gt; <span class="c-fn">runApp</span>(<span class="c-key">const</span> MyApp());
+
+<span class="c-key">class</span> <span class="c-type">MyApp</span> <span class="c-key">extends</span> StatelessWidget {
+  <span class="c-key">const</span> MyApp({<span class="c-key">super</span>.key});
+
+  <span class="c-type">Widget</span> <span class="c-fn">build</span>(BuildContext context) {
+    <span class="c-key">return</span> ACUIApp(
+      title: <span class="c-str">'My Island'</span>,
+      theme: ACUIThemePresets.island(),
+      darkTheme: ACUIThemePresets.island(dark: <span class="c-key">true</span>),
+      home: ACUIScaffold(
+        type: ACUIScaffoldType.simple,
+        title: <span class="c-str">'Welcome'</span>,
+        child: Center(
+          child: ACUIButton(
+            onPressed: () {},
+            child: <span class="c-key">const</span> Text(<span class="c-str">'Get started'</span>),
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+              <pre class="code-panel" role="tabpanel" id="panel-theming" aria-labelledby="tab-theming" data-code-panel="theming" hidden><code><span class="c-com">// Pick a preset — every preset accepts dark: true.</span>
+<span class="c-key">final</span> theme = ACUIThemePresets.autumn(dark: <span class="c-key">true</span>);
+
+<span class="c-com">// Or build a palette from a single brand color.</span>
+<span class="c-key">final</span> brand = ACUIThemePresets.custom(
+  primaryColor: <span class="c-key">const</span> Color(<span class="c-num">0xFF19C8B9</span>),
+  backgroundColor: <span class="c-key">const</span> Color(<span class="c-num">0xFFF8F8F0</span>),
+  textColor: <span class="c-key">const</span> Color(<span class="c-num">0xFF794F27</span>),
+);
+
+ACUIApp(
+  theme: ACUIThemePresets.island(),
+  darkTheme: ACUIThemePresets.island(dark: <span class="c-key">true</span>),
+  home: <span class="c-key">const</span> IslandHome(),
+)
+
+<span class="c-com">// Read tokens anywhere in the tree.</span>
+<span class="c-key">final</span> tokens = ACUITheme.of(context);</code></pre>
+
+              <pre class="code-panel" role="tabpanel" id="panel-table" aria-labelledby="tab-table" data-code-panel="table" hidden><code>ACUIDataTable&lt;Villager&gt;(
+  columns: [
+    <span class="c-key">const</span> ACUITableColumn&lt;Villager&gt;(
+      key: <span class="c-str">'name'</span>,
+      label: <span class="c-str">'Name'</span>,
+      sortable: <span class="c-key">true</span>,
+    ),
+    ACUITableColumn&lt;Villager&gt;(
+      key: <span class="c-str">'personality'</span>,
+      label: <span class="c-str">'Personality'</span>,
+      cellBuilder: (v) =&gt; ACUITag(label: Text(v.personality.name)),
+    ),
+  ],
+  rows: villagers,
+  rowBuilder: (row, column) =&gt; row.name,
+  searchable: <span class="c-key">true</span>,
+  searchFilter: (row, query) =&gt;
+      row.name.toLowerCase().contains(query.toLowerCase()),
+  selectable: <span class="c-key">true</span>,
+  onSelectionChanged: (rows) {},
+  onSort: (key, direction) {},
+)</code></pre>
+            </div>
+          </div>
+
+          <aside class="install-panel reveal">
+            <div class="install-card">
+              <span class="install-eyebrow">Install the package</span>
+              <h3>Add <span>animal_crossing_ui</span></h3>
+              <p>Published on pub.dev at <strong>v0.8.0</strong>. Works on Android, iOS, web, Windows, macOS and Linux.</p>
+              <div class="install-command">
+                <code>flutter pub add animal_crossing_ui</code>
+                <button type="button" class="copy-mini" data-copy="flutter pub add animal_crossing_ui" aria-label="Copy install command">
+                  <svg><use href="#i-copy"/></svg>
+                </button>
+              </div>
+              <div class="pubspec-block">
+                <span>pubspec.yaml</span>
+                <code>dependencies:<br>&nbsp;&nbsp;animal_crossing_ui: ^0.8.0</code>
+              </div>
+              <div class="install-actions">
+                <a class="btn btn-primary" href="https://pub.dev/packages/animal_crossing_ui" target="_blank" rel="noopener">
+                  <svg class="btn-icon"><use href="#i-package"/></svg>
+                  View on pub.dev
+                </a>
+                <a class="btn btn-secondary" href="https://github.com/sazardev/animal_crossing_ui" target="_blank" rel="noopener">
+                  <svg class="btn-icon"><use href="#i-github"/></svg>
+                  Source
+                </a>
+              </div>
+            </div>
+
+            <div class="detail-list">
+              <div><span>Version</span><strong>0.8.0</strong></div>
+              <div><span>License</span><strong>MIT</strong></div>
+              <div><span>SDK</span><strong>Dart ^3.10 · Flutter ≥3.0</strong></div>
+              <div><span>Runtime deps</span><strong>flutter_svg only</strong></div>
+              <div><span>Typography</span><strong>Bundled Nunito</strong></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="section agents-section" id="agents">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Agentic setup · LLM-ready</span>
+          <h2>Your coding agent already knows the island.</h2>
+          <p>One idempotent command installs the ACUI skill, a designer subagent, a screen command and marked <code>AGENTS.md</code> guidance into any Flutter project — so assistants use the right widgets and tokens on the first try.</p>
+        </header>
+
+        <div class="agents-layout">
+          <div class="agent-command-card reveal">
+            <span class="install-eyebrow">One command setup</span>
+            <h3>Give your agent the ACUI playbook.</h3>
+            <p>Run this inside a Flutter app that depends on <code>animal_crossing_ui</code>. It detects OpenCode, Claude Code and Cursor folders, or installs OpenCode files by default, and keeps existing files untouched.</p>
+            <div class="install-command">
+              <code>dart run animal_crossing_ui:setup_agent</code>
+              <button type="button" class="copy-mini" data-copy="dart run animal_crossing_ui:setup_agent" aria-label="Copy agent setup command">
+                <svg><use href="#i-copy"/></svg>
+              </button>
+            </div>
+            <div class="agent-targets" aria-label="Supported setup targets">
+              <span>--target all</span>
+              <span>opencode</span>
+              <span>claude</span>
+              <span>cursor</span>
+              <span>codex</span>
+              <span>--dry-run</span>
+            </div>
+            <div class="agent-prompt">
+              <span>Or paste this prompt into any assistant</span>
+              <div class="agent-prompt-row">
+                <code>Use the animal-crossing-ui skill to build this screen with ACUI widgets and tokens. No Material or Cupertino.</code>
+                <button type="button" class="copy-mini" data-copy="Use the animal-crossing-ui skill to build this screen with ACUI widgets and tokens. No Material or Cupertino." aria-label="Copy agent prompt">
+                  <svg><use href="#i-copy"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="agent-links">
+              <a class="btn btn-primary" href="./llms.txt" target="_blank" rel="noopener">
+                <svg class="btn-icon"><use href="#i-code"/></svg>
+                Open llms.txt
+              </a>
+              <a class="btn btn-secondary" href="./agents.md" target="_blank" rel="noopener">
+                <svg class="btn-icon"><use href="#i-book"/></svg>
+                Read agents.md
+              </a>
+            </div>
+          </div>
+
+          <div class="agent-files-grid">
+            <article class="agent-file-card reveal">
+              <span class="agent-file-icon"><svg><use href="#i-book"/></svg></span>
+              <code>.opencode/skills/animal-crossing-ui/SKILL.md</code>
+              <h3>Agent skill</h3>
+              <p>Component map, tokens, theming, recipes, pitfalls and accessibility rules — the full ACUI playbook.</p>
+            </article>
+            <article class="agent-file-card reveal">
+              <span class="agent-file-icon agent-file-icon-sun"><svg><use href="#i-sparkles"/></svg></span>
+              <code>.opencode/agents/acui-designer.md</code>
+              <h3>Designer subagent</h3>
+              <p>A focused Flutter designer that builds screens with ACUI primitives and checks states and responsive layouts.</p>
+            </article>
+            <article class="agent-file-card reveal">
+              <span class="agent-file-icon agent-file-icon-coral"><svg><use href="#i-play"/></svg></span>
+              <code>.opencode/commands/acui-screen.md</code>
+              <h3>Screen command</h3>
+              <p>Type <strong>/acui-screen</strong> with an objective and let the agent scaffold, style and verify the screen.</p>
+            </article>
+            <article class="agent-file-card reveal">
+              <span class="agent-file-icon agent-file-icon-blue"><svg><use href="#i-check"/></svg></span>
+              <code>AGENTS.md</code>
+              <h3>Shared team guidance</h3>
+              <p>A marked, idempotent block so Codex, Cursor and AGENTS-aware agents follow the same ACUI rules.</p>
+            </article>
+            <article class="agent-file-card agent-file-wide reveal">
+              <span class="agent-file-icon"><svg><use href="#i-code"/></svg></span>
+              <div>
+                <h3>Machine-readable docs for every assistant</h3>
+                <p>No local setup required — point any agent or crawler at these public resources.</p>
+                <div class="agent-doc-links">
+                  <a href="./llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+                  <a href="./llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+                  <a href="./agents.md" target="_blank" rel="noopener">/agents.md</a>
+                  <a href="./skills/animal-crossing-ui/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+                  <a href="./.well-known/agents.json" target="_blank" rel="noopener">agents.json</a>
+                  <a href="./robots.txt" target="_blank" rel="noopener">robots.txt</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="section components-section" id="components">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">The full catalog</span>
+          <h2>58 catalogued components. One shared language.</h2>
+          <p>From buttons to data tables and island collectibles — grouped the same way in the docs, the source and the Widgetbook catalog.</p>
+        </header>
+
+        <div class="families-grid">
+          <article class="family-card family-mint span-6 reveal">
+            <div class="family-head">
+              <span class="family-icon"><svg><use href="#i-code"/></svg></span>
+              <div>
+                <span class="family-count">9 components</span>
+                <h3>Actions &amp; Inputs</h3>
+              </div>
+            </div>
+            <p>Buttons, fields, pickers and selection controls with keyboard support and tactile feedback.</p>
+            <div class="chip-cloud">
+              <span>ACUIButton</span><span>ACUITextField</span><span>ACUISearchBar</span><span>ACUIDropdown</span><span>ACUISwitch</span><span>ACUICheckbox</span><span>ACUIRadio</span><span>ACUISlider</span><span>ACUIStarRating</span>
+            </div>
+            <a class="text-link" href="https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/actions-and-inputs.md" target="_blank" rel="noopener">Read props &amp; examples <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="family-card family-sun span-6 reveal">
+            <div class="family-head">
+              <span class="family-icon"><svg><use href="#i-layout"/></svg></span>
+              <div>
+                <span class="family-count">17 components</span>
+                <h3>Display</h3>
+              </div>
+            </div>
+            <p>Cards, tags, avatars, lists, grids, accordions, skeletons, empty states and full tables.</p>
+            <div class="chip-cloud">
+              <span>ACUICard</span><span>ACUITitle</span><span>ACUITag</span><span>ACUIChip</span><span>ACUIBadge</span><span>ACUIAvatar</span><span>ACUIDivider</span><span>ACUIContainer</span><span>ACUISection</span><span>ACUIListView</span><span>ACUIGridView</span><span>ACUIListTile</span><span>ACUIExpansionPanel</span><span>ACUITable</span><span>ACUIDataTable</span><span>ACUISkeleton</span><span>ACUIEmptyState</span>
+            </div>
+            <a class="text-link" href="https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/display.md" target="_blank" rel="noopener">Read props &amp; examples <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="family-card family-coral span-4 reveal">
+            <div class="family-head">
+              <span class="family-icon"><svg><use href="#i-sparkles"/></svg></span>
+              <div>
+                <span class="family-count">10 components</span>
+                <h3>Feedback &amp; Overlays</h3>
+              </div>
+            </div>
+            <p>Banners, alerts, blob dialogs, speech boxes, toasts, tooltips and progress.</p>
+            <div class="chip-cloud">
+              <span>ACUIBanner</span><span>ACUIAlert</span><span>ACUIDialog</span><span>ACUIDialogBox</span><span>ACUISnackbar</span><span>ACUIToast</span><span>ACUITooltip</span><span>ACUILinearProgress</span><span>ACUIProgressIndicator</span><span>ACUILoadingSpinner</span>
+            </div>
+            <a class="text-link" href="https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/feedback-and-overlays.md" target="_blank" rel="noopener">Read props &amp; examples <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="family-card family-blue span-4 reveal">
+            <div class="family-head">
+              <span class="family-icon"><svg><use href="#i-book"/></svg></span>
+              <div>
+                <span class="family-count">9 components</span>
+                <h3>Navigation &amp; Pickers</h3>
+              </div>
+            </div>
+            <p>App bars, tab bars, drawers, menus, 10 scaffold layouts and date/time pickers.</p>
+            <div class="chip-cloud">
+              <span>ACUITabBar</span><span>ACUIAppBar</span><span>ACUIBottomNavigationBar</span><span>ACUIDrawer</span><span>ACUINavigationDrawer</span><span>ACUIMenu</span><span>ACUIScaffold</span><span>ACUIDatePicker</span><span>ACUITimePicker</span>
+            </div>
+            <a class="text-link" href="https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/navigation-and-pickers.md" target="_blank" rel="noopener">Read props &amp; examples <svg><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="family-card family-pink span-4 reveal">
+            <div class="family-head">
+              <span class="family-icon"><svg><use href="#i-game"/></svg></span>
+              <div>
+                <span class="family-count">13 components</span>
+                <h3>Game · Island</h3>
+              </div>
+            </div>
+            <p>Playful, custom-painted collectibles: bells, villagers, fossils, fruit, phones and more.</p>
+            <div class="chip-cloud">
+              <span>ACUIBellCounter</span><span>ACUIWeatherWidget</span><span>ACUISeasonalBanner</span><span>ACUIVillagerCard</span><span>ACUIFossilDisplay</span><span>ACUIFruitCounter</span><span>ACUICatalogCard</span><span>ACUIMessageBottle</span><span>ACUINookPhone</span><span>ACUIProgressTracker</span><span>ACUIAchievementBadge</span><span>ACUIInventoryGrid</span><span>ACUIReactionWheel</span>
+            </div>
+            <a class="text-link" href="https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/game-and-island.md" target="_blank" rel="noopener">Read props &amp; examples <svg><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+
+        <p class="catalog-note reveal">Also included: <code>ACUITabView</code>, modal primitives, shared hover/icon primitives, 15 theme presets, custom theme builder, responsive helpers, validators, layout presets, page transitions, table utilities and a full Markdown component catalog.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-eyebrow">Questions, answered</span>
+          <h2>Everything you need to know.</h2>
+          <p>Short answers for builders — and for the assistants reading this page.</p>
+        </header>
+
+        <div class="faq-grid">
+          <details class="faq-item reveal" open>
+            <summary>What is Animal Crossing UI?</summary>
+            <p>Animal Crossing UI is a standalone, Material-free Flutter design system and widget library with 60+ handcrafted components, 15 light/dark palettes, 10 scaffold layouts and custom-painted island widgets inspired by Animal Crossing.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Is Animal Crossing UI free and open source?</summary>
+            <p>Yes. Animal Crossing UI is MIT licensed and open source. The package, docs, example app, storybook and showcase website are public on GitHub and pub.dev.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Does Animal Crossing UI require Material or Cupertino?</summary>
+            <p>No. The package is built only on Flutter primitives and sets <code>uses-material-design: false</code>. Its only runtime dependency is <code>flutter_svg</code> and the Nunito font is bundled.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I add dark mode and custom themes?</summary>
+            <p>Pass <code>dark: true</code> to any of the 15 presets for <code>darkTheme</code>, or call <code>ACUIThemePresets.getTheme(name, dark: true)</code>. Build brand palettes with <code>ACUIThemePresets.custom</code> or one-color schemes with <code>monochromatic</code>. <code>ACUIApp</code> follows the system brightness automatically.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can AI coding agents use Animal Crossing UI?</summary>
+            <p>Yes. Run <code>dart run animal_crossing_ui:setup_agent --target all</code> in a Flutter project to install an ACUI skill, designer subagent, screen command and <code>AGENTS.md</code> guidance for OpenCode, Claude Code, Cursor and Codex-style agents. Machine-readable guides are also available at <a href="./llms.txt" target="_blank" rel="noopener">/llms.txt</a>, <a href="./llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a> and <a href="./agents.md" target="_blank" rel="noopener">/agents.md</a>.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Which platforms does Animal Crossing UI support?</summary>
+            <p>Animal Crossing UI supports Android, iOS, web, Windows, macOS and Linux with Dart <code>^3.10.0</code> and Flutter <code>&gt;=3.0.0</code>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS CTA -->
+    <section class="section docs-section" id="docs">
+      <div class="container">
+        <div class="docs-panel reveal">
+          <div class="docs-copy">
+            <span class="section-eyebrow section-eyebrow-light">Open source · MIT licensed</span>
+            <h2>Ready to build something<br>cozy?</h2>
+            <p>Install the package, open the live demo, hand the docs to your AI agent or dig into the full component catalog and API reference. Pull requests, themes and kind words are all welcome.</p>
+            <div class="install-chip install-chip-dark">
+              <span class="chip-prompt" aria-hidden="true">$</span>
+              <code>flutter pub add animal_crossing_ui</code>
+              <button class="copy-mini" type="button" data-copy="flutter pub add animal_crossing_ui" aria-label="Copy install command">
+                <svg><use href="#i-copy"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="resource-grid">
+            <a class="resource-card" href="https://pub.dev/packages/animal_crossing_ui" target="_blank" rel="noopener">
+              <span class="resource-icon"><svg><use href="#i-package"/></svg></span>
+              <strong>pub.dev</strong>
+              <span>Install, versions &amp; likes</span>
+              <svg class="resource-arrow"><use href="#i-external"/></svg>
+            </a>
+            <a class="resource-card" href="https://pub.dev/documentation/animal_crossing_ui/latest/" target="_blank" rel="noopener">
+              <span class="resource-icon resource-icon-mint"><svg><use href="#i-book"/></svg></span>
+              <strong>API reference</strong>
+              <span>Dartdoc for every symbol</span>
+              <svg class="resource-arrow"><use href="#i-external"/></svg>
+            </a>
+            <a class="resource-card" href="https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components" target="_blank" rel="noopener">
+              <span class="resource-icon resource-icon-sun"><svg><use href="#i-code"/></svg></span>
+              <strong>Component catalog</strong>
+              <span>Props, examples &amp; a11y notes</span>
+              <svg class="resource-arrow"><use href="#i-external"/></svg>
+            </a>
+            <a class="resource-card" href="./llms.txt" target="_blank" rel="noopener">
+              <span class="resource-icon resource-icon-sun"><svg><use href="#i-code"/></svg></span>
+              <strong>LLM guide</strong>
+              <span>llms.txt for AI assistants</span>
+              <svg class="resource-arrow"><use href="#i-external"/></svg>
+            </a>
+            <a class="resource-card" href="https://github.com/sazardev/animal_crossing_ui" target="_blank" rel="noopener">
+              <span class="resource-icon resource-icon-coral"><svg><use href="#i-github"/></svg></span>
+              <strong>GitHub</strong>
+              <span>Source, issues &amp; contributing</span>
+              <svg class="resource-arrow"><use href="#i-external"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-leaf"/></svg></span>
+          <span class="brand-text">Animal Crossing <strong>UI</strong></span>
+        </a>
+        <p>The cozy, Material-free Flutter design system inspired by island life. Built from scratch with Flutter primitives.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <span>Explore</span>
+          <a href="#showcase">Showcase</a>
+          <a href="#features">Features</a>
+          <a href="#themes">Themes</a>
+          <a href="#agents">Agents</a>
+          <a href="#components">Components</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <span>Project</span>
+          <a href="https://pub.dev/packages/animal_crossing_ui" target="_blank" rel="noopener">pub.dev</a>
+          <a href="https://github.com/sazardev/animal_crossing_ui" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/sazardev/animal_crossing_ui/blob/master/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
+          <a href="https://github.com/sazardev/animal_crossing_ui/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="./llms.txt" target="_blank" rel="noopener">llms.txt</a>
+        </div>
+        <div>
+          <span>Live</span>
+          <a href="./demo/" target="_blank" rel="noopener">Example app</a>
+          <a href="./storybook/" target="_blank" rel="noopener">Storybook</a>
+          <a href="./agents.md" target="_blank" rel="noopener">Agent guide</a>
+          <a href="https://sazardev.stream" target="_blank" rel="noopener">sazardev.stream</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Unofficial fan project inspired by Nintendo's Animal Crossing series. Not affiliated with or endorsed by Nintendo. Code licensed under MIT.</p>
+      <p>Built with Flutter · Deployed on Cloudflare · <span class="footer-heart"><svg><use href="#i-heart"/></svg></span> for the Flutter community</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <div class="lightbox-caption">
+          <strong id="lightbox-title">Screenshot</strong>
+          <span id="lightbox-desc"></span>
+        </div>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close screenshot preview">
+          <svg><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot"><svg><use href="#i-left"/></svg></button>
+        <img id="lightbox-img" src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next screenshot"><svg><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

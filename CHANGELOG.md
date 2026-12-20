@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-19
+
+### Added
+- Showcase website at [animal-crossing-ui.sazardev.stream](https://animal-crossing-ui.sazardev.stream) with real app screenshots, interactive theme playground, live Flutter example app (`/demo/`) and Widgetbook (`/storybook/`), built with flat Animal Crossing styling and zero CSS gradients.
+- AI-agent onboarding: `dart run animal_crossing_ui:setup_agent` command (targets `auto`, `opencode`, `claude`, `cursor`, `codex`, `all`) that installs the `animal-crossing-ui` skill, `acui-designer` subagent, `/acui-screen` command and `AGENTS.md` guidance into any Flutter project.
+- Agent-ready documentation: `/llms.txt`, `/llms-full.txt`, `/agents.md`, hosted skill, `robots.txt` AI crawler policy, rich structured data/FAQ and GitHub component catalog under `doc/components/`.
+- pub.dev showcase metadata: stronger description/topics, homepage pointing to the website and four real screenshots.
+
+### Changed
+- Repositioned README and package metadata around the cozy, Material-free design-system value proposition, live demos and AI-agent setup.
+- Updated all component docs, scripts and website references to the new `doc/components/` layout.
+- Bumped package and website version references to `0.8.0`.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

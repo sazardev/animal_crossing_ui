@@ -11,6 +11,19 @@ Este archivo define cómo trabajar en **Animal Crossing UI** (`animal_crossing_u
 >
 > Para detalle visual ampliado: `PHILOSOPHY.md`. Para contribución humana: `CONTRIBUTING.md`.
 
+## 0. Perfil agente y recursos ACUI
+
+Este repositorio es una librería Flutter **Material-free / Cupertino-free** con identidad Animal Crossing (pergamino, menta, marrón cálido, amarillo sol, sombras apiladas, 0 gradientes). Para trabajar como agente:
+
+- **Skill del repo:** `.opencode/skills/animal-crossing-ui/SKILL.md` (la misma que instala el CLI en proyectos consumidores). Léela antes de tocar UI.
+- **Subagente:** `.opencode/agents/acui-designer.md` (diseño/implementación de pantallas ACUI).
+- **Comando:** `/acui-screen <objetivo>` (`.opencode/commands/acui-screen.md`).
+- **Setup consumidor en un comando:** `dart run animal_crossing_ui:setup_agent --target all` (o `auto`, `opencode`, `claude`, `cursor`, `codex`; `--dry-run` disponible).
+- **Recursos públicos para LLMs/agentes:** https://animal-crossing-ui.sazardev.stream/llms.txt · `/llms-full.txt` · `/agents.md` · `/skills/animal-crossing-ui/SKILL.md` · `/.well-known/agents.json`.
+- **Web:** https://animal-crossing-ui.sazardev.stream (demo en `/demo/`, Widgetbook en `/storybook/`; diseño plano sin gradientes).
+- **Catálogo de componentes:** `doc/components/` (índice en `doc/components/README.md`).
+- **Gate completo:** `bash tool/check.sh`. Web: `bash website/build.sh --skip-flutter` para preview y `(cd website && wrangler deploy)` para publicar.
+
 ## 1. Reglas no negociables
 
 1. **No usar Material ni Cupertino en `lib/`.** Solo primitivas de Flutter (`widgets.dart`, `painting.dart`, etc.), tokens ACUI y `flutter_svg` cuando aplique.
@@ -138,10 +151,33 @@ Este archivo define cómo trabajar en **Animal Crossing UI** (`animal_crossing_u
 - [ ] Leí `DESIGN.md` y `STACK.md` y respeté tokens/arquitectura.
 - [ ] No hay Material/Cupertino ni estilos hardcodeados en `lib/`.
 - [ ] Archivos dentro de presupuesto; lógica extraída si creció.
-- [ ] API pública documentada; sin `dynamic` innecesario; `const` donde aplica.
+- [ ] API pública documentada (dartdoc) y componente añadido a `doc/components/`; sin `dynamic` innecesario; `const` donde aplica.
 - [ ] Manejo de `mounted`, `dispose`, errores y estados vacíos/cargando/deshabilitado.
 - [ ] Accesibilidad: foco visible, semántica, contraste razonable, targets ≥ 44 px, movimiento reducido.
 - [ ] Demo actualizada (si aplica) sin ruido visual, responsive y usando componentes nativos.
 - [ ] Tests añadidos/actualizados.
 - [ ] `bash tool/check.sh` en verde (o fallos preexistentes reportados con evidencia).
 - [ ] Sin secretos, archivos temporales, lockfiles editados a mano ni cambios ajenos mezclados.
+
+<!-- acui-agent:start -->
+## Animal Crossing UI (ACUI)
+
+This project uses `animal_crossing_ui` — a cozy, flat, **Material-free and
+Cupertino-free** Flutter design system.
+
+- Read the ACUI skill before changing UI: `.opencode/skills/animal-crossing-ui/SKILL.md`
+  or `.claude/skills/animal-crossing-ui/SKILL.md`.
+- Use `ACUITheme.of(context)`, `ACUIReferenceColors`, `ACUISpacing`,
+  `ACUIBorderRadius`, `ACUITextStyles`, `ACUIAnimations` and `ACUIShadows`
+  instead of hardcoded colors, spacing, radii or durations.
+- Build screens with `ACUIApp`, `ACUIScaffold`, `ACUICard`, `ACUIButton`,
+  `ACUITextField`, `ACUITag`, `ACUIListTile`, `ACUIDataTable`, overlays and the
+  game widgets. Do not import `material.dart` or `cupertino.dart` for ACUI UI.
+- Presets: `ACUIThemePresets.island()`, `autumn()`, `winter()`, etc. (all accept
+  `dark: true`); custom brand themes via `ACUIThemePresets.custom(...)`.
+- Include disabled/loading/error/empty states, focus/semantics, 44 px targets and
+  layouts that work at 390×844 and 1440×900.
+- Docs: https://animal-crossing-ui.sazardev.stream/llms.txt ·
+  https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components
+- One-command agent setup: `dart run animal_crossing_ui:setup_agent --target all`
+<!-- acui-agent:end -->

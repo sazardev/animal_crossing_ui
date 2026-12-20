@@ -19,16 +19,36 @@ part 'parts/scaffold_layouts_basic.dart';
 part 'parts/scaffold_layouts_composite.dart';
 part 'parts/scaffold_layouts_grid.dart';
 
+/// Ready-made screen architectures supported by [ACUIScaffold].
 enum ACUIScaffoldType {
+  /// Basic scrollable content column.
   simple,
+
+  /// Simple content plus an overlay drawer toggled from the app bar.
   withDrawer,
+
+  /// Responsive wrapping grid of cards or widgets.
   dashboard,
+
+  /// Centered, width-constrained form card.
   form,
+
+  /// Lazy separated scrollable list.
   list,
+
+  /// Two-column layout with a sidebar that collapses on mobile.
   split,
+
+  /// Lazy grid gallery with aspect-ratio control.
   gallery,
+
+  /// Reverse-ordered message list with optional header and input builders.
   chat,
+
+  /// Separated feed list with optional load-more callback.
   feed,
+
+  /// Scrollable column tuned for grouped settings sections.
   settings,
 }
 
@@ -138,9 +158,13 @@ enum ACUIScaffoldType {
 ///   title: 'Home',
 ///   drawer: ACUIDrawer(
 ///     header: Text('Menu'),
-///     items: [
-///       ACUIDrawerItem(title: 'Home', onTap: () {}),
-///       ACUIDrawerItem(title: 'Settings', onTap: () {}),
+///     sections: [
+///       ACUIDrawerSection(
+///         items: [
+///           ACUIDrawerItem(title: 'Home', onTap: () {}),
+///           ACUIDrawerItem(title: 'Settings', onTap: () {}),
+///         ],
+///       ),
 ///     ],
 ///   ),
 ///   child: Center(child: Text('Main content')),
@@ -292,7 +316,7 @@ enum ACUIScaffoldType {
 ///       title: 'My App',
 ///       drawer: ACUIDrawer(
 ///         header: UserProfile(),
-///         items: drawerItems,
+///         sections: [ACUIDrawerSection(items: drawerItems)],
 ///       ),
 ///       bottomNavigationBar: ACUIBottomNavigationBar(
 ///         currentIndex: _selectedTab,
@@ -340,7 +364,7 @@ enum ACUIScaffoldType {
 /// - **Desktop**: Full multi-column layouts, permanent sidebars for split type
 /// - **All platforms**: Responsive breakpoints at 600px and 900px
 ///
-/// See also: SCAFFOLDS_GUIDE.md for detailed examples of each type
+/// See `doc/components/navigation-and-pickers.md` for the full layout guide.
 class ACUIScaffold extends StatefulWidget {
   const ACUIScaffold({
     required this.type,

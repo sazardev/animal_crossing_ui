@@ -7,7 +7,7 @@ import '../../theme/acui_text_styles.dart';
 /// Fruit types for the counter
 enum FruitType { apple, orange, pear, peach, cherry }
 
-/// A fruit counter widget with Animal Crossing style - count your harvest! 🍎
+/// A fruit counter widget with Animal Crossing style for counting your harvest.
 class ACUIFruitCounter extends StatelessWidget {
   const ACUIFruitCounter({
     required this.fruitType,

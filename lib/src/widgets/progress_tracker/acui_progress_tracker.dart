@@ -7,7 +7,8 @@ import '../../theme/acui_text_styles.dart';
 import '../../utils/acui_border_radius.dart';
 
 /// A progress tracker card for collections: title, optional caller-supplied
-/// icon widget, contrast-aware percentage pill and a labeled progress bar.
+/// leading glyph string, contrast-aware percentage pill and a labeled progress
+/// bar.
 class ACUIProgressTracker extends StatelessWidget {
   const ACUIProgressTracker({
     required this.title,

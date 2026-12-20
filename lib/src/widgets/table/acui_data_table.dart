@@ -23,6 +23,30 @@ part 'parts/data_table_page_size.dart';
 part 'parts/data_table_pagination.dart';
 part 'parts/data_table_toolbar.dart';
 
+/// An enhanced data table with pagination, search, selection, bulk actions
+/// and sorting, built on [ACUITable].
+///
+/// Rows are compared by identity/equality in a set for selection, so reuse the
+/// same row objects and implement `==`/`hashCode` when needed.
+///
+/// ```dart
+/// ACUIDataTable<Villager>(
+///   columns: [
+///     const ACUITableColumn<Villager>(
+///       key: 'name',
+///       label: 'Name',
+///       sortable: true,
+///     ),
+///   ],
+///   rows: villagers,
+///   rowBuilder: (row, column) => row.name,
+///   searchable: true,
+///   searchFilter: (row, query) =>
+///       row.name.toLowerCase().contains(query.toLowerCase()),
+///   selectable: true,
+///   onSelectionChanged: (selected) {},
+/// )
+/// ```
 class ACUIDataTable<T> extends StatefulWidget {
   const ACUIDataTable({
     required this.columns,

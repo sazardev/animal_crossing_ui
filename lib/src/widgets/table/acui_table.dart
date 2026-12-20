@@ -13,11 +13,12 @@ import '../common/acui_svg_icon.dart';
 part 'parts/table_cells.dart';
 part 'parts/table_row.dart';
 
+/// Sort direction used by [ACUITable], [ACUIDataTable] and their headers.
 enum ACUITableSortDirection {
-  /// Ascending order (A-Z, 0-9)
+  /// Ascending order (A-Z, 0-9).
   ascending,
 
-  /// Descending order (Z-A, 9-0)
+  /// Descending order (Z-A, 9-0).
   descending,
 }
 

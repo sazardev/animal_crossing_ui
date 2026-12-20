@@ -94,3 +94,5 @@ storybook/
 5. Exportarlo en el grupo correspondiente de `animal_crossing_ui.dart`.
 6. Añadir su story en `storybook/lib/src/stories/` y registrarla en
    `storybook_directories.dart`.
+7. Documentarlo en `doc/components/` (página de su familia + índice en
+   `doc/components/README.md`).

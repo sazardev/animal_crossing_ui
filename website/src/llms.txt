@@ -1,0 +1,120 @@
+# Animal Crossing UI (ACUI)
+
+> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ handcrafted widgets, 15 light/dark palettes, custom-painted island components, 10 scaffold layouts and a 58-component Widgetbook catalog.
+
+Animal Crossing UI (`animal_crossing_ui`) is a standalone Flutter widget library and design language built entirely on Flutter primitives — no Material and no Cupertino in the package. It ships Nunito, design tokens, 15 theme presets, a custom theme builder, accessibility-focused interaction states, a live example app, a Widgetbook storybook and one-command AI-agent setup.
+
+## Quick facts
+
+- Package: `animal_crossing_ui` v0.8.0
+- Ecosystem: Flutter (`>=3.0.0`) · Dart SDK `^3.10.0`
+- Platforms: Android, iOS, web, Windows, macOS, Linux
+- License: MIT (open source)
+- Runtime dependency: `flutter_svg` only; `uses-material-design: false`
+- Repository: https://github.com/sazardev/animal_crossing_ui
+- Homepage / showcase: https://animal-crossing-ui.sazardev.stream/
+- pub.dev: https://pub.dev/packages/animal_crossing_ui
+- API reference: https://pub.dev/documentation/animal_crossing_ui/latest/
+- Live example app: https://animal-crossing-ui.sazardev.stream/demo/
+- Live Widgetbook: https://animal-crossing-ui.sazardev.stream/storybook/
+- Component catalog: https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components
+- Full LLM guide: https://animal-crossing-ui.sazardev.stream/llms-full.txt
+- Agent guide: https://animal-crossing-ui.sazardev.stream/agents.md
+- Hosted skill: https://animal-crossing-ui.sazardev.stream/skills/animal-crossing-ui/SKILL.md
+- Agent manifest: https://animal-crossing-ui.sazardev.stream/.well-known/agents.json
+
+## Install
+
+```sh
+flutter pub add animal_crossing_ui
+```
+
+Or in `pubspec.yaml`:
+
+```yaml
+dependencies:
+  animal_crossing_ui: ^0.8.0
+```
+
+## Quick start
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ACUIApp(
+      title: 'My Island',
+      theme: ACUIThemePresets.island(),
+      darkTheme: ACUIThemePresets.island(dark: true),
+      home: ACUIScaffold(
+        type: ACUIScaffoldType.simple,
+        title: 'Welcome',
+        child: Center(
+          child: ACUIButton(
+            onPressed: () {},
+            child: const Text('Get started'),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+## Core concepts
+
+- **One import:** `import 'package:animal_crossing_ui/animal_crossing_ui.dart';`
+- **Material-free by design:** use `package:flutter/widgets.dart`, `package:flutter/services.dart` and ACUI widgets. Avoid `material.dart`, `cupertino.dart`, `Icons` and `Icon`.
+- **Theme ancestor:** wrap the app in `ACUIApp` or an `ACUITheme`; read tokens with `ACUITheme.of(context)`.
+- **Tokens:** `ACUIThemeData`, `ACUIColors`, `ACUIReferenceColors`, `ACUIIslandColor`, `ACUISpacing`, `ACUIBorderRadius`, `ACUITextStyles`, `ACUIAnimations`, `ACUIShadows`.
+- **Visual language:** flat cream parchment, mint-teal primary, warm brown ink, sunny yellow focus rings, 2px warm borders, generous radii and tactile pixel-stacked shadows.
+- **Themes (light + dark):** `island`, `isabelle`, `tomNook`, `kkSlider`, `celeste`, `blathers`, `timmyTommy`, `spring`, `summer`, `autumn`, `winter`, `pastel`, `vibrant`, `highContrast`, plus `monochromatic(baseColor:)` and `custom(primaryColor:, backgroundColor:, textColor:)`.
+- **Scaffold architectures:** `simple`, `withDrawer`, `dashboard`, `form`, `list`, `split`, `gallery`, `chat`, `feed`, `settings`.
+- **Accessibility:** visible focus rings, Enter/Space activation, semantic buttons/toggles/tables, WCAG-aware contrast, 44px touch targets and responsive layouts tested at 390×844 and 1440×900.
+- **Data:** `ACUIDataTable` adds pagination, search, selection, bulk actions and sorting; `ACUITableUtils` adds filter, group, paginate and processing helpers.
+
+## Component families (58 catalogued components)
+
+- **Actions & Inputs (9):** ACUIButton, ACUITextField, ACUISearchBar, ACUIDropdown, ACUISwitch, ACUICheckbox, ACUIRadio, ACUISlider, ACUIStarRating.
+- **Display (17):** ACUICard, ACUITitle, ACUITag, ACUIChip, ACUIBadge, ACUIAvatar, ACUIDivider, ACUIContainer, ACUISection, ACUIListView, ACUIGridView, ACUIListTile, ACUIExpansionPanel, ACUITable, ACUIDataTable, ACUISkeleton, ACUIEmptyState.
+- **Feedback & Overlays (10):** ACUIBanner, ACUIAlert, ACUIDialog, ACUIDialogBox, ACUISnackbar, ACUIToast, ACUITooltip, ACUILinearProgress, ACUIProgressIndicator, ACUILoadingSpinner.
+- **Navigation & Pickers (9):** ACUITabBar, ACUIAppBar, ACUIBottomNavigationBar, ACUIDrawer, ACUINavigationDrawer, ACUIMenu, ACUIScaffold, ACUIDatePicker, ACUITimePicker.
+- **Game · Island (13):** ACUIBellCounter, ACUIWeatherWidget, ACUISeasonalBanner, ACUIVillagerCard, ACUIFossilDisplay, ACUIFruitCounter, ACUICatalogCard, ACUIMessageBottle, ACUINookPhone, ACUIProgressTracker, ACUIAchievementBadge, ACUIInventoryGrid, ACUIReactionWheel.
+
+Helpers and companion APIs: `ACUITabView`, `showACUISnackbar`, `showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, `showACUIDatePicker`, `showACUITimePicker`, `ACUIModalSurface`, `ACUIModalButton`, `ACUIHoverBuilder`, `ACUIIcon`, `ACUIToastController`, `ACUITableUtils`, `ACUITableColumnBuilder`, `ACUILayouts`, `ACUIValidators`, `ACUIResponsive`.
+
+## AI agents and one-command setup
+
+```sh
+dart run animal_crossing_ui:setup_agent --target all
+```
+
+Targets: `auto` (default; detects existing `.opencode`, `.claude`, `.cursor`, otherwise OpenCode), `opencode`, `claude`, `cursor`, `codex` (AGENTS.md), `all`. Supports `--dir <path>`, `--dry-run`, `--no-agents-md`, `--help`, `--version`.
+
+Installs an ACUI skill, `acui-designer` subagent, `/acui-screen` command and idempotent `AGENTS.md` guidance. Ask your coding assistant to read `/skills/animal-crossing-ui/SKILL.md` or `/agents.md` when working with ACUI.
+
+## Documentation links
+
+- Component catalog: https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components
+  - Actions & Inputs: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/actions-and-inputs.md
+  - Display: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/display.md
+  - Feedback & Overlays: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/feedback-and-overlays.md
+  - Navigation & Pickers: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/navigation-and-pickers.md
+  - Game · Island: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/game-and-island.md
+  - Shared primitives: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/primitives.md
+- API reference: https://pub.dev/documentation/animal_crossing_ui/latest/
+- Changelog: https://github.com/sazardev/animal_crossing_ui/blob/master/CHANGELOG.md
+- Contributing: https://github.com/sazardev/animal_crossing_ui/blob/master/CONTRIBUTING.md
+- Security: https://github.com/sazardev/animal_crossing_ui/blob/master/SECURITY.md
+- Design philosophy: https://github.com/sazardev/animal_crossing_ui/blob/master/PHILOSOPHY.md
+- Robots policy: https://animal-crossing-ui.sazardev.stream/robots.txt
+- Sitemap: https://animal-crossing-ui.sazardev.stream/sitemap.xml
+
+## Best for
+
+Cozy games and companions, indie products, playful dashboards, creative tools and any Flutter app that wants a warm, welcoming, non-Material identity.

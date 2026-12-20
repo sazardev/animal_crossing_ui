@@ -9,7 +9,9 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 | Flutter (entorno actual) | 3.50.3 stable (revisión `493b58a7f9`, 2026-12-10) |
 | Dart SDK (entorno actual) | 3.14.3 stable |
 | `environment` del paquete | `sdk: ^3.10.0`, `flutter: >=3.0.0` |
-| Package raíz | `animal_crossing_ui` `0.7.0` |
+| Package raíz | `animal_crossing_ui` `0.8.0` |
+| Web showcase | `website/` (HTML/CSS/JS estático + demo/storybook Flutter con `/demo/` y `/storybook/`; deploy Cloudflare Worker `animal-crossing-ui`) |
+| Screenshots pub.dev | `screenshots/` (4 capturas reales declaradas en `pubspec.yaml`) |
 | Demo (`example/`) | `animal_crossing_ui_example` `1.0.0`, path dependency `../` |
 | Storybook (`storybook/`) | `acui_storybook` `0.1.0+1`, path dependency `../`, Widgetbook `3.25.0` |
 | Plataformas demo / storybook | Linux y web (scaffolding en `example/` y `storybook/`) |
@@ -166,7 +168,9 @@ storybook/                         # Catálogo Widgetbook (app separada, Linux +
 test/                              # Tests de widgets/unidades y auditoría visual manual
 tool/                              # Scripts de calidad, formato, seguridad, hooks
 .githooks/                         # pre-commit y pre-push versionados
-docs/                              # AGENTS.md, DESIGN.md, STACK.md, ARCHITECTURE.md, PHILOSOPHY.md, etc.
+doc/                               # Catálogo Markdown de componentes (doc/components/)
+website/                           # Web showcase + demo y storybook compilados para Cloudflare
+screenshots/                       # Capturas reales usadas en pub.dev y README
 ```
 
 ## 6. CI
@@ -182,6 +186,6 @@ Recomendación: mantener CI alineado con `bash tool/check.sh` (mismos comandos, 
 - **El hook no corre:** verificar `git config --get core.hooksPath`; reinstalar con `bash tool/install-hooks.sh`.
 - **`dart format --set-exit-if-changed` falla en staged:** ejecutar `bash tool/format.sh`, revisar `git diff` y re-stagear.
 - **`file_budget.sh` falla:** dividir el archivo en `parts/` o widgets colaboradores; no agregar allowlist sin plan.
-- **`security_scan.sh` marca falso positivo en docs/código:** reformular el ejemplo para no incluir el literal completo; no desactivar el hook.
+- **`security_scan.sh` marca falso positivo en doc/código:** reformular el ejemplo para no incluir el literal completo; no desactivar el hook.
 - **Visual audit difiere:** los goldens viven fuera del repo y dependen del entorno/fuentes; regenerar o revisar manualmente, no bloquear el gate estándar por ello.
 - **Empieza a fallar `very_good_analysis` tras actualizar dependencias:** revisar reglas nuevas, corregir o justificar override en `analysis_options.yaml` con comentario.
