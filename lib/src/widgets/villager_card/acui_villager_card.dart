@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_palette.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -104,7 +106,12 @@ class ACUIVillagerCard extends StatelessWidget {
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: onTap,
+          onTap: onTap == null
+              ? null
+              : () {
+                  ACUISounds.play(context, ACUISound.tap);
+                  onTap!();
+                },
           child: Container(
             width: cardWidth,
             padding: EdgeInsets.all(

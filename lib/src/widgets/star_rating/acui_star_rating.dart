@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -47,6 +49,7 @@ class _ACUIStarRatingState extends State<ACUIStarRating> {
 
   void _select(int index, double fraction) {
     if (widget.onRatingChanged == null) return;
+    ACUISounds.play(context, ACUISound.select);
     setState(() => _popIndex = index);
     final value = fraction > 0.75
         ? index + 1.0

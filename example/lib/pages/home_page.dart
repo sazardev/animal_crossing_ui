@@ -20,11 +20,15 @@ class HomePage extends StatefulWidget {
   const HomePage({
     required this.currentTheme,
     required this.onThemeChanged,
+    required this.soundEnabled,
+    required this.onSoundToggle,
     super.key,
   });
 
   final String currentTheme;
   final ValueChanged<String> onThemeChanged;
+  final bool soundEnabled;
+  final VoidCallback onSoundToggle;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -80,6 +84,15 @@ class _HomePageState extends State<HomePage> {
   ];
 
   void _select(int index) => setState(() => _currentIndex = index);
+
+  Widget _buildSoundToggle() {
+    return ACUIButton(
+      onPressed: widget.onSoundToggle,
+      variant: ACUIButtonVariant.text,
+      size: ACUIButtonSize.small,
+      child: Text(widget.soundEnabled ? 'Sound: on' : 'Sound: off'),
+    );
+  }
 
   ACUIDrawer _buildDrawer(BuildContext context, {required bool closeOnSelect}) {
     final theme = ACUITheme.of(context);
@@ -153,6 +166,7 @@ class _HomePageState extends State<HomePage> {
                       ACUIAppBar(
                         title: Text(_pageTitles[_currentIndex]),
                         backgroundColor: theme.surfaceColor,
+                        actions: [_buildSoundToggle()],
                       ),
                       Expanded(child: page),
                     ],
@@ -179,6 +193,7 @@ class _HomePageState extends State<HomePage> {
                   size: ACUIButtonSize.small,
                   child: const Text('Menú'),
                 ),
+                actions: [_buildSoundToggle()],
               ),
               Expanded(child: page),
             ],

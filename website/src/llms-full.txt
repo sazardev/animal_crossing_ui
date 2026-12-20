@@ -2,7 +2,8 @@
 
 > Cozy, flat, Material-free Flutter design system inspired by Animal Crossing. 60+ handcrafted
 > widgets, 15 light/dark palettes, 10 screen architectures, custom-painted island components,
-> a 72-component Widgetbook catalog with 146 stories, a live demo and one-command AI-agent setup.
+> optional cozy sound feedback, a 72-component Widgetbook catalog with 146 stories, a live demo
+> and one-command AI-agent setup.
 
 - Package: `animal_crossing_ui` v0.8.2
 - Repository: https://github.com/sazardev/animal_crossing_ui
@@ -72,6 +73,16 @@ class MyApp extends StatelessWidget {
 ```
 
 `ACUIApp` follows the system brightness and picks `theme` or `darkTheme` automatically.
+
+### Cozy sound feedback (opt-in)
+
+Components emit semantic `ACUISound` events (`hover`, `tap`, `select`, `toggle`, `open`, `close`,
+`success`, `warning`, `error`, `reward`, `bell`) without adding audio dependencies to
+`animal_crossing_ui`. Configure a player via `ACUIApp(sounds: ACUISoundConfig(player: ...))` or
+`ACUISoundScope`; without a scope everything is silent. The optional companion package
+`animal_crossing_ui_sounds` ships `ACUIAudioPlayersSoundPlayer` (`audioplayers`, 3-voice pool) and
+`ACUISoundPack.island()` with 11 original synthesized WAV sounds. Full guide:
+https://github.com/sazardev/animal_crossing_ui/blob/master/doc/sound.md
 
 ## 3. Core rules for developers and agents
 
@@ -481,6 +492,7 @@ Source: https://github.com/sazardev/animal_crossing_ui.
 - API reference: https://pub.dev/documentation/animal_crossing_ui/latest/
 - GitHub: https://github.com/sazardev/animal_crossing_ui
 - Component catalog: https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components
+- Sound feedback guide: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/sound.md
 - Changelog: https://github.com/sazardev/animal_crossing_ui/blob/master/CHANGELOG.md
 - Contributing: https://github.com/sazardev/animal_crossing_ui/blob/master/CONTRIBUTING.md
 - Security: https://github.com/sazardev/animal_crossing_ui/blob/master/SECURITY.md

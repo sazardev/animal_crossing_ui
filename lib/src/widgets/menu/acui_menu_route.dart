@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import 'acui_menu.dart';
 
 /// Shows a floating context menu at [position] and resolves with the selected
@@ -9,6 +11,7 @@ Future<T?> showACUIMenu<T>({
   required List<ACUIMenuItem<T>> items,
   required Offset position,
 }) {
+  ACUISounds.play(context, ACUISound.open);
   return Navigator.of(
     context,
   ).push<T>(_ACUIMenuRoute<T>(items: items, position: position));

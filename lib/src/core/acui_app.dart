@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../feedback/acui_sound_scope.dart';
 import '../theme/acui_theme_data.dart';
 import '../theme/acui_text_styles.dart';
 
@@ -11,6 +12,7 @@ class ACUIApp extends StatelessWidget {
     this.theme,
     this.darkTheme,
     this.title = '',
+    this.sounds,
     super.key,
   });
 
@@ -19,6 +21,9 @@ class ACUIApp extends StatelessWidget {
   final ACUIThemeData? darkTheme;
   final String title;
 
+  /// Optional sound feedback configuration. When null, components stay silent.
+  final ACUISoundConfig? sounds;
+
   @override
   Widget build(BuildContext context) {
     final brightness = MediaQuery.platformBrightnessOf(context);
@@ -26,45 +31,55 @@ class ACUIApp extends StatelessWidget {
         ? (darkTheme ?? ACUIThemeData.dark())
         : (theme ?? ACUIThemeData.light());
 
-    return ACUITheme(
-      data: effectiveTheme,
-      child: DefaultTextStyle(
-        style: ACUITextStyles.bodyMedium.copyWith(
-          color: effectiveTheme.bodyTextColor,
-        ),
-        child: WidgetsApp(
-          title: title,
-          color: effectiveTheme.primaryColor,
-          debugShowCheckedModeBanner: false,
-          home: home,
-          pageRouteBuilder: <T>(settings, builder) {
-            return PageRouteBuilder<T>(
-              settings: settings,
-              pageBuilder: (context, animation, secondaryAnimation) {
-                return builder(context);
-              },
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                    final curved = CurvedAnimation(
-                      parent: animation,
-                      curve: const Cubic(0.4, 0, 0.2, 1),
-                    );
-                    return FadeTransition(
-                      opacity: curved,
-                      child: SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0, 0.02),
-                          end: Offset.zero,
-                        ).animate(curved),
-                        child: child,
-                      ),
-                    );
-                  },
-            );
-          },
-        ),
+    Widget content = DefaultTextStyle(
+      style: ACUITextStyles.bodyMedium.copyWith(
+        color: effectiveTheme.bodyTextColor,
+      ),
+      child: WidgetsApp(
+        title: title,
+        color: effectiveTheme.primaryColor,
+        debugShowCheckedModeBanner: false,
+        home: home,
+        pageRouteBuilder: <T>(settings, builder) {
+          return PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (context, animation, secondaryAnimation) {
+              return builder(context);
+            },
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) {
+                  final curved = CurvedAnimation(
+                    parent: animation,
+                    curve: const Cubic(0.4, 0, 0.2, 1),
+                  );
+                  return FadeTransition(
+                    opacity: curved,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0, 0.02),
+                        end: Offset.zero,
+                      ).animate(curved),
+                      child: child,
+                    ),
+                  );
+                },
+          );
+        },
       ),
     );
+
+    final sounds = this.sounds;
+    if (sounds != null) {
+      content = ACUISoundScope(
+        player: sounds.player,
+        enabled: sounds.enabled,
+        playOnHover: sounds.playOnHover,
+        throttle: sounds.throttle,
+        child: content,
+      );
+    }
+
+    return ACUITheme(data: effectiveTheme, child: content);
   }
 }
 

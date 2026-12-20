@@ -135,6 +135,33 @@ final theme = ACUIThemePresets.getTheme('autumn', dark: false);
 final tokens = ACUITheme.of(context);
 ```
 
+## Cozy sound feedback
+
+ACUI components can emit gentle, Animal Crossing-style sounds while keeping the core package
+dependency-free. Components report semantic events (`tap`, `select`, `toggle`, `open`, `close`,
+`success`, `warning`, `error`, `reward`, `bell`, `hover`) and your app decides how they sound:
+
+```dart
+import 'package:animal_crossing_ui_sounds/animal_crossing_ui_sounds.dart';
+
+final player = ACUIAudioPlayersSoundPlayer(); // audioplayers-backed, 3-voice pool
+await player.preload();
+
+ACUIApp(
+  sounds: ACUISoundConfig(
+    player: player,
+    enabled: true, // wire to an in-app mute switch
+    playOnHover: false,
+  ),
+  home: const MyHome(),
+);
+```
+
+No scope means silence, so tests and existing apps are unaffected. The optional companion package
+[`packages/animal_crossing_ui_sounds`](packages/animal_crossing_ui_sounds) bundles an original,
+synthesized marimba/kalimba pack and a player; bring your own `ACUISoundPlayer` for any other audio
+backend. Full guide: [doc/sound.md](doc/sound.md).
+
 ## Showcase
 
 The [showcase website](https://animal-crossing-ui.sazardev.stream) presents the library with real
@@ -162,6 +189,9 @@ gradients**.
 - **Feedback & overlays** — `ACUIDialog`, `ACUIAlert`, `ACUIBanner`, `ACUISnackbar`, `ACUIToast`,
   `ACUITooltip`, `ACUILoadingSpinner`, `ACUIProgressIndicator`, `ACUILinearProgress`,
   `ACUISkeleton`, `ACUIEmptyState`.
+- **Cozy sound feedback (opt-in)** — `ACUISound`, `ACUISoundPlayer`, `ACUISoundScope`,
+  `ACUISoundConfig`, `ACUISounds`, plus the optional `animal_crossing_ui_sounds` companion package
+  with original synthesized sounds and an `audioplayers` player.
 - **Data display** — `ACUIListTile`, `ACUIChip`, `ACUIBadge`, `ACUIAvatar`, `ACUITable`,
   `ACUIDataTable` (pagination, search, selection, sorting) and `ACUITableUtils`.
 - **Island-inspired** — `ACUIBellCounter`, `ACUIDialogBox`, `ACUIStarRating`, `ACUIInventoryGrid`,

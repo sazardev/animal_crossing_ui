@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_motion.dart';
@@ -47,7 +49,12 @@ class ACUIRadio<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onChanged != null;
-    final toggle = enabled ? () => onChanged!(value) : null;
+    final toggle = enabled
+        ? () {
+            ACUISounds.play(context, ACUISound.select);
+            onChanged!(value);
+          }
+        : null;
     final box = ACUISelectionBox(
       selected: _isSelected,
       onChanged: toggle,
@@ -135,6 +142,12 @@ class _ACUIRadioListTileState<T> extends State<ACUIRadioListTile<T>> {
     final theme = ACUITheme.of(context);
     final enabled = widget.onChanged != null;
     final selected = widget.value == widget.groupValue;
+    final select = enabled
+        ? () {
+            ACUISounds.play(context, ACUISound.select);
+            widget.onChanged!(widget.value);
+          }
+        : null;
 
     return MergeSemantics(
       child: Semantics(
@@ -143,11 +156,14 @@ class _ACUIRadioListTileState<T> extends State<ACUIRadioListTile<T>> {
         enabled: enabled,
         child: MouseRegion(
           cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
-          onEnter: (_) => setState(() => _hovered = true),
+          onEnter: (_) {
+            setState(() => _hovered = true);
+            if (enabled) ACUISounds.hover(context);
+          },
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: enabled ? () => widget.onChanged!(widget.value) : null,
+            onTap: select,
             child: AnimatedContainer(
               duration: ACUIAnimations.fast,
               curve: ACUIAnimations.standard,
@@ -162,9 +178,7 @@ class _ACUIRadioListTileState<T> extends State<ACUIRadioListTile<T>> {
                 children: [
                   ACUISelectionBox(
                     selected: selected,
-                    onChanged: enabled
-                        ? () => widget.onChanged!(widget.value)
-                        : null,
+                    onChanged: select,
                     size: widget.radioSize,
                     activeColor: widget.activeColor,
                     inactiveColor: widget.inactiveColor,

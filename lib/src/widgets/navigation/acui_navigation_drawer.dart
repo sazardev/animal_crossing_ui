@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
@@ -84,11 +86,16 @@ class ACUINavigationDrawerItem extends StatefulWidget {
 class _ACUINavigationDrawerItemState extends State<ACUINavigationDrawerItem> {
   bool _focused = false;
 
+  void _activate() {
+    ACUISounds.play(context, ACUISound.select);
+    widget.onTap();
+  }
+
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.space) {
-      widget.onTap();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -163,7 +170,7 @@ class _ACUINavigationDrawerItemState extends State<ACUINavigationDrawerItem> {
           onKeyEvent: _handleKey,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
+            onTap: _activate,
             child: tile,
           ),
         ),

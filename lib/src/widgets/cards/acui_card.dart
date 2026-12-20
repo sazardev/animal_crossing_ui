@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_palette.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
@@ -131,7 +133,10 @@ class _InteractiveCard extends StatefulWidget {
 class _InteractiveCardState extends State<_InteractiveCard> {
   bool _focused = false;
 
-  void _activate() => widget.onTap();
+  void _activate() {
+    ACUISounds.play(context, ACUISound.tap);
+    widget.onTap();
+  }
 
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;

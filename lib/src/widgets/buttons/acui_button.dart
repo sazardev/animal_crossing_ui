@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
@@ -96,6 +98,11 @@ class _ACUIButtonState extends State<ACUIButton> {
     if (_focused != focused) setState(() => _focused = focused);
   }
 
+  void _activate() {
+    ACUISounds.play(context, ACUISound.tap);
+    widget.onPressed?.call();
+  }
+
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     final isActivationKey =
         event.logicalKey == LogicalKeyboardKey.enter ||
@@ -107,7 +114,7 @@ class _ACUIButtonState extends State<ACUIButton> {
     }
     if (event is KeyUpEvent) {
       setState(() => _pressed = false);
-      widget.onPressed?.call();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -204,7 +211,9 @@ class _ACUIButtonState extends State<ACUIButton> {
                     ? SystemMouseCursors.click
                     : SystemMouseCursors.basic),
           onEnter: (_) {
-            if (_isInteractive) setState(() => _hovered = true);
+            if (!_isInteractive) return;
+            setState(() => _hovered = true);
+            ACUISounds.hover(context);
           },
           onExit: (_) => setState(() {
             _hovered = false;
@@ -221,7 +230,7 @@ class _ACUIButtonState extends State<ACUIButton> {
             onTapCancel: _isInteractive
                 ? () => setState(() => _pressed = false)
                 : null,
-            onTap: _isInteractive ? widget.onPressed : null,
+            onTap: _isInteractive ? _activate : null,
             child: button,
           ),
         ),

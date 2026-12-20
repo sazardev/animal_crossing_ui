@@ -24,9 +24,17 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 - Dev: `flutter_test` (SDK), `flutter_lints: ^6.0.0`, `very_good_analysis: ^10.0.0`.
 - Assets: fuentes Nunito en `lib/src/assets/fonts/`, iconos SVG en `lib/src/assets/icons/`.
 
+**Paquete compañero de sonido (`packages/animal_crossing_ui_sounds/pubspec.yaml`)**
+
+- Runtime: `animal_crossing_ui` (path `../..`), `audioplayers: ^6.6.0`, `flutter` (SDK).
+- `publish_to: none` mientras dependa del checkout local; assets WAV originales en
+  `assets/sounds/`, generados con `dart run tool/generate_sounds.dart`.
+- No forma parte del runtime de `animal_crossing_ui`: el core sigue siendo `flutter` + `flutter_svg`.
+
 **Demo (`example/pubspec.yaml`)**
 
-- Runtime: `animal_crossing_ui` (path `../`), `flutter` (SDK), `google_fonts: ^6.1.0`.
+- Runtime: `animal_crossing_ui` (path `../`), `animal_crossing_ui_sounds` (path
+  `../packages/animal_crossing_ui_sounds`), `flutter` (SDK), `google_fonts: ^6.1.0`.
 - Dev: `flutter_lints: ^5.0.0`, `very_good_analysis: ^10.0.0`.
 - `uses-material-design: false`.
 
@@ -90,10 +98,10 @@ En un clon nuevo hay que ejecutarlo una vez. Verificar con `git config --get cor
 
 | Script / hook | Qué hace |
 | --- | --- |
-| `tool/format.sh [--check]` | Formatea o verifica `lib`, `test`, `example/lib`, `example/test`, `storybook/lib` y `storybook/test`. |
+| `tool/format.sh [--check]` | Formatea o verifica `lib`, `test`, `example/lib`, `example/test`, `storybook/lib`, `storybook/test` y `packages/animal_crossing_ui_sounds/{lib,test,tool}`. |
 | `tool/security_scan.sh [--staged]` | Bloquea archivos sensibles (`.env*`, `.secrets/`, `*.pem`, `*.key`, `id_rsa`, etc.) y patrones de secretos (llaves privadas, AWS, GitHub, Slack, OpenAI, Google API, Stripe, asignaciones genéricas). |
 | `tool/file_budget.sh [--staged]` | Valida presupuestos de líneas: `lib/**` ≤ 500, `example/lib/**` y `storybook/lib/**` ≤ 800, `test/**`, `example/test/**` y `storybook/test/**` ≤ 1200. `tool/file_budget_allowlist.txt` contiene deuda legacy (demo pages largas) y no debe crecer sin plan. |
-| `tool/check.sh` | Gate completo: formato, analyze raíz/example/storybook, tests raíz y storybook (excluye `_visual_audit_test.dart`), security scan, file budgets. |
+| `tool/check.sh` | Gate completo: formato, analyze raíz/example/storybook/paquete de sonido, tests raíz, storybook y paquete de sonido (excluye `_visual_audit_test.dart`), security scan, file budgets. |
 | `tool/install-hooks.sh` | Configura `core.hooksPath` y permisos de ejecución. |
 | `.githooks/pre-commit` | Sobre archivos staged: security scan, `dart format --set-exit-if-changed` de Dart staged, file budgets y `flutter analyze --no-pub`. |
 | `.githooks/pre-push` | Ejecuta `tool/check.sh` completo. |
@@ -111,14 +119,17 @@ En un clon nuevo hay que ejecutarlo una vez. Verificar con `git config --get cor
 flutter pub get
 (cd example && flutter pub get)
 (cd storybook && flutter pub get)
+(cd packages/animal_crossing_ui_sounds && flutter pub get)
 
 # Calidad
 bash tool/format.sh
 flutter analyze --no-pub
 (cd example && flutter analyze --no-pub)
 (cd storybook && flutter analyze --no-pub)
+(cd packages/animal_crossing_ui_sounds && flutter analyze --no-pub)
 flutter test --no-pub
 (cd storybook && flutter test --no-pub)
+(cd packages/animal_crossing_ui_sounds && flutter test --no-pub)
 bash tool/check.sh
 
 # Demo
@@ -160,6 +171,8 @@ lib/
 example/                           # Demo app (Linux + web)
   lib/pages/                       # Páginas de demostración
   lib/widgets/demo_layout.dart     # Helpers de layout de la demo (DemoScroll, ResponsiveGrid)
+packages/
+  animal_crossing_ui_sounds/       # Paquete compañero opcional (audioplayers + pack WAV original)
 storybook/                         # Catálogo Widgetbook (app separada, Linux + web)
   lib/main.dart                    # Entrypoint del catálogo
   lib/src/storybook_*.dart         # App, addons, directorios y canvas de stories

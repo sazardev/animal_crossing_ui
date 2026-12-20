@@ -1,8 +1,8 @@
 # Animal Crossing UI (ACUI)
 
-> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ handcrafted widgets, 15 light/dark palettes, custom-painted island components, 10 scaffold layouts and a 72-component Widgetbook catalog with 146 interactive stories.
+> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ handcrafted widgets, 15 light/dark palettes, custom-painted island components, optional cozy sound feedback, 10 scaffold layouts and a 72-component Widgetbook catalog with 146 interactive stories.
 
-Animal Crossing UI (`animal_crossing_ui`) is a standalone Flutter widget library and design language built entirely on Flutter primitives — no Material and no Cupertino in the package. It ships Nunito, design tokens, 15 theme presets, a custom theme builder, accessibility-focused interaction states, a live example app, a Widgetbook storybook and one-command AI-agent setup.
+Animal Crossing UI (`animal_crossing_ui`) is a standalone Flutter widget library and design language built entirely on Flutter primitives — no Material and no Cupertino in the package. It ships Nunito, design tokens, 15 theme presets, a custom theme builder, accessibility-focused interaction states, an optional semantic sound-feedback layer with an original synthesized sound pack, a live example app, a Widgetbook storybook and one-command AI-agent setup.
 
 ## Quick facts
 
@@ -77,6 +77,7 @@ class MyApp extends StatelessWidget {
 - **Scaffold architectures:** `simple`, `withDrawer`, `dashboard`, `form`, `list`, `split`, `gallery`, `chat`, `feed`, `settings`.
 - **Accessibility:** visible focus rings, Enter/Space activation, semantic buttons/toggles/tables, WCAG-aware contrast, 44px touch targets and responsive layouts tested at 390×844 and 1440×900.
 - **Data:** `ACUIDataTable` adds pagination, search, selection, bulk actions and sorting; `ACUITableUtils` adds filter, group, paginate and processing helpers.
+- **Cozy sound feedback (opt-in):** components emit semantic `ACUISound` events (`tap`, `select`, `toggle`, `open`, `close`, `success`, `warning`, `error`, `reward`, `bell`, `hover`) through `ACUISoundScope` / `ACUIApp(sounds:)`. Core stays audio-dependency-free; the optional `animal_crossing_ui_sounds` companion package provides `ACUIAudioPlayersSoundPlayer`, `ACUISoundPack.island()` and 11 original synthesized sounds. No scope means silence.
 
 ## Component families (72 documented components)
 
@@ -87,7 +88,7 @@ class MyApp extends StatelessWidget {
 - **Game · Island (13):** ACUIBellCounter, ACUIWeatherWidget, ACUISeasonalBanner, ACUIVillagerCard, ACUIFossilDisplay, ACUIFruitCounter, ACUICatalogCard, ACUIMessageBottle, ACUINookPhone, ACUIProgressTracker, ACUIAchievementBadge, ACUIInventoryGrid, ACUIReactionWheel.
 - **Foundations & Primitives:** ACUIApp, ACUIThemePresets (15 light/dark presets), ACUIHoverBuilder, ACUIIcon, ACUIModalSurface, ACUIModalButton, ACUIBlobClipper, ACUIDialogCloseButton, plus 146 Widgetbook use cases across six categories.
 
-Helpers and companion APIs: `showACUISnackbar`, `showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, `showACUIDatePicker`, `showACUITimePicker`, `ACUIToastController`, `ACUITableUtils`, `ACUITableColumnBuilder`, `ACUILayouts`, `ACUIValidators`, `ACUIResponsive`.
+Helpers and companion APIs: `showACUISnackbar`, `showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, `showACUIDatePicker`, `showACUITimePicker`, `ACUIToastController`, `ACUITableUtils`, `ACUITableColumnBuilder`, `ACUILayouts`, `ACUIValidators`, `ACUIResponsive`, `ACUISound`, `ACUISoundPlayer`, `ACUISilentSoundPlayer`, `ACUISoundConfig`, `ACUISoundScope`, `ACUISounds`.
 
 ## AI agents and one-command setup
 
@@ -108,6 +109,7 @@ Installs an ACUI skill, `acui-designer` subagent, `/acui-screen` command and ide
   - Navigation & Pickers: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/navigation-and-pickers.md
   - Game · Island: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/game-and-island.md
   - Shared primitives: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/components/primitives.md
+- Sound feedback guide: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/sound.md
 - API reference: https://pub.dev/documentation/animal_crossing_ui/latest/
 - Changelog: https://github.com/sazardev/animal_crossing_ui/blob/master/CHANGELOG.md
 - Contributing: https://github.com/sazardev/animal_crossing_ui/blob/master/CONTRIBUTING.md

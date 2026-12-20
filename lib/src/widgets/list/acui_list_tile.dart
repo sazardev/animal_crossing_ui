@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
@@ -72,11 +74,17 @@ class _ACUIListTileState extends State<ACUIListTile> {
         : theme.textSecondaryColor;
   }
 
+  void _activate() {
+    if (!_interactive) return;
+    ACUISounds.play(context, ACUISound.select);
+    widget.onTap!.call();
+  }
+
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent || !_interactive) return KeyEventResult.ignored;
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.space) {
-      widget.onTap!.call();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -160,7 +168,7 @@ class _ACUIListTileState extends State<ACUIListTile> {
             onKeyEvent: _handleKey,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: _interactive ? widget.onTap : null,
+              onTap: _interactive ? _activate : null,
               child: Opacity(
                 opacity: widget.enabled ? 1 : 0.6,
                 child: tile,

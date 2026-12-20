@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_motion.dart';
@@ -40,7 +42,9 @@ class _ACUIModalButtonState extends State<ACUIModalButton> {
   bool get _enabled => widget.onPressed != null;
 
   void _activate() {
-    if (_enabled) widget.onPressed!.call();
+    if (!_enabled) return;
+    ACUISounds.play(context, ACUISound.tap);
+    widget.onPressed!.call();
   }
 
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
@@ -112,7 +116,9 @@ class _ACUIModalButtonState extends State<ACUIModalButton> {
               ? SystemMouseCursors.click
               : SystemMouseCursors.forbidden,
           onEnter: (_) {
-            if (_enabled) setState(() => _hovered = true);
+            if (!_enabled) return;
+            setState(() => _hovered = true);
+            ACUISounds.hover(context);
           },
           onExit: (_) => setState(() {
             _hovered = false;

@@ -1,0 +1,36 @@
+name: animal_crossing_ui_sounds
+description: "Original cozy sound pack and audioplayers-backed player for Animal Crossing UI (ACUI) components."
+version: 0.1.0
+# In-repo companion package: depends on the local animal_crossing_ui checkout.
+# Switch the dependency to a hosted version constraint to publish it.
+publish_to: none
+homepage: https://animal-crossing-ui.sazardev.stream
+repository: https://github.com/sazardev/animal_crossing_ui
+issue_tracker: https://github.com/sazardev/animal_crossing_ui/issues
+topics:
+  - flutter
+  - audio
+  - sound-effects
+  - animal-crossing
+  - design-system
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  animal_crossing_ui:
+    path: ../..
+  audioplayers: ^6.6.0
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.0.0
+
+flutter:
+  assets:
+    - assets/sounds/

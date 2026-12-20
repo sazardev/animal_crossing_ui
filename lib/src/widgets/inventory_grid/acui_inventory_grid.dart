@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_theme_data.dart';
@@ -118,8 +120,15 @@ class _ACUIInventoryGridState extends State<ACUIInventoryGrid> {
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: () => widget.onItemTap?.call(index),
-          onLongPress: () => widget.onItemLongPress?.call(index),
+          onTap: () {
+            if (!isEmpty) ACUISounds.play(context, ACUISound.select);
+            widget.onItemTap?.call(index);
+          },
+          onLongPress: () {
+            if (isEmpty) return;
+            ACUISounds.play(context, ACUISound.select);
+            widget.onItemLongPress?.call(index);
+          },
           child: Container(
             width: 48,
             height: 48,

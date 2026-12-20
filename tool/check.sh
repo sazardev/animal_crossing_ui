@@ -18,6 +18,9 @@ step "Analyze example"
 step "Analyze storybook"
 (cd storybook && flutter analyze --no-pub)
 
+step "Analyze sound package"
+(cd packages/animal_crossing_ui_sounds && flutter analyze --no-pub)
+
 step "Run widget and unit tests"
 mapfile -t TEST_FILES < <(find test -maxdepth 1 -name '*_test.dart' ! -name '_visual_audit_test.dart' | sort)
 if ((${#TEST_FILES[@]} > 0)); then
@@ -28,6 +31,9 @@ fi
 
 step "Run storybook tests"
 (cd storybook && flutter test --no-pub)
+
+step "Run sound package tests"
+(cd packages/animal_crossing_ui_sounds && flutter test --no-pub)
 
 step "Security scan"
 tool/security_scan.sh

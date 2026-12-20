@@ -1,5 +1,9 @@
-import 'package:flutter/widgets.dart';
+import 'dart:async';
+
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import 'package:animal_crossing_ui_sounds/animal_crossing_ui_sounds.dart';
+import 'package:flutter/widgets.dart';
+
 import 'pages/home_page.dart';
 
 void main() {
@@ -16,10 +20,32 @@ class ExampleApp extends StatefulWidget {
 class _ExampleAppState extends State<ExampleApp> {
   String _currentTheme =
       'island'; // Default to the official Animal Island theme
+  bool _soundEnabled = true;
+  final ACUIAudioPlayersSoundPlayer _soundPlayer = ACUIAudioPlayersSoundPlayer(
+    volume: 0.65,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_soundPlayer.preload());
+  }
+
+  @override
+  void dispose() {
+    unawaited(_soundPlayer.dispose());
+    super.dispose();
+  }
 
   void _changeTheme(String themeName) {
     setState(() {
       _currentTheme = themeName;
+    });
+  }
+
+  void _toggleSound() {
+    setState(() {
+      _soundEnabled = !_soundEnabled;
     });
   }
 
@@ -32,6 +58,10 @@ class _ExampleAppState extends State<ExampleApp> {
       title: 'Animal Crossing UI Example',
       theme: lightTheme,
       darkTheme: darkTheme,
+      sounds: ACUISoundConfig(
+        player: _soundPlayer,
+        enabled: _soundEnabled,
+      ),
       home: Builder(
         builder: (context) {
           // Initialize toast controller with context
@@ -39,6 +69,8 @@ class _ExampleAppState extends State<ExampleApp> {
           return HomePage(
             currentTheme: _currentTheme,
             onThemeChanged: _changeTheme,
+            soundEnabled: _soundEnabled,
+            onSoundToggle: _toggleSound,
           );
         },
       ),

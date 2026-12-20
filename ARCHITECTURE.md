@@ -1,8 +1,12 @@
 # Arquitectura de Animal Crossing UI
 
 La librería está organizada por capas con dependencias en un solo sentido:
-`theme → utils → widgets → core/barrel`. Ningún widget define colores,
-duraciones o curvas mágicas inline: todo sale de tokens centrales.
+`theme → utils → feedback → widgets → core/barrel`. Ningún widget define
+colores, duraciones o curvas mágicas inline: todo sale de tokens centrales.
+La capa `feedback/` define eventos de sonido semánticos (`ACUISound`),
+`ACUISoundPlayer`, `ACUISoundScope` y el helper `ACUISounds`; el core no
+depende de ningún plugin de audio (el player opcional vive en
+`packages/animal_crossing_ui_sounds`).
 
 ## Capas
 
@@ -12,6 +16,7 @@ lib/
 ├── main.dart                    # demo mínima
 └── src/
     ├── core/                    # ACUIApp, ACUITheme y rutas modales compartidas
+    ├── feedback/                # ACUISound, ACUISoundPlayer, ACUISoundScope, ACUISounds
     ├── theme/                   # Design tokens y presets
     │   ├── acui_colors.dart             # paleta base + alias legacy
     │   ├── acui_palette.dart            # 12 tonos de isla (Card/Tag/Badge)

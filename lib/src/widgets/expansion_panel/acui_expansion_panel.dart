@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_motion.dart';
@@ -72,6 +74,10 @@ class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
         _controller.reverse();
       }
     });
+    ACUISounds.play(
+      context,
+      _isExpanded ? ACUISound.open : ACUISound.close,
+    );
     widget.onExpansionChanged?.call(_isExpanded);
   }
 
@@ -94,7 +100,10 @@ class _ACUIExpansionPanelState extends State<ACUIExpansionPanel>
       cursor: widget.enabled
           ? SystemMouseCursors.click
           : SystemMouseCursors.forbidden,
-      onEnter: (_) => setState(() => _hovered = true),
+      onEnter: (_) {
+        setState(() => _hovered = true);
+        if (widget.enabled) ACUISounds.hover(context);
+      },
       onExit: (_) => setState(() => _hovered = false),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,

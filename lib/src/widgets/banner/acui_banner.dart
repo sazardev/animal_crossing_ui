@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
@@ -77,7 +79,10 @@ class _DismissButtonState extends State<_DismissButton> {
         onExit: (_) => setState(() => _hovered = false),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: widget.onTap,
+          onTap: () {
+            ACUISounds.play(context, ACUISound.close);
+            widget.onTap();
+          },
           child: SizedBox(
             width: 28,
             height: 28,

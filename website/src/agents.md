@@ -65,6 +65,7 @@ The setup command is idempotent and detects existing agent folders:
 | Typography & labels | `ACUITitle`, `ACUITag`, `ACUIChip` (legacy), `ACUIBadge`, `ACUIAvatar`, `ACUIDivider` / `ACUIVerticalDivider` |
 | Collections | `ACUIListView` / `ACUIListViewBuilder`, `ACUIGridView` / `ACUIGridViewBuilder`, `ACUITable`, `ACUIDataTable` |
 | Feedback | `ACUIBanner`, `ACUIAlert` + `showACUIAlert`, `ACUISnackbar` + `showACUISnackbar`, `ACUIToast` + `ACUIToastController`, `ACUITooltip` |
+| Sound feedback (opt-in) | `ACUIApp(sounds: ACUISoundConfig(...))`, `ACUISoundScope`, `ACUISound`, `ACUISoundPlayer`, `ACUISounds`; optional `animal_crossing_ui_sounds` package with original sounds (`doc/sound.md`) |
 | Progress & loading | `ACUILinearProgress`, `ACUIProgressIndicator`, `ACUILoadingSpinner`, `ACUISkeleton` / `ACUISkeletonText` |
 | Empty state | `ACUIEmptyState` |
 | Overlays | `ACUIDialog` + `showACUIDialog`, `ACUIDialogBox`, `ACUITooltip`, `ACUIModalSurface`, `ACUIModalButton` |

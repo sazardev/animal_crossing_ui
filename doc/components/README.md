@@ -17,6 +17,7 @@ below):
 | **Navigation & Pickers** | `ACUITabBar`, `ACUITabView`, `ACUIAppBar`, `ACUIBottomNavigationBar`, `ACUIDrawer`, `ACUINavigationDrawer`, `ACUIMenu`, `ACUIScaffold`, `ACUIDatePicker`, `ACUITimePicker` | [navigation-and-pickers.md](navigation-and-pickers.md) |
 | **Game · Island** | `ACUIBellCounter`, `ACUIWeatherWidget`, `ACUISeasonalBanner`, `ACUIVillagerCard`, `ACUIFossilDisplay`, `ACUIFruitCounter`, `ACUICatalogCard`, `ACUIMessageBottle`, `ACUINookPhone`, `ACUIProgressTracker`, `ACUIAchievementBadge`, `ACUIInventoryGrid`, `ACUIReactionWheel` | [game-and-island.md](game-and-island.md) |
 | **Shared primitives** | `ACUIHoverBuilder`, `ACUIIcon`, `ACUIModalSurface`, `ACUIModalButton`, `ACUIBlobClipper`, `ACUIDialogCloseButton` | [primitives.md](primitives.md) |
+| **Sound feedback** | `ACUISound`, `ACUISoundPlayer`, `ACUISilentSoundPlayer`, `ACUISoundConfig`, `ACUISoundScope`, `ACUISounds` | [../sound.md](../sound.md) |
 
 ## Common conventions
 

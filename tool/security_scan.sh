@@ -64,7 +64,7 @@ for file in "${FILES[@]}"; do
   fi
 
   case "$file" in
-    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.ttf|*.otf|*.woff|*.woff2|*.pdf|*.lock) continue ;;
+    *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico|*.ttf|*.otf|*.woff|*.woff2|*.pdf|*.lock|*.wav|*.mp3|*.ogg|*.flac|*.m4a) continue ;;
   esac
 
   content="$(get_content "$file")"
