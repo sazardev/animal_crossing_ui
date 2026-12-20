@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-20
+
+### Added
+- **Cozy sound feedback hooks:** `ACUISound` semantic events (`hover`, `tap`, `select`, `toggle`, `open`, `close`, `success`, `warning`, `error`, `reward`, `bell`), `ACUISoundPlayer` / `ACUISilentSoundPlayer`, `ACUISoundConfig`, `ACUISoundScope` and `ACUISounds` helpers. `ACUIApp(sounds: ...)` wires the scope; without configuration every component stays silent.
+- **Semantic triggers across components:** buttons, modal buttons, tags/chips, cards, list tiles, checkbox/switch/radio, tabs, sliders, star ratings, text field clear, expansion panels, dialog box, bell/fruit/achievement/catalog/villager/inventory/reaction/message-bottle widgets, dialogs, alerts, pickers, snackbars, toasts, banners, drawers, menus and navigation bars emit sounds on real activation. Hover feedback is opt-in (`playOnHover`) and repeated triggers are throttled (60 ms).
+- **`animal_crossing_ui_sounds` companion package:** `ACUIAudioPlayersSoundPlayer` backed by `audioplayers` with a 3-voice pool, `preload()` and `dispose()`, plus `ACUISoundPack.island()` with 11 original synthesized WAV sounds (~350 KB) and the reproducible generator `tool/generate_sounds.dart`. The core package keeps zero audio dependencies.
+- **Demo & docs:** the example app plays sounds and adds a `Sound: on/off` app bar toggle; added `doc/sound.md`, updated README, component catalog, `DESIGN.md`, `ARCHITECTURE.md`, `STACK.md`, agent guides and landing page copy.
+- **Tests & tooling:** root widget tests for scope/throttle/errors/component triggers, companion package WAV/pack tests, and gate scripts extended to format, analyze, test and budget the new package.
+
+### Changed
+- Bumped version references to `0.9.0`.
+
 ## [0.8.2] - 2026-12-20
 
 ### Added

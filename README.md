@@ -57,7 +57,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.2
+  animal_crossing_ui: ^0.9.0
 ```
 
 Or install with Flutter's package manager:

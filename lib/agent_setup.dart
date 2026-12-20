@@ -16,7 +16,7 @@ import 'src/agent/agent_role_templates.dart';
 import 'src/agent/agent_skill_template.dart';
 
 /// Version reported by `--version`.
-const String acuiAgentSetupVersion = '0.8.2';
+const String acuiAgentSetupVersion = '0.9.0';
 
 /// Supported agent ecosystems for [ACUIAgentSetup.install].
 enum ACUIAgentTarget {

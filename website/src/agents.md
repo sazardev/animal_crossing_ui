@@ -4,7 +4,7 @@ You are an AI coding agent working in a Flutter project that uses **Animal Cross
 (`animal_crossing_ui`)**, or you are helping a developer adopt it. Follow this guide to build
 screens that look and behave native to the library.
 
-- Package: `animal_crossing_ui` **v0.8.2** (Dart `^3.10.0`, Flutter `>=3.0.0`)
+- Package: `animal_crossing_ui` **v0.9.0** (Dart `^3.10.0`, Flutter `>=3.0.0`)
 - Website: https://animal-crossing-ui.sazardev.stream/
 - LLM guide: https://animal-crossing-ui.sazardev.stream/llms.txt
 - Full LLM guide: https://animal-crossing-ui.sazardev.stream/llms-full.txt
