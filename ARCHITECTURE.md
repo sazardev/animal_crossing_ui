@@ -71,11 +71,13 @@ storybook/
 │   ├── main.dart                     # runApp(StorybookApp)
 │   └── src/
 │       ├── storybook_app.dart        # Widgetbook + header + directorios
-│       ├── storybook_addons.dart     # Viewport, Theme ACUI, TextScale, Zoom, Inspector
+│       ├── storybook_addons.dart     # Viewport, 30 temas ACUI (15 presets × light/dark), TextScale, Zoom, Inspector
 │       ├── storybook_canvas.dart     # StoryCanvas, StorySection, StoryWrap, StoryCaption
-│       ├── storybook_directories.dart# Árbol de navegación por categorías
-│       └── stories/<dominio>/        # Casos de uso por componente
-└── test/storybook_app_test.dart      # Smoke + render de todas las stories (desktop/móvil)
+│       ├── storybook_icons.dart      # Glifos MaterialIcons sin importar material.dart
+│       ├── storybook_labels.dart     # Etiquetas legibles para knobs
+│       ├── storybook_directories.dart# Árbol de 6 categorías (incluye Foundations & Primitives)
+│       └── stories/<dominio>/        # 74 componentes y 146 casos de uso
+└── test/storybook_app_test.dart      # Cobertura de catálogo + render desktop/móvil + interacciones
 ```
 
 - Los previews usan `ACUIApp` como `appBuilder` y `ThemeAddon<ACUIThemeData>` con presets ACUI;

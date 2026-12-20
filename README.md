@@ -33,8 +33,8 @@ Most UI kits make apps look corporate. ACUI starts from a different question:
   Nunito ships with the package (`uses-material-design: false`).
 - **15 palettes + custom builder** — character, seasonal and utility themes, each with light and
   dark variants; build your own from one brand color.
-- **58 catalogued components · 76 Widgetbook stories** — every state documented and browsable
-  interactively in the live Demo and Storybook.
+- **72 documented components · 146 Widgetbook stories** — every component, state and all 15
+  light/dark themes documented and browsable interactively in the live Demo and Storybook.
 - **Flat with soft depth** — cream parchment, 2px warm borders, generous radii, yellow focus rings
   and tactile pixel-stacked shadows. No glossy effects, no Material skin.
 - **Accessible by default** — visible focus rings, Enter/Space activation, semantics, WCAG-aware
@@ -57,7 +57,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.1
+  animal_crossing_ui: ^0.8.2
 ```
 
 Or install with Flutter's package manager:
@@ -263,7 +263,8 @@ flutter run -d chrome   # or: flutter run -d linux
 ```
 
 The catalog is grouped into **Actions & Inputs**, **Display**, **Feedback & Overlays**,
-**Navigation & Pickers** and **Game · Island**. Build a static web version with
+**Navigation & Pickers**, **Game · Island** and **Foundations & Primitives** (app shell, theme
+presets, shared primitives and responsive/visual tokens). Build a static web version with
 `flutter build web --release`.
 
 > The Widgetbook workbench is a development tool isolated in `storybook/`; the published package

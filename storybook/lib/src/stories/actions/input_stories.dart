@@ -55,24 +55,14 @@ WidgetbookComponent buildTextFieldStories() {
           return StoryCanvas(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 380),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ACUITextField(
-                    placeholder: placeholder,
-                    status: status,
-                    size: size,
-                    enabled: enabled,
-                    shadow: shadow,
-                    obscureText: obscure,
-                    allowClear: allowClear,
-                  ),
-                  const SizedBox(height: 16),
-                  const StoryCaption(
-                    'Type into the field to test focus, clear and status.',
-                  ),
-                ],
+              child: _TextFieldPlayground(
+                placeholder: placeholder,
+                status: status,
+                size: size,
+                enabled: enabled,
+                shadow: shadow,
+                obscure: obscure,
+                allowClear: allowClear,
               ),
             ),
           );
@@ -180,18 +170,123 @@ WidgetbookComponent buildSearchBarStories() {
         },
       ),
       WidgetbookUseCase(
-        name: 'Empty',
+        name: 'States',
         builder: (context) {
           return StoryCanvas(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 380),
-              child: ACUISearchBar(placeholder: 'Search villagers'),
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const StorySection(
+                    label: 'DEFAULT & WITHOUT CLEAR',
+                    child: Column(
+                      children: [
+                        ACUISearchBar(placeholder: 'Search the catalog'),
+                        SizedBox(height: 12),
+                        ACUISearchBar(
+                          placeholder: 'Search without clear button',
+                          showClearButton: false,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const StorySection(
+                    label: 'PREFILLED',
+                    child: _PrefilledSearchBar(),
+                  ),
+                ],
+              ),
             ),
           );
         },
       ),
     ],
   );
+}
+
+class _PrefilledSearchBar extends StatefulWidget {
+  const _PrefilledSearchBar();
+
+  @override
+  State<_PrefilledSearchBar> createState() => _PrefilledSearchBarState();
+}
+
+class _PrefilledSearchBarState extends State<_PrefilledSearchBar> {
+  final TextEditingController _controller = TextEditingController(
+    text: 'fishing rod',
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ACUISearchBar(
+      controller: _controller,
+      placeholder: 'Search villagers',
+    );
+  }
+}
+
+class _TextFieldPlayground extends StatefulWidget {
+  const _TextFieldPlayground({
+    required this.placeholder,
+    required this.status,
+    required this.size,
+    required this.enabled,
+    required this.shadow,
+    required this.obscure,
+    required this.allowClear,
+  });
+
+  final String placeholder;
+  final ACUITextFieldStatus status;
+  final ACUITextFieldSize size;
+  final bool enabled;
+  final bool shadow;
+  final bool obscure;
+  final bool allowClear;
+
+  @override
+  State<_TextFieldPlayground> createState() => _TextFieldPlaygroundState();
+}
+
+class _TextFieldPlaygroundState extends State<_TextFieldPlayground> {
+  String _lastChange = '';
+  int _submissions = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUITextField(
+          placeholder: widget.placeholder,
+          status: widget.status,
+          size: widget.size,
+          enabled: widget.enabled,
+          shadow: widget.shadow,
+          obscureText: widget.obscure,
+          allowClear: widget.allowClear,
+          onChanged: (value) => setState(() => _lastChange = value),
+          onSubmitted: (_) => setState(() => _submissions++),
+          onClear: () => setState(() => _lastChange = ''),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption(
+          _lastChange.isEmpty
+              ? 'Type into the field to test focus, clear and status.'
+              : 'Last change: "$_lastChange" · submissions: $_submissions',
+        ),
+      ],
+    );
+  }
 }
 
 class _SearchPlayground extends StatefulWidget {
@@ -211,6 +306,8 @@ class _SearchPlaygroundState extends State<_SearchPlayground> {
   late final TextEditingController _controller = TextEditingController(
     text: 'fishing rod',
   );
+  String _lastQuery = 'fishing rod';
+  int _submissions = 0;
 
   @override
   void dispose() {
@@ -220,10 +317,20 @@ class _SearchPlaygroundState extends State<_SearchPlayground> {
 
   @override
   Widget build(BuildContext context) {
-    return ACUISearchBar(
-      controller: _controller,
-      placeholder: widget.placeholder,
-      showClearButton: widget.showClearButton,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUISearchBar(
+          controller: _controller,
+          placeholder: widget.placeholder,
+          showClearButton: widget.showClearButton,
+          onChanged: (value) => setState(() => _lastQuery = value),
+          onSubmitted: (_) => setState(() => _submissions++),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption('Query: "$_lastQuery" · submissions: $_submissions'),
+      ],
     );
   }
 }

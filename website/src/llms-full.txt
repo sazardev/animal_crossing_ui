@@ -2,9 +2,9 @@
 
 > Cozy, flat, Material-free Flutter design system inspired by Animal Crossing. 60+ handcrafted
 > widgets, 15 light/dark palettes, 10 screen architectures, custom-painted island components,
-> a 58-component Widgetbook catalog, a live demo and one-command AI-agent setup.
+> a 72-component Widgetbook catalog with 146 stories, a live demo and one-command AI-agent setup.
 
-- Package: `animal_crossing_ui` v0.8.1
+- Package: `animal_crossing_ui` v0.8.2
 - Repository: https://github.com/sazardev/animal_crossing_ui
 - Website: https://animal-crossing-ui.sazardev.stream/
 - pub.dev: https://pub.dev/packages/animal_crossing_ui
@@ -38,7 +38,7 @@ Or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.1
+  animal_crossing_ui: ^0.8.2
 ```
 
 ```dart
@@ -144,9 +144,9 @@ sunny yellow focus rings. Components expose color overrides when a one-off varia
 
 The repository documents every public component in
 https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components with props, examples
-and accessibility notes. The Widgetbook catalog groups 58 components and 76 use cases the same way.
+and accessibility notes. The Widgetbook catalog groups 72 documented components plus ACUIApp/ACUIThemePresets foundations and 146 use cases across six categories.
 
-### Actions & Inputs (9)
+### Actions & Inputs (10)
 
 - `ACUIButton` — variants `primary` (cream game surface, stacked 3D shadow), `secondary`
   (outlined + soft elevation), `dashed`, `text`, `link`; sizes `small` (32px), `medium` (45px),
@@ -179,7 +179,7 @@ and accessibility notes. The Widgetbook catalog groups 58 components and 76 use 
 - `ACUIStarRating` — golden stars with tiny faces, optional half-star support and spring pop;
   `rating`, `maxStars`, `starSize`, `allowHalfStars`, `onRatingChanged`, colors, `showFace`.
 
-### Display (17)
+### Display (21)
 
 - `ACUICard` — cream parchment card, 20px radius; variants `standard`, `dashed`, `pattern`;
   `child`, `padding`, `color`, `borderColor`, `borderRadius`, `width`, `height`, `islandColor`,
@@ -258,7 +258,7 @@ Table helpers: `ACUITableUtils` provides `sort`, `sortBy`, `filter`, `search`, `
 - `ACUILoadingSpinner` — six styles: `spinner`, `dots`, `typing`, `fallingLetters`, `leaf`, `bells`;
   `style`, `size`, `color`, `text`, `strokeWidth`.
 
-### Navigation & Pickers (9)
+### Navigation & Pickers (12)
 
 - `ACUITabBar` — pill tab bar; `tabs`, `currentIndex`, `onTabSelected`, `icons`, colors,
   `showContainer`, `activeShadow`.
@@ -325,10 +325,9 @@ content on changes.
   (`ACUIReaction(id:, emoji:, label:)` where `emoji` is a caller-supplied glyph string),
   `onReactionSelected`, `size`, `centerSize`.
 
-### Shared primitives
+### Foundations & Primitives
 
-`ACUIHoverBuilder`, `ACUIIcon`, `ACUIModalSurface`, `ACUIModalButton`,
-`ACUIBlobClipper`, `ACUIDialogCloseButton`.
+`ACUIApp`, `ACUIThemePresets` (15 presets in light & dark, palette swatches), and shared primitives `ACUIHoverBuilder`, `ACUIIcon`, `ACUIModalSurface`, `ACUIModalButton`, `ACUIBlobClipper`, `ACUIDialogCloseButton`, `ACUIVerticalDivider`, `ACUIDrawerHeader`, `ACUINavigationDrawerItem`.
 
 ## 6. Common recipes
 

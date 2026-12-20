@@ -395,8 +395,17 @@ WidgetbookComponent buildChipStories() {
             options: ACUITagVariant.values,
             initialOption: ACUITagVariant.soft,
           );
+          final size = context.knobs.object.dropdown<ACUITagSize>(
+            label: 'Size',
+            options: ACUITagSize.values,
+            initialOption: ACUITagSize.medium,
+          );
           final deletable = context.knobs.boolean(
             label: 'Deletable',
+            initialValue: true,
+          );
+          final tappable = context.knobs.boolean(
+            label: 'Tappable',
             initialValue: true,
           );
           final islandColor = context.knobs.object.dropdown<ACUIIslandColor>(
@@ -411,15 +420,113 @@ WidgetbookComponent buildChipStories() {
             labelBuilder: islandColorLabel,
           );
           return StoryCanvas(
-            child: ACUIChip(
-              label: Text(label.isEmpty ? 'Chip' : label),
+            child: _ChipPlayground(
+              label: label,
               variant: variant,
+              size: size,
+              deletable: deletable,
+              tappable: tappable,
               islandColor: islandColor,
-              onDeleted: deletable ? () {} : null,
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Gallery',
+        builder: (context) {
+          return StoryCanvas(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                StorySection(
+                  label: 'VARIANTS',
+                  child: StoryWrap(
+                    children: [
+                      for (final variant in ACUITagVariant.values)
+                        ACUIChip(
+                          label: Text(variant.name),
+                          variant: variant,
+                          onDeleted: () {},
+                        ),
+                    ],
+                  ),
+                ),
+                StorySection(
+                  label: 'SIZES & COLORS',
+                  child: StoryWrap(
+                    children: [
+                      const ACUIChip(
+                        label: Text('Small'),
+                        size: ACUITagSize.small,
+                        islandColor: ACUIIslandColor.appGreen,
+                      ),
+                      const ACUIChip(label: Text('Medium')),
+                      const ACUIChip(
+                        label: Text('Large'),
+                        size: ACUITagSize.large,
+                        islandColor: ACUIIslandColor.appYellow,
+                      ),
+                      const ACUIChip(label: Text('Static'), onTap: _noop),
+                      ACUIChip(
+                        label: const Text('Custom'),
+                        backgroundColor: ACUIIslandColor.appPink.solid,
+                        textColor: ACUIIslandColor.appPink.onSolid,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           );
         },
       ),
     ],
   );
+}
+
+void _noop() {}
+
+class _ChipPlayground extends StatefulWidget {
+  const _ChipPlayground({
+    required this.label,
+    required this.variant,
+    required this.size,
+    required this.deletable,
+    required this.tappable,
+    required this.islandColor,
+  });
+
+  final String label;
+  final ACUITagVariant variant;
+  final ACUITagSize size;
+  final bool deletable;
+  final bool tappable;
+  final ACUIIslandColor islandColor;
+
+  @override
+  State<_ChipPlayground> createState() => _ChipPlaygroundState();
+}
+
+class _ChipPlaygroundState extends State<_ChipPlayground> {
+  int _deleted = 0;
+  int _taps = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIChip(
+          label: Text(widget.label.isEmpty ? 'Chip' : widget.label),
+          variant: widget.variant,
+          size: widget.size,
+          islandColor: widget.islandColor,
+          onDeleted: widget.deletable ? () => setState(() => _deleted++) : null,
+          onTap: widget.tappable ? () => setState(() => _taps++) : null,
+        ),
+        const SizedBox(height: 16),
+        StoryCaption('Deleted: $_deleted · taps: $_taps'),
+      ],
+    );
+  }
 }

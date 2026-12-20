@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../storybook_canvas.dart';
+import '../../storybook_icons.dart';
 
 WidgetbookComponent buildButtonStories() {
   return WidgetbookComponent(
@@ -57,6 +58,10 @@ WidgetbookComponent buildButtonStories() {
             label: 'Full width',
             initialValue: false,
           );
+          final showIcon = context.knobs.boolean(
+            label: 'Leading icon',
+            initialValue: false,
+          );
 
           return StoryCanvas(
             child: _ButtonPlayground(
@@ -68,6 +73,7 @@ WidgetbookComponent buildButtonStories() {
               loading: loading,
               disabled: disabled,
               fullWidth: fullWidth,
+              showIcon: showIcon,
             ),
           );
         },
@@ -156,6 +162,11 @@ WidgetbookComponent buildButtonStories() {
                         onPressed: null,
                         child: const Text('No callback'),
                       ),
+                      ACUIButton(
+                        onPressed: () {},
+                        icon: const ACUIIcon(StoryIcons.add, size: 18),
+                        child: const Text('With icon'),
+                      ),
                     ],
                   ),
                 ),
@@ -189,6 +200,7 @@ class _ButtonPlayground extends StatefulWidget {
     required this.loading,
     required this.disabled,
     required this.fullWidth,
+    required this.showIcon,
   });
 
   final String label;
@@ -199,6 +211,7 @@ class _ButtonPlayground extends StatefulWidget {
   final bool loading;
   final bool disabled;
   final bool fullWidth;
+  final bool showIcon;
 
   @override
   State<_ButtonPlayground> createState() => _ButtonPlaygroundState();
@@ -223,6 +236,9 @@ class _ButtonPlaygroundState extends State<_ButtonPlayground> {
             loading: widget.loading,
             disabled: widget.disabled,
             fullWidth: widget.fullWidth,
+            icon: widget.showIcon
+                ? const ACUIIcon(StoryIcons.add, size: 18)
+                : null,
             onPressed: widget.disabled ? null : () => setState(() => _taps++),
             child: Text(widget.label.isEmpty ? 'Untitled' : widget.label),
           ),

@@ -4,8 +4,10 @@ Reference documentation for every public component in **Animal Crossing UI**.
 Each entry covers purpose, key properties, variants, code examples and
 accessibility notes.
 
-The catalog is organized into the same five families used by the Widgetbook
-storybook, plus a page for shared primitives:
+The catalog is organized into the same five component families used by the
+Widgetbook storybook, plus a Foundations & Primitives category (the
+`ACUIApp` shell, `ACUIThemePresets` theme gallery and the shared primitives
+below):
 
 | Family | Components | Guide |
 | --- | --- | --- |

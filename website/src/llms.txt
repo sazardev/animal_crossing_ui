@@ -1,12 +1,12 @@
 # Animal Crossing UI (ACUI)
 
-> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ handcrafted widgets, 15 light/dark palettes, custom-painted island components, 10 scaffold layouts and a 58-component Widgetbook catalog.
+> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing: 60+ handcrafted widgets, 15 light/dark palettes, custom-painted island components, 10 scaffold layouts and a 72-component Widgetbook catalog with 146 interactive stories.
 
 Animal Crossing UI (`animal_crossing_ui`) is a standalone Flutter widget library and design language built entirely on Flutter primitives — no Material and no Cupertino in the package. It ships Nunito, design tokens, 15 theme presets, a custom theme builder, accessibility-focused interaction states, a live example app, a Widgetbook storybook and one-command AI-agent setup.
 
 ## Quick facts
 
-- Package: `animal_crossing_ui` v0.8.1
+- Package: `animal_crossing_ui` v0.8.2
 - Ecosystem: Flutter (`>=3.0.0`) · Dart SDK `^3.10.0`
 - Platforms: Android, iOS, web, Windows, macOS, Linux
 - License: MIT (open source)
@@ -33,7 +33,7 @@ Or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.8.1
+  animal_crossing_ui: ^0.8.2
 ```
 
 ## Quick start
@@ -78,15 +78,16 @@ class MyApp extends StatelessWidget {
 - **Accessibility:** visible focus rings, Enter/Space activation, semantic buttons/toggles/tables, WCAG-aware contrast, 44px touch targets and responsive layouts tested at 390×844 and 1440×900.
 - **Data:** `ACUIDataTable` adds pagination, search, selection, bulk actions and sorting; `ACUITableUtils` adds filter, group, paginate and processing helpers.
 
-## Component families (58 catalogued components)
+## Component families (72 documented components)
 
-- **Actions & Inputs (9):** ACUIButton, ACUITextField, ACUISearchBar, ACUIDropdown, ACUISwitch, ACUICheckbox, ACUIRadio, ACUISlider, ACUIStarRating.
-- **Display (17):** ACUICard, ACUITitle, ACUITag, ACUIChip, ACUIBadge, ACUIAvatar, ACUIDivider, ACUIContainer, ACUISection, ACUIListView, ACUIGridView, ACUIListTile, ACUIExpansionPanel, ACUITable, ACUIDataTable, ACUISkeleton, ACUIEmptyState.
+- **Actions & Inputs (10):** ACUIButton, ACUITextField, ACUISearchBar, ACUIDropdown, ACUISwitch, ACUICheckbox, ACUIRadio, ACUIRadioListTile, ACUISlider, ACUIStarRating.
+- **Display (21):** ACUICard, ACUITitle, ACUITag, ACUIChip, ACUIBadge, ACUIAvatar, ACUIDivider, ACUIVerticalDivider, ACUIContainer, ACUISection, ACUIListView, ACUIListViewBuilder, ACUIGridView, ACUIGridViewBuilder, ACUIListTile, ACUIExpansionPanel, ACUITable, ACUIDataTable, ACUISkeleton, ACUISkeletonText, ACUIEmptyState.
 - **Feedback & Overlays (10):** ACUIBanner, ACUIAlert, ACUIDialog, ACUIDialogBox, ACUISnackbar, ACUIToast, ACUITooltip, ACUILinearProgress, ACUIProgressIndicator, ACUILoadingSpinner.
-- **Navigation & Pickers (9):** ACUITabBar, ACUIAppBar, ACUIBottomNavigationBar, ACUIDrawer, ACUINavigationDrawer, ACUIMenu, ACUIScaffold, ACUIDatePicker, ACUITimePicker.
+- **Navigation & Pickers (12):** ACUITabBar, ACUITabView, ACUIAppBar, ACUIBottomNavigationBar, ACUIDrawer, ACUIDrawerHeader, ACUINavigationDrawer, ACUINavigationDrawerItem, ACUIMenu, ACUIScaffold, ACUIDatePicker, ACUITimePicker.
 - **Game · Island (13):** ACUIBellCounter, ACUIWeatherWidget, ACUISeasonalBanner, ACUIVillagerCard, ACUIFossilDisplay, ACUIFruitCounter, ACUICatalogCard, ACUIMessageBottle, ACUINookPhone, ACUIProgressTracker, ACUIAchievementBadge, ACUIInventoryGrid, ACUIReactionWheel.
+- **Foundations & Primitives:** ACUIApp, ACUIThemePresets (15 light/dark presets), ACUIHoverBuilder, ACUIIcon, ACUIModalSurface, ACUIModalButton, ACUIBlobClipper, ACUIDialogCloseButton, plus 146 Widgetbook use cases across six categories.
 
-Helpers and companion APIs: `ACUITabView`, `showACUISnackbar`, `showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, `showACUIDatePicker`, `showACUITimePicker`, `ACUIModalSurface`, `ACUIModalButton`, `ACUIHoverBuilder`, `ACUIIcon`, `ACUIToastController`, `ACUITableUtils`, `ACUITableColumnBuilder`, `ACUILayouts`, `ACUIValidators`, `ACUIResponsive`.
+Helpers and companion APIs: `showACUISnackbar`, `showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, `showACUIDatePicker`, `showACUITimePicker`, `ACUIToastController`, `ACUITableUtils`, `ACUITableColumnBuilder`, `ACUILayouts`, `ACUIValidators`, `ACUIResponsive`.
 
 ## AI agents and one-command setup
 
