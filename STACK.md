@@ -9,7 +9,7 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 | Flutter (entorno actual) | 3.50.3 stable (revisión `493b58a7f9`, 2026-12-10) |
 | Dart SDK (entorno actual) | 3.14.3 stable |
 | `environment` del paquete | `sdk: ^3.10.0`, `flutter: >=3.0.0` |
-| Package raíz | `animal_crossing_ui` `0.8.1` |
+| Package raíz | `animal_crossing_ui` `0.8.2` |
 | Web showcase | `website/` (HTML/CSS/JS estático + demo/storybook Flutter con `/demo/` y `/storybook/`; deploy Cloudflare Worker `animal-crossing-ui`) |
 | Screenshots pub.dev | `screenshots/` (4 capturas reales declaradas en `pubspec.yaml`) |
 | Demo (`example/`) | `animal_crossing_ui_example` `1.0.0`, path dependency `../` |

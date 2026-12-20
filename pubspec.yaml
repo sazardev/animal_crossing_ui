@@ -1,6 +1,6 @@
 name: animal_crossing_ui
-description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ Material-free widgets, 15 light/dark palettes, custom-painted island components and a 58-story Widgetbook."
-version: 0.8.1
+description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ Material-free widgets, 15 light/dark palettes, custom-painted island components and a 146-story Widgetbook."
+version: 0.8.2
 homepage: https://animal-crossing-ui.sazardev.stream
 repository: https://github.com/sazardev/animal_crossing_ui
 issue_tracker: https://github.com/sazardev/animal_crossing_ui/issues
@@ -18,7 +18,7 @@ screenshots:
     path: screenshots/theme-gallery.png
   - description: "Material-free inputs, toggles and sliders with tactile motion."
     path: screenshots/forms.png
-  - description: "Widgetbook catalog with 58 components and 76 use cases."
+  - description: "Widgetbook catalog with 74 components and 146 use cases."
     path: screenshots/widgetbook.png
 
 environment:

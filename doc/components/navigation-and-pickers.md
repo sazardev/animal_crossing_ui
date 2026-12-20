@@ -131,7 +131,7 @@ ACUIDrawer(
   ],
   footer: const Padding(
     padding: EdgeInsets.all(16),
-    child: Text('Version 0.8.1'),
+    child: Text('Version 0.8.2'),
   ),
   elevation: 12,
 )
@@ -169,7 +169,7 @@ ACUINavigationDrawer(
   ),
   footer: const Padding(
     padding: EdgeInsets.all(16),
-    child: Text('v0.8.1'),
+    child: Text('v0.8.2'),
   ),
   children: [
     ACUINavigationDrawerItem(label: 'Home', selected: true, onTap: () {}),

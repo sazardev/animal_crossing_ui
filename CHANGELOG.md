@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.2] - 2026-12-20
+
+### Added
+- Expanded the Widgetbook catalog from 58 components / 76 stories to **74 components / 146 use cases**, covering every documented component plus `ACUIApp`, `ACUIThemePresets` and a new **Foundations & Primitives** category.
+- Added dedicated stories for `ACUIRadioListTile`, `ACUIListViewBuilder`, `ACUIGridViewBuilder`, `ACUISkeletonText`, `ACUITabView`, `ACUIVerticalDivider`, `ACUIDrawerHeader`, `ACUINavigationDrawerItem`, `ACUIHoverBuilder`, `ACUIIcon`, `ACUIBlobClipper`, `ACUIModalSurface`, `ACUIModalButton` and `ACUIDialogCloseButton`.
+- Theme add-on now exposes all 15 ACUI presets in light and dark variants (30 themes), plus palette/theme playgrounds showing every `ACUIIslandColor` and semantic token.
+- Story coverage for all 10 `ACUIScaffold` layouts, modal launchers (`showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, etc.), all loading styles, achievement tiers, seasons, fruit types, progress edge cases, data-table states and shared primitive interactions.
+- Storybook interaction tests for alert/dialog modals, drawer overlay, toast controller and all scaffold layouts, plus a catalog test asserting all 74 component names are registered.
+
+### Changed
+- Reworked and split storybook story files into focused modules (<800 lines each) with consistent Playground/States/Gallery conventions, responsive previews and callback readouts.
+- Updated README, component catalog, architecture, storybook docs and website copy counts to 72 documented components / 146 stories.
+- Bumped version references to `0.8.2`.
+
+### Fixed
+- `ACUIScaffold(type: ACUIScaffoldType.withDrawer)` now scrolls tall content on short/mobile viewports instead of overflowing, with a regression test in `test/refactored_components_test.dart`.
+
 ## [0.8.1] - 2026-12-19
 
 ### Fixed
