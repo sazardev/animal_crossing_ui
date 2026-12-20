@@ -25,12 +25,13 @@ git clone https://github.com/sazardev/animal_crossing_ui.git
 cd animal_crossing_ui
 flutter pub get
 (cd example && flutter pub get)
+(cd storybook && flutter pub get)
 
 # Install versioned git hooks (pre-commit / pre-push)
 bash tool/install-hooks.sh
 
 # Run the checks (same ones CI/hooks run)
-dart format --output=none --set-exit-if-changed lib test example/lib
+dart format --output=none --set-exit-if-changed lib test example/lib storybook/lib storybook/test
 flutter analyze
 bash tool/check.sh
 
@@ -38,9 +39,14 @@ bash tool/check.sh
 cd example
 flutter pub get
 flutter run
+
+# Run the Widgetbook storybook
+cd ../storybook
+flutter pub get
+flutter run -d chrome
 ```
 
-The example app includes Linux and web platform folders out of the box.
+The example app and the Widgetbook catalog include Linux and web platform folders out of the box.
 
 ## Project Structure
 
@@ -53,6 +59,7 @@ lib/
     widgets/<component>/           # One folder per component
     utils/                         # Responsive, layouts, validators, transitions
 example/                           # Interactive showcase app
+storybook/                         # Widgetbook catalog (stories, addons and knobs)
 test/                              # Widget and unit tests
 assets/                            # README banner and repository assets
 PHILOSOPHY.md                      # Design language guide
@@ -70,7 +77,8 @@ Animal Crossing UI is a standalone design language, not a Material or Cupertino 
 - **Rounded and warm** — generous radii, friendly colors, comfortable paddings.
 - **Support light and dark** — every color decision should work in both brightnesses.
 - **Accessible** — visible focus rings, readable contrast, meaningful semantics, and keyboard support.
-- **Keep dependencies minimal** — discuss new runtime dependencies in an issue first.
+- **Keep dependencies minimal** — discuss new runtime dependencies in an issue first. Widgetbook is a
+  development tool isolated in `storybook/`; `lib/` stays Material/Cupertino-free.
 
 See [PHILOSOPHY.md](PHILOSOPHY.md) for the full reference.
 
@@ -82,6 +90,8 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full reference.
 4. Document the public API with dartdoc comments and at least one usage example.
 5. Add widget tests under `test/` covering the main states and interactions.
 6. Demo it in the example app under `example/lib/pages/`.
+7. Add or update its Widgetbook story under `storybook/lib/src/stories/` (playground, states or
+   gallery) and register the component in `storybook/lib/src/storybook_directories.dart`.
 
 ## Coding Standards
 

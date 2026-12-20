@@ -1,0 +1,23 @@
+name: acui_storybook
+description: "Widgetbook catalog for the Animal Crossing UI Flutter package."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  animal_crossing_ui:
+    path: ../
+  flutter:
+    sdk: flutter
+  widgetbook: ^3.25.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^10.0.0
+
+flutter:
+  uses-material-design: true

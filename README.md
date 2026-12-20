@@ -51,7 +51,7 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.6.0
+  animal_crossing_ui: ^0.7.0
 ```
 
 Then run:
@@ -177,6 +177,25 @@ data tables, forms, dialogs, transitions, and utilities:
 cd example
 flutter run
 ```
+
+## Storybook
+
+A dedicated [Widgetbook](https://widgetbook.io) catalog lives in `storybook/` for browsing and
+testing components in isolation. Stories include live knobs, viewport presets, ACUI theme switching,
+text scaling, zoom and the widget inspector:
+
+```bash
+cd storybook
+flutter pub get
+flutter run -d chrome   # or: flutter run -d linux
+```
+
+The catalog is grouped into **Actions & Inputs**, **Display**, **Feedback & Overlays**,
+**Navigation & Pickers** and **Game · Island**. Build a static web version with
+`flutter build web --release`.
+
+> The Widgetbook workbench is a development tool isolated in `storybook/`; the published package
+> in `lib/` remains Material/Cupertino-free.
 
 ## Roadmap — The Road Ahead
 

@@ -38,15 +38,17 @@ Este archivo define cómo trabajar en **Animal Crossing UI** (`animal_crossing_u
 
 | Objetivo | Comando |
 | --- | --- |
-| Dependencias (raíz y example) | `flutter pub get` y `(cd example && flutter pub get)` |
-| Formatear | `bash tool/format.sh` (o `dart format lib test example/lib`) |
+| Dependencias (raíz, example y storybook) | `flutter pub get` y `(cd example && flutter pub get)` y `(cd storybook && flutter pub get)` |
+| Formatear | `bash tool/format.sh` (o `dart format lib test example/lib storybook/lib storybook/test`) |
 | Verificar formato | `bash tool/format.sh --check` |
-| Analizar | `flutter analyze --no-pub` y `(cd example && flutter analyze --no-pub)` |
-| Tests | `flutter test --no-pub` |
+| Analizar | `flutter analyze --no-pub`, `(cd example && flutter analyze --no-pub)` y `(cd storybook && flutter analyze --no-pub)` |
+| Tests | `flutter test --no-pub` y `(cd storybook && flutter test --no-pub)` |
 | Gate completo | `bash tool/check.sh` |
 | Instalar hooks | `bash tool/install-hooks.sh` |
 | Demo Linux / web | `cd example && flutter run -d linux` / `flutter run -d chrome` |
+| Storybook Linux / web | `cd storybook && flutter run -d linux` / `flutter run -d chrome` |
 | Builds demo | `cd example && flutter build web --release` / `flutter build linux --debug` |
+| Build storybook web | `cd storybook && flutter build web --release` |
 | Auditoría visual manual | `flutter test test/_visual_audit_test.dart` (requiere goldens en `/tmp/opencode/shots`; fuera del gate estándar) |
 
 ## 4. Estándares de código
@@ -117,6 +119,7 @@ Este archivo define cómo trabajar en **Animal Crossing UI** (`animal_crossing_u
 ## 8. Tests y verificación
 
 - Todo bug fix o comportamiento nuevo debe tener test en `test/<dominio>_test.dart` usando `test/helpers/test_helpers.dart`.
+- Cada componente nuevo o cambio de API debe reflejarse en el catálogo Widgetbook (`storybook/lib/src/stories/` + `storybook_directories.dart`); sus tests viven en `storybook/test/` y los ejecuta también `tool/check.sh`.
 - Tests de widgets: interacción (tap/change/focus), estados (disabled/loading/error), tema claro/oscuro y tamaños representativos.
 - Añadir tests de regresión de layout/overflow para filas/grids nuevos cuando aplique.
 - `test/_visual_audit_test.dart` es una auditoría visual manual con goldens fuera del repo (`/tmp/opencode/shots`); no forma parte de `tool/check.sh` porque depende de artefactos externos. Si se toca diseño, ejecutarla localmente y actualizar/revisar goldens cuando corresponda.

@@ -31,6 +31,8 @@ for file in "${FILES[@]}"; do
     lib/*) budget=500 ;;
     example/lib/*) budget=800 ;;
     test/*|example/test/*) budget=1200 ;;
+    storybook/lib/*) budget=800 ;;
+    storybook/test/*) budget=1200 ;;
     *) continue ;;
   esac
 

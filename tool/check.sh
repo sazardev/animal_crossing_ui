@@ -15,6 +15,9 @@ flutter analyze --no-pub
 step "Analyze example"
 (cd example && flutter analyze --no-pub)
 
+step "Analyze storybook"
+(cd storybook && flutter analyze --no-pub)
+
 step "Run widget and unit tests"
 mapfile -t TEST_FILES < <(find test -maxdepth 1 -name '*_test.dart' ! -name '_visual_audit_test.dart' | sort)
 if ((${#TEST_FILES[@]} > 0)); then
@@ -22,6 +25,9 @@ if ((${#TEST_FILES[@]} > 0)); then
 else
   echo "No test files found."
 fi
+
+step "Run storybook tests"
+(cd storybook && flutter test --no-pub)
 
 step "Security scan"
 tool/security_scan.sh

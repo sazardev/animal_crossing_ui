@@ -60,6 +60,30 @@ lib/
    `drawer/acui_drawer.dart`, `menu/acui_menu.dart`, `toast/acui_toast.dart`)
    siguen existiendo como barrels que re-exportan los módulos nuevos.
 
+## Storybook (desarrollo)
+
+El catálogo visual vive en una app Flutter separada en `storybook/` y usa
+[Widgetbook](https://widgetbook.io) `3.25.0` (dev tooling, no runtime del paquete):
+
+```
+storybook/
+├── lib/
+│   ├── main.dart                     # runApp(StorybookApp)
+│   └── src/
+│       ├── storybook_app.dart        # Widgetbook + header + directorios
+│       ├── storybook_addons.dart     # Viewport, Theme ACUI, TextScale, Zoom, Inspector
+│       ├── storybook_canvas.dart     # StoryCanvas, StorySection, StoryWrap, StoryCaption
+│       ├── storybook_directories.dart# Árbol de navegación por categorías
+│       └── stories/<dominio>/        # Casos de uso por componente
+└── test/storybook_app_test.dart      # Smoke + render de todas las stories (desktop/móvil)
+```
+
+- Los previews usan `ACUIApp` como `appBuilder` y `ThemeAddon<ACUIThemeData>` con presets ACUI;
+  no se importa Material en las stories (solo el workbench interno de Widgetbook lo usa).
+- Cada componente registra `WidgetbookComponent` con casos de uso `Playground`, `States` o
+  `Gallery`; los knobs se leen con `context.knobs` dentro del builder del use case.
+- El gate `tool/check.sh` ejecuta `flutter analyze` y `flutter test` también en `storybook/`.
+
 ## Añadir un componente
 
 1. Crear `widgets/<nombre>/acui_<nombre>.dart` con el widget público.
@@ -68,3 +92,5 @@ lib/
 4. Añadir un test en `test/<dominio>_test.dart` (los helpers viven en
    `test/helpers/test_helpers.dart`).
 5. Exportarlo en el grupo correspondiente de `animal_crossing_ui.dart`.
+6. Añadir su story en `storybook/lib/src/stories/` y registrarla en
+   `storybook_directories.dart`.

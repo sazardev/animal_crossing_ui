@@ -174,6 +174,27 @@ void main() {
       expect(find.text('6-7 of 7'), findsOneWidget);
     });
 
+    testWidgets('data table pagination wraps on narrow widths', (tester) async {
+      await tester.pumpWidget(
+        wrapApp(
+          ACUIDataTable<String>(
+            rows: const ['A1', 'A2', 'A3', 'A4', 'A5', 'A6'],
+            columns: const [ACUITableColumn(key: 'name', label: 'Name')],
+            rowBuilder: (row, column) => row,
+            pageSize: 5,
+          ),
+          size: const Size(320, 700),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('1-5 of 6'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('acui-pagination-next')),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('table renders headers and handles row tap', (tester) async {
       String? tapped;
       await tester.pumpWidget(

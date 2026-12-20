@@ -9,9 +9,10 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 | Flutter (entorno actual) | 3.50.3 stable (revisión `493b58a7f9`, 2026-12-10) |
 | Dart SDK (entorno actual) | 3.14.3 stable |
 | `environment` del paquete | `sdk: ^3.10.0`, `flutter: >=3.0.0` |
-| Package raíz | `animal_crossing_ui` `0.6.0` |
+| Package raíz | `animal_crossing_ui` `0.7.0` |
 | Demo (`example/`) | `animal_crossing_ui_example` `1.0.0`, path dependency `../` |
-| Plataformas demo | Linux y web (scaffolding en `example/linux`, `example/web`) |
+| Storybook (`storybook/`) | `acui_storybook` `0.1.0+1`, path dependency `../`, Widgetbook `3.25.0` |
+| Plataformas demo / storybook | Linux y web (scaffolding en `example/` y `storybook/`) |
 
 ### Dependencias
 
@@ -26,6 +27,12 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 - Runtime: `animal_crossing_ui` (path `../`), `flutter` (SDK), `google_fonts: ^6.1.0`.
 - Dev: `flutter_lints: ^5.0.0`, `very_good_analysis: ^10.0.0`.
 - `uses-material-design: false`.
+
+**Storybook (`storybook/pubspec.yaml`)**
+
+- Runtime: `animal_crossing_ui` (path `../`), `flutter` (SDK), `widgetbook: ^3.25.0` (catálogo/Workbench de desarrollo; requiere Flutter `>=3.44.0`).
+- Dev: `flutter_test` (SDK), `very_good_analysis: ^10.0.0`.
+- `uses-material-design: true` solo para el workbench de Widgetbook; los casos de uso se renderizan con `ACUIApp`, `ACUITheme` y widgets ACUI.
 
 **Política de dependencias**
 
@@ -59,7 +66,7 @@ Incluye `package:very_good_analysis/analysis_options.yaml` y añade:
 
 ### Formatter
 
-- `dart format` sobre `lib/`, `test/`, `example/lib/` (y `example/test/` si existe).
+- `dart format` sobre `lib/`, `test/`, `example/lib/` (y `example/test/` si existe), `storybook/lib/` y `storybook/test/` si existen.
 - Ancho de línea 80 por defecto. El hook falla si hay archivos staged sin formatear.
 - Script: `bash tool/format.sh` para formatear; `bash tool/format.sh --check` para verificar.
 
@@ -81,10 +88,10 @@ En un clon nuevo hay que ejecutarlo una vez. Verificar con `git config --get cor
 
 | Script / hook | Qué hace |
 | --- | --- |
-| `tool/format.sh [--check]` | Formatea o verifica `lib`, `test`, `example/lib`, `example/test`. |
+| `tool/format.sh [--check]` | Formatea o verifica `lib`, `test`, `example/lib`, `example/test`, `storybook/lib` y `storybook/test`. |
 | `tool/security_scan.sh [--staged]` | Bloquea archivos sensibles (`.env*`, `.secrets/`, `*.pem`, `*.key`, `id_rsa`, etc.) y patrones de secretos (llaves privadas, AWS, GitHub, Slack, OpenAI, Google API, Stripe, asignaciones genéricas). |
-| `tool/file_budget.sh [--staged]` | Valida presupuestos de líneas: `lib/**` ≤ 500, `example/lib/**` ≤ 800, `test/**` ≤ 1200. `tool/file_budget_allowlist.txt` contiene deuda legacy (demo pages largas) y no debe crecer sin plan. |
-| `tool/check.sh` | Gate completo: formato, analyze raíz, analyze example, tests (excluye `_visual_audit_test.dart`), security scan, file budgets. |
+| `tool/file_budget.sh [--staged]` | Valida presupuestos de líneas: `lib/**` ≤ 500, `example/lib/**` y `storybook/lib/**` ≤ 800, `test/**`, `example/test/**` y `storybook/test/**` ≤ 1200. `tool/file_budget_allowlist.txt` contiene deuda legacy (demo pages largas) y no debe crecer sin plan. |
+| `tool/check.sh` | Gate completo: formato, analyze raíz/example/storybook, tests raíz y storybook (excluye `_visual_audit_test.dart`), security scan, file budgets. |
 | `tool/install-hooks.sh` | Configura `core.hooksPath` y permisos de ejecución. |
 | `.githooks/pre-commit` | Sobre archivos staged: security scan, `dart format --set-exit-if-changed` de Dart staged, file budgets y `flutter analyze --no-pub`. |
 | `.githooks/pre-push` | Ejecuta `tool/check.sh` completo. |
@@ -101,12 +108,15 @@ En un clon nuevo hay que ejecutarlo una vez. Verificar con `git config --get cor
 # Desde la raíz
 flutter pub get
 (cd example && flutter pub get)
+(cd storybook && flutter pub get)
 
 # Calidad
 bash tool/format.sh
 flutter analyze --no-pub
 (cd example && flutter analyze --no-pub)
+(cd storybook && flutter analyze --no-pub)
 flutter test --no-pub
+(cd storybook && flutter test --no-pub)
 bash tool/check.sh
 
 # Demo
@@ -115,12 +125,18 @@ flutter run -d linux
 flutter run -d chrome
 flutter build web --release
 flutter build linux --debug
+
+# Storybook (Widgetbook)
+cd storybook
+flutter run -d chrome
+flutter run -d linux
+flutter build web --release
 ```
 
 Gate rápido antes de terminar una edición:
 
 ```bash
-dart format lib test example/lib && flutter analyze --no-pub
+dart format lib test example/lib storybook/lib storybook/test && flutter analyze --no-pub
 ```
 
 Gate completo (pre-push):
@@ -142,6 +158,11 @@ lib/
 example/                           # Demo app (Linux + web)
   lib/pages/                       # Páginas de demostración
   lib/widgets/demo_layout.dart     # Helpers de layout de la demo (DemoScroll, ResponsiveGrid)
+storybook/                         # Catálogo Widgetbook (app separada, Linux + web)
+  lib/main.dart                    # Entrypoint del catálogo
+  lib/src/storybook_*.dart         # App, addons, directorios y canvas de stories
+  lib/src/stories/                 # Casos de uso agrupados por dominio
+  test/                            # Smoke test y render de todas las stories
 test/                              # Tests de widgets/unidades y auditoría visual manual
 tool/                              # Scripts de calidad, formato, seguridad, hooks
 .githooks/                         # pre-commit y pre-push versionados
@@ -150,13 +171,14 @@ docs/                              # AGENTS.md, DESIGN.md, STACK.md, ARCHITECTUR
 
 ## 6. CI
 
-`.github/workflows/ci.yml` ejecuta en Ubuntu con Flutter stable: `flutter pub get`, `dart format --output=none --set-exit-if-changed lib test example/lib`, `flutter analyze`, `flutter test --coverage` y publica cobertura. Permisos `contents: read` y concurrencia cancelable.
+`.github/workflows/ci.yml` ejecuta en Ubuntu con Flutter stable: `flutter pub get` en raíz, `example/` y `storybook/`, formato sobre `lib`, `test`, `example/lib`, `storybook/lib` y `storybook/test`, `flutter analyze` de raíz/example/storybook, `flutter test --coverage` de la librería y `flutter test` del storybook, y publica cobertura. Permisos `contents: read` y concurrencia cancelable.
 
 Recomendación: mantener CI alineado con `bash tool/check.sh` (mismos comandos, más `security_scan` y `file_budget` si se desea bloquear secretos/tamaños en PR).
 
 ## 7. Troubleshooting
 
-- **`flutter analyze` falla con `uri_does_not_exist` o paquetes faltantes:** ejecutar `flutter pub get` en raíz y `(cd example && flutter pub get)`.
+- **`flutter analyze` falla con `uri_does_not_exist` o paquetes faltantes:** ejecutar `flutter pub get` en raíz, `(cd example && flutter pub get)` y `(cd storybook && flutter pub get)`.
+- **El storybook no arranca o falla el analyze:** confirmar Flutter `>=3.44.0` (requisito de Widgetbook `3.25.0`) y ejecutar `(cd storybook && flutter pub get)`.
 - **El hook no corre:** verificar `git config --get core.hooksPath`; reinstalar con `bash tool/install-hooks.sh`.
 - **`dart format --set-exit-if-changed` falla en staged:** ejecutar `bash tool/format.sh`, revisar `git diff` y re-stagear.
 - **`file_budget.sh` falla:** dividir el archivo en `parts/` o widgets colaboradores; no agregar allowlist sin plan.

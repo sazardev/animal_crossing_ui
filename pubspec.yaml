@@ -1,6 +1,6 @@
 name: animal_crossing_ui
 description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ widgets, 15 built-in palettes with light/dark modes, Nunito typography, and no Material/Cupertino."
-version: 0.6.0
+version: 0.7.0
 homepage: https://github.com/sazardev/animal_crossing_ui
 repository: https://github.com/sazardev/animal_crossing_ui
 issue_tracker: https://github.com/sazardev/animal_crossing_ui/issues

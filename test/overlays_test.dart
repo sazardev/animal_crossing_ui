@@ -107,6 +107,30 @@ void main() {
       await tester.pumpAndSettle();
       expect(result, isFalse);
     });
+
+    testWidgets('dialog actions wrap on narrow widths', (tester) async {
+      await tester.pumpWidget(
+        wrapApp(
+          ACUIDialog(
+            title: const Text('Island invitation'),
+            content: const Text('Come over for tea?'),
+            actions: [
+              ACUIModalButton(label: 'Decline', onPressed: () {}),
+              ACUIModalButton(
+                label: 'Visit',
+                primary: true,
+                onPressed: () {},
+              ),
+            ],
+          ),
+          size: const Size(320, 600),
+        ),
+      );
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Decline'), findsOneWidget);
+      expect(find.text('Visit'), findsOneWidget);
+    });
   });
 
   group('Additional interactions', () {

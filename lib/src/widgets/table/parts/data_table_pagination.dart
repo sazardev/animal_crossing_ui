@@ -35,38 +35,51 @@ class _DataTablePagination extends StatelessWidget {
     );
     return Padding(
       padding: padding,
-      child: Row(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: ACUISpacing.md,
+        runSpacing: ACUISpacing.sm,
         children: [
-          Text('Rows per page:', style: secondaryStyle),
-          const SizedBox(width: ACUISpacing.sm),
-          _PageSizeMenuButton(
-            theme: theme,
-            pageSize: pageSize,
-            options: pageSizeOptions,
-            onChanged: onPageSizeChanged,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Rows per page:', style: secondaryStyle),
+              const SizedBox(width: ACUISpacing.sm),
+              _PageSizeMenuButton(
+                theme: theme,
+                pageSize: pageSize,
+                options: pageSizeOptions,
+                onChanged: onPageSizeChanged,
+              ),
+            ],
           ),
-          const Spacer(),
-          Text(
-            '$startRow-$endRow of $totalRows',
-            style: secondaryStyle,
-          ),
-          const SizedBox(width: ACUISpacing.md),
-          _PageButton(
-            key: const ValueKey('acui-pagination-prev'),
-            icon: ACUISvgIcons.arrowLeft,
-            semanticLabel: 'Previous page',
-            enabled: currentPage > 0,
-            onTap: () => onPageChanged(currentPage - 1),
-            theme: theme,
-          ),
-          const SizedBox(width: ACUISpacing.xs),
-          _PageButton(
-            key: const ValueKey('acui-pagination-next'),
-            icon: ACUISvgIcons.arrowRight,
-            semanticLabel: 'Next page',
-            enabled: currentPage < totalPages - 1,
-            onTap: () => onPageChanged(currentPage + 1),
-            theme: theme,
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '$startRow-$endRow of $totalRows',
+                style: secondaryStyle,
+              ),
+              const SizedBox(width: ACUISpacing.md),
+              _PageButton(
+                key: const ValueKey('acui-pagination-prev'),
+                icon: ACUISvgIcons.arrowLeft,
+                semanticLabel: 'Previous page',
+                enabled: currentPage > 0,
+                onTap: () => onPageChanged(currentPage - 1),
+                theme: theme,
+              ),
+              const SizedBox(width: ACUISpacing.xs),
+              _PageButton(
+                key: const ValueKey('acui-pagination-next'),
+                icon: ACUISvgIcons.arrowRight,
+                semanticLabel: 'Next page',
+                enabled: currentPage < totalPages - 1,
+                onTap: () => onPageChanged(currentPage + 1),
+                theme: theme,
+              ),
+            ],
           ),
         ],
       ),

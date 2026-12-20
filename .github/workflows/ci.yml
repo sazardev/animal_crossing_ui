@@ -30,10 +30,26 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test example/lib
+      - name: Install example dependencies
+        working-directory: example
+        run: flutter pub get
 
-      - name: Analyze
+      - name: Install storybook dependencies
+        working-directory: storybook
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test example/lib storybook/lib storybook/test
+
+      - name: Analyze package
+        run: flutter analyze
+
+      - name: Analyze example
+        working-directory: example
+        run: flutter analyze
+
+      - name: Analyze storybook
+        working-directory: storybook
         run: flutter analyze
 
   test:
@@ -52,8 +68,16 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Install storybook dependencies
+        working-directory: storybook
+        run: flutter pub get
+
       - name: Run tests
         run: flutter test --coverage
+
+      - name: Run storybook tests
+        working-directory: storybook
+        run: flutter test
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v4

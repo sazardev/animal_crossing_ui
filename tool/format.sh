@@ -8,6 +8,12 @@ TARGETS=(lib test example/lib)
 if [[ -d example/test ]]; then
   TARGETS+=(example/test)
 fi
+if [[ -d storybook/lib ]]; then
+  TARGETS+=(storybook/lib)
+fi
+if [[ -d storybook/test ]]; then
+  TARGETS+=(storybook/test)
+fi
 
 if [[ "${1:-}" == "--check" ]]; then
   dart format --output=none --set-exit-if-changed "${TARGETS[@]}"

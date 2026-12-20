@@ -52,7 +52,7 @@ body:
     attributes:
       label: Package version
       description: Which version of animal_crossing_ui are you using?
-      placeholder: "0.6.0"
+      placeholder: "0.7.0"
     validations:
       required: true
   - type: input

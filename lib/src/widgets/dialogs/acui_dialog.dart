@@ -145,13 +145,14 @@ class ACUIDialog extends StatelessWidget {
   Widget _buildFooter() {
     return Padding(
       padding: EdgeInsets.only(top: content == null ? 20 : 0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
+      child: Wrap(
+        alignment: WrapAlignment.end,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 12,
         children: [
-          for (var i = 0; i < actions.length; i++) ...[
-            if (i > 0) const SizedBox(width: 12),
-            actions[i],
-          ],
+          for (final action in actions)
+            Row(mainAxisSize: MainAxisSize.min, children: [action]),
         ],
       ),
     );

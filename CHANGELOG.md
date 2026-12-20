@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-19
+
+### Added
+- Widgetbook `3.25.0` storybook app in `storybook/` with 58 components and 76 use cases across Actions & Inputs, Display, Feedback & Overlays, Navigation & Pickers, and Game · Island.
+- Storybook addons: ACUI theme presets, viewport presets, text scaling, zoom, and widget inspector, plus live knobs in playground, states, and gallery stories.
+- Storybook test coverage for desktop (`1440×900`) and mobile (`390×844`) viewports, custom home page, Linux/web scaffolding, and release web build support.
+- Tooling and CI integration for the storybook: formatting, analyzer, tests, file budgets, and dependency setup.
+
+### Changed
+- Updated contributor, architecture, stack, and README documentation with storybook setup, commands, structure, and release workflow details.
+
+### Fixed
+- `ACUIDialog` actions now wrap onto multiple lines on narrow screens without stretching their buttons.
+- `ACUIDataTable` pagination now wraps into two groups on narrow widths instead of overflowing.
+
 ## [0.6.0] - 2026-12-19
 
 ### Added
