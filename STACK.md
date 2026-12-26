@@ -21,7 +21,7 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 **Raíz (`pubspec.yaml`)**
 
 - Runtime: `flutter` (SDK), `flutter_svg: ^2.0.10`.
-- Dev: `flutter_test` (SDK), `flutter_lints: ^6.0.0`, `very_good_analysis: ^10.0.0`.
+- Dev: `flutter_test` (SDK), `flutter_lints: ^6.0.0`, `very_good_analysis: ">=10.0.0 <12.0.0"`.
 - Assets: fuentes Nunito en `lib/src/assets/fonts/`, iconos SVG en `lib/src/assets/icons/`.
 
 **Paquete compañero de sonido (`packages/animal_crossing_ui_sounds/pubspec.yaml`)**
@@ -34,8 +34,8 @@ Documento operativo para agentes y contribuyentes: qué hay instalado, cómo se 
 **Demo (`example/pubspec.yaml`)**
 
 - Runtime: `animal_crossing_ui` (path `../`), `animal_crossing_ui_sounds` (path
-  `../packages/animal_crossing_ui_sounds`), `flutter` (SDK), `google_fonts: ^6.1.0`.
-- Dev: `flutter_lints: ^5.0.0`, `very_good_analysis: ^10.0.0`.
+  `../packages/animal_crossing_ui_sounds`), `flutter` (SDK), `google_fonts: ^9.0.0`.
+- Dev: `flutter_lints: ^6.0.0`, `very_good_analysis: ^11.1.0`.
 - `uses-material-design: false`.
 
 **Storybook (`storybook/pubspec.yaml`)**
