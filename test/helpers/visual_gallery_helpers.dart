@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -25,7 +26,7 @@ Future<void> loadAuditFonts() async {
     'Nunito-Black.ttf',
   ]) {
     final bytes = await File('lib/src/assets/fonts/$name').readAsBytes();
-    loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+    loader.addFont(SynchronousFuture<ByteData>(ByteData.view(bytes.buffer)));
   }
   await loader.load();
 }

@@ -38,8 +38,12 @@ jobs:
         working-directory: storybook
         run: flutter pub get
 
+      - name: Install sound package dependencies
+        working-directory: packages/animal_crossing_ui_sounds
+        run: flutter pub get
+
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test example/lib storybook/lib storybook/test
+        run: bash tool/format.sh --check
 
       - name: Analyze package
         run: flutter analyze
@@ -50,6 +54,10 @@ jobs:
 
       - name: Analyze storybook
         working-directory: storybook
+        run: flutter analyze
+
+      - name: Analyze sound package
+        working-directory: packages/animal_crossing_ui_sounds
         run: flutter analyze
 
   test:
@@ -72,11 +80,19 @@ jobs:
         working-directory: storybook
         run: flutter pub get
 
+      - name: Install sound package dependencies
+        working-directory: packages/animal_crossing_ui_sounds
+        run: flutter pub get
+
       - name: Run tests
         run: flutter test --coverage
 
       - name: Run storybook tests
         working-directory: storybook
+        run: flutter test
+
+      - name: Run sound package tests
+        working-directory: packages/animal_crossing_ui_sounds
         run: flutter test
 
       - name: Upload coverage report

@@ -11,7 +11,6 @@ import 'acui_sound.dart';
 /// reports them through `FlutterError.reportError`, so implementations should
 /// simply return a future that completes when playback is dispatched (or
 /// immediately for fire-and-forget players).
-// ignore: one_member_abstracts - a named interface keeps the public player API explicit.
 abstract interface class ACUISoundPlayer {
   /// Plays [sound].
   Future<void> play(ACUISound sound);
