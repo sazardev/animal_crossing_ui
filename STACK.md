@@ -63,6 +63,7 @@ Incluye `package:very_good_analysis/analysis_options.yaml` y añade:
 - **Reglas desactivadas y motivo** (convenciones del repo / ruido histórico; no son fallos de seguridad):
   - `public_member_api_docs`: docs públicas se revisan en PR; activarlo cuando toda la API esté documentada.
   - `lines_longer_than_80_chars`: el formatter ya fija 80 columnas; se permiten strings/docs largos.
+  - `one_member_abstracts`: `ACUISoundPlayer` es una interfaz pública de un solo método; `very_good_analysis` 11 eliminó la regla y desactivarla mantiene 10.x y 11.x consistentes.
   - `always_use_package_imports`: el repo usa imports relativos internos.
   - `prefer_int_literals`: Flutter usa `double` en métricas (`16.0`, etc.).
   - `directives_ordering`, `cascade_invocations`, `omit_local_variable_types`, `comment_references`, `avoid_redundant_argument_values`, `sort_constructors_first`, `sort_child_properties_last`: estilo heredado; no bloquean el gate.
@@ -77,7 +78,7 @@ Incluye `package:very_good_analysis/analysis_options.yaml` y añade:
 ### Formatter
 
 - `dart format` sobre `lib/`, `test/`, `example/lib/` (y `example/test/` si existe), `storybook/lib/` y `storybook/test/` si existen.
-- Ancho de línea 80 por defecto. El hook falla si hay archivos staged sin formatear.
+- Ancho de línea 80 por defecto y comas finales explícitas (`formatter.trailing_commas: preserve` en `analysis_options.yaml`), para que el formato no cambie entre `very_good_analysis` 10.x y 11.x. El hook falla si hay archivos staged sin formatear.
 - Script: `bash tool/format.sh` para formatear; `bash tool/format.sh --check` para verificar.
 
 ### Linter
@@ -188,7 +189,7 @@ screenshots/                       # Capturas reales usadas en pub.dev y README
 
 ## 6. CI
 
-`.github/workflows/ci.yml` ejecuta en Ubuntu con Flutter stable: `flutter pub get` en raíz, `example/` y `storybook/`, formato sobre `lib`, `test`, `example/lib`, `storybook/lib` y `storybook/test`, `flutter analyze` de raíz/example/storybook, `flutter test --coverage` de la librería y `flutter test` del storybook, y publica cobertura. Permisos `contents: read` y concurrencia cancelable.
+`.github/workflows/ci.yml` ejecuta en Ubuntu con Flutter stable: `flutter pub get` en raíz, `example/`, `storybook/` y `packages/animal_crossing_ui_sounds/`, formato con `bash tool/format.sh --check`, `flutter analyze` de raíz/example/storybook/paquete de sonido, `flutter test --coverage` de la librería, `flutter test` del storybook y del paquete de sonido, y publica cobertura. Permisos `contents: read` y concurrencia cancelable.
 
 Recomendación: mantener CI alineado con `bash tool/check.sh` (mismos comandos, más `security_scan` y `file_budget` si se desea bloquear secretos/tamaños en PR).
 
