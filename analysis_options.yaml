@@ -26,6 +26,9 @@ linter:
     # for string literals and documentation; avoid noisy failures.
     lines_longer_than_80_chars: false
     # Repository style conventions (kept off to avoid noisy churn).
+    # ACUISoundPlayer is intentionally a single-method public interface.
+    # very_good_analysis 11 removed the lint; keep 10.x and 11.x consistent.
+    one_member_abstracts: false
     always_use_package_imports: false
     prefer_int_literals: false
     directives_ordering: false
@@ -41,3 +44,8 @@ linter:
     unreachable_from_main: false
     join_return_with_assignment: false
     leading_newlines_in_multiline_strings: false
+
+# Preserve explicit trailing commas so formatting stays stable whether
+# very_good_analysis resolves to 10.x (preserve) or 11.x (automate).
+formatter:
+  trailing_commas: preserve

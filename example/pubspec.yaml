@@ -9,6 +9,8 @@ environment:
 dependencies:
   animal_crossing_ui:
     path: ../
+  animal_crossing_ui_sounds:
+    path: ../packages/animal_crossing_ui_sounds
   flutter:
     sdk: flutter
   google_fonts: ^6.1.0

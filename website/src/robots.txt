@@ -1,0 +1,51 @@
+# Animal Crossing UI — robots.txt
+# Public showcase, documentation and demos. Friendly to search engines and AI assistants.
+
+User-agent: *
+Allow: /
+
+# AI assistants and crawlers — explicitly welcome.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://animal-crossing-ui.sazardev.stream/sitemap.xml
+
+# Machine-readable resources for LLMs and coding agents:
+# LLM guide: https://animal-crossing-ui.sazardev.stream/llms.txt
+# Full LLM guide: https://animal-crossing-ui.sazardev.stream/llms-full.txt
+# Agent guide: https://animal-crossing-ui.sazardev.stream/agents.md
+# Hosted skill: https://animal-crossing-ui.sazardev.stream/skills/animal-crossing-ui/SKILL.md
+# One-command setup: dart run animal_crossing_ui:setup_agent --target all

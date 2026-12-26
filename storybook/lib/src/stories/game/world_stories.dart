@@ -11,6 +11,7 @@ WidgetbookComponent buildBellCounterStories() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
+          final theme = ACUITheme.of(context);
           final amount = context.knobs.int.slider(
             label: 'Amount',
             initialValue: 14800,
@@ -26,11 +27,46 @@ WidgetbookComponent buildBellCounterStories() {
             label: 'Show icon',
             initialValue: true,
           );
+          final tinted = context.knobs.boolean(
+            label: 'Tinted surface',
+            initialValue: false,
+          );
           return StoryCanvas(
-            child: ACUIBellCounter(
-              amount: amount,
-              animated: animated,
-              showIcon: showIcon,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ACUIBellCounter(
+                  amount: amount,
+                  animated: animated,
+                  showIcon: showIcon,
+                  backgroundColor: tinted
+                      ? theme.secondaryBackgroundColor
+                      : null,
+                  color: tinted ? theme.bodyTextColor : null,
+                ),
+                const SizedBox(height: 16),
+                StoryCaption(
+                  'Animated: $animated · icon: $showIcon · '
+                  'tinted: $tinted',
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'Gallery',
+        builder: (context) {
+          return StoryCanvas(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final amount in const [0, 12, 1200, 14800, 999999]) ...[
+                  ACUIBellCounter(amount: amount, animated: false),
+                  const SizedBox(height: 12),
+                ],
+                const ACUIBellCounter(amount: 4500, showIcon: false),
+              ],
             ),
           );
         },
@@ -46,6 +82,7 @@ WidgetbookComponent buildWeatherStories() {
       WidgetbookUseCase(
         name: 'Playground',
         builder: (context) {
+          final theme = ACUITheme.of(context);
           final condition = context.knobs.object.dropdown<WeatherCondition>(
             label: 'Condition',
             options: WeatherCondition.values,
@@ -65,12 +102,19 @@ WidgetbookComponent buildWeatherStories() {
             label: 'Show details',
             initialValue: true,
           );
+          final customBackground = context.knobs.boolean(
+            label: 'Tinted background',
+            initialValue: false,
+          );
           return StoryCanvas(
             child: ACUIWeatherWidget(
               condition: condition,
               temperature: temperature,
               location: location.isEmpty ? null : location,
               showDetails: showDetails,
+              backgroundColor: customBackground
+                  ? theme.secondaryBackgroundColor
+                  : null,
             ),
           );
         },
@@ -78,11 +122,11 @@ WidgetbookComponent buildWeatherStories() {
       WidgetbookUseCase(
         name: 'Conditions',
         builder: (context) {
-          return const StoryCanvas(
-            child: StoryWrap(
+          return StoryCanvas(
+            child: Wrap(
               spacing: 16,
               runSpacing: 16,
-              children: [
+              children: const [
                 ACUIWeatherWidget(
                   condition: WeatherCondition.sunny,
                   temperature: 24,
@@ -149,6 +193,47 @@ WidgetbookComponent buildSeasonalBannerStories() {
           );
         },
       ),
+      WidgetbookUseCase(
+        name: 'Gallery',
+        builder: (context) {
+          return StoryCanvas(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: MainAxisSize.min,
+                children: const [
+                  ACUISeasonalBanner(
+                    season: Season.spring,
+                    message: 'Cherry blossoms are in full bloom.',
+                  ),
+                  SizedBox(height: 12),
+                  ACUISeasonalBanner(
+                    season: Season.summer,
+                    message: 'Fireworks every Sunday at 7 PM.',
+                  ),
+                  SizedBox(height: 12),
+                  ACUISeasonalBanner(
+                    season: Season.autumn,
+                    message: 'Leaves are falling and the air is crisp.',
+                  ),
+                  SizedBox(height: 12),
+                  ACUISeasonalBanner(
+                    season: Season.winter,
+                    message: 'Snow is falling across the island.',
+                  ),
+                  SizedBox(height: 12),
+                  ACUISeasonalBanner(
+                    season: Season.winter,
+                    message: 'Motif hidden for a quieter banner.',
+                    showIcon: false,
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     ],
   );
 }
@@ -183,50 +268,45 @@ WidgetbookComponent buildVillagerCardStories() {
             initialValue: true,
           );
           return StoryCanvas(
-            child: ACUIVillagerCard(
-              name: name.isEmpty ? 'Villager' : name,
+            child: _VillagerCardPlayground(
+              name: name,
               personality: personality,
-              species: species.isEmpty ? null : species,
-              catchphrase: catchphrase.isEmpty ? null : catchphrase,
+              species: species,
+              catchphrase: catchphrase,
               isFavorite: isFavorite,
-              onTap: () {},
             ),
           );
         },
       ),
-    ],
-  );
-}
-
-WidgetbookComponent buildFossilDisplayStories() {
-  return WidgetbookComponent(
-    name: 'ACUIFossilDisplay',
-    useCases: [
       WidgetbookUseCase(
-        name: 'Playground',
+        name: 'Gallery',
         builder: (context) {
-          final name = context.knobs.string(
-            label: 'Name',
-            initialValue: 'T-Rex Skull',
-          );
-          final donated = context.knobs.boolean(
-            label: 'Donated',
-            initialValue: true,
-          );
-          final size = context.knobs.double.slider(
-            label: 'Size',
-            initialValue: 100,
-            min: 80,
-            max: 140,
-            divisions: 6,
-            precision: 0,
-          );
           return StoryCanvas(
-            child: ACUIFossilDisplay(
-              name: name.isEmpty ? 'Fossil' : name,
-              isDonated: donated,
-              size: size,
-              onTap: () {},
+            child: Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                ACUIVillagerCard(
+                  name: 'Isabelle',
+                  personality: VillagerPersonality.normal,
+                  species: 'Dog',
+                  catchphrase: 'Oh my!',
+                  isFavorite: true,
+                  onTap: () {},
+                ),
+                ACUIVillagerCard(
+                  name: 'Raymond',
+                  personality: VillagerPersonality.smug,
+                  species: 'Cat',
+                  catchphrase: 'Crisp',
+                  onTap: () {},
+                ),
+                const ACUIVillagerCard(
+                  name: 'K.K. Slider',
+                  personality: VillagerPersonality.smug,
+                  isFavorite: false,
+                ),
+              ],
             ),
           );
         },
@@ -235,158 +315,45 @@ WidgetbookComponent buildFossilDisplayStories() {
   );
 }
 
-WidgetbookComponent buildFruitCounterStories() {
-  return WidgetbookComponent(
-    name: 'ACUIFruitCounter',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final fruitType = context.knobs.object.dropdown<FruitType>(
-            label: 'Fruit',
-            options: FruitType.values,
-            initialOption: FruitType.apple,
-          );
-          final showControls = context.knobs.boolean(
-            label: 'Show controls',
-            initialValue: true,
-          );
-          return StoryCanvas(
-            child: _FruitCounterPlayground(
-              fruitType: fruitType,
-              showControls: showControls,
-            ),
-          );
-        },
-      ),
-    ],
-  );
-}
-
-class _FruitCounterPlayground extends StatefulWidget {
-  const _FruitCounterPlayground({
-    required this.fruitType,
-    required this.showControls,
+class _VillagerCardPlayground extends StatefulWidget {
+  const _VillagerCardPlayground({
+    required this.name,
+    required this.personality,
+    required this.species,
+    required this.catchphrase,
+    required this.isFavorite,
   });
 
-  final FruitType fruitType;
-  final bool showControls;
+  final String name;
+  final VillagerPersonality personality;
+  final String species;
+  final String catchphrase;
+  final bool isFavorite;
 
   @override
-  State<_FruitCounterPlayground> createState() =>
-      _FruitCounterPlaygroundState();
+  State<_VillagerCardPlayground> createState() =>
+      _VillagerCardPlaygroundState();
 }
 
-class _FruitCounterPlaygroundState extends State<_FruitCounterPlayground> {
-  int _count = 5;
+class _VillagerCardPlaygroundState extends State<_VillagerCardPlayground> {
+  int _taps = 0;
 
   @override
   Widget build(BuildContext context) {
-    return ACUIFruitCounter(
-      fruitType: widget.fruitType,
-      count: _count,
-      showControls: widget.showControls,
-      onIncrement: () => setState(() => _count++),
-      onDecrement: _count == 0 ? null : () => setState(() => _count--),
-    );
-  }
-}
-
-WidgetbookComponent buildCatalogCardStories() {
-  return WidgetbookComponent(
-    name: 'ACUICatalogCard',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final name = context.knobs.string(
-            label: 'Name',
-            initialValue: 'Wooden Chair',
-          );
-          final category = context.knobs.string(
-            label: 'Category',
-            initialValue: 'Furniture',
-          );
-          final price = context.knobs.int.slider(
-            label: 'Price',
-            initialValue: 1200,
-            min: 0,
-            max: 99000,
-            divisions: 20,
-          );
-          final isOwned = context.knobs.boolean(
-            label: 'Owned',
-            initialValue: true,
-          );
-          return StoryCanvas(
-            child: ACUICatalogCard(
-              name: name.isEmpty ? 'Item' : name,
-              category: category.isEmpty ? null : category,
-              price: price,
-              isOwned: isOwned,
-              onTap: () {},
-            ),
-          );
-        },
-      ),
-    ],
-  );
-}
-
-WidgetbookComponent buildMessageBottleStories() {
-  return WidgetbookComponent(
-    name: 'ACUIMessageBottle',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final message = context.knobs.string(
-            label: 'Message',
-            initialValue: 'Meet me by the pier at sunset for a song.',
-            maxLines: 3,
-          );
-          final author = context.knobs.string(
-            label: 'Author',
-            initialValue: 'K.K.',
-          );
-          return StoryCanvas(
-            child: _MessageBottlePlayground(
-              key: ValueKey('$message|$author'),
-              message: message.isEmpty ? 'Hello from afar!' : message,
-              author: author.isEmpty ? null : author,
-            ),
-          );
-        },
-      ),
-    ],
-  );
-}
-
-class _MessageBottlePlayground extends StatefulWidget {
-  const _MessageBottlePlayground({
-    required this.message,
-    required this.author,
-    super.key,
-  });
-
-  final String message;
-  final String? author;
-
-  @override
-  State<_MessageBottlePlayground> createState() =>
-      _MessageBottlePlaygroundState();
-}
-
-class _MessageBottlePlaygroundState extends State<_MessageBottlePlayground> {
-  bool _opened = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return ACUIMessageBottle(
-      message: widget.message,
-      author: widget.author,
-      isOpened: _opened,
-      onOpen: () => setState(() => _opened = true),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIVillagerCard(
+          name: widget.name.isEmpty ? 'Villager' : widget.name,
+          personality: widget.personality,
+          species: widget.species.isEmpty ? null : widget.species,
+          catchphrase: widget.catchphrase.isEmpty ? null : widget.catchphrase,
+          isFavorite: widget.isFavorite,
+          onTap: () => setState(() => _taps++),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption('Villager card taps: $_taps'),
+      ],
     );
   }
 }

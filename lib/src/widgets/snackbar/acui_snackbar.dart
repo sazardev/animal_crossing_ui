@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../utils/acui_border_radius.dart';
 import '../../utils/acui_shadows.dart';
 import '../../theme/acui_text_styles.dart';
@@ -15,6 +17,7 @@ void showACUISnackbar({
   Color? textColor,
   Widget? action,
 }) {
+  ACUISounds.play(context, ACUISound.open);
   final overlay = Overlay.of(context);
   final overlayEntry = OverlayEntry(
     builder: (context) => ACUISnackbar(

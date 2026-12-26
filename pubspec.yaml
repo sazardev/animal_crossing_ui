@@ -1,16 +1,25 @@
 name: animal_crossing_ui
-description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ widgets, 15 built-in palettes with light/dark modes, Nunito typography, and no Material/Cupertino."
-version: 0.7.0
-homepage: https://github.com/sazardev/animal_crossing_ui
+description: "Cozy, flat Flutter UI kit inspired by Animal Crossing: 60+ Material-free widgets, 15 light/dark palettes, custom-painted island components and a 146-story Widgetbook."
+version: 0.9.0
+homepage: https://animal-crossing-ui.sazardev.stream
 repository: https://github.com/sazardev/animal_crossing_ui
 issue_tracker: https://github.com/sazardev/animal_crossing_ui/issues
 documentation: https://pub.dev/documentation/animal_crossing_ui/latest/
 topics:
-  - ui
+  - flutter
   - widgets
   - theming
   - design-system
   - animal-crossing
+screenshots:
+  - description: "Game-inspired widgets: Bell Counter, Dialog Box and Star Rating."
+    path: screenshots/game-components.png
+  - description: "15 light and dark palettes, from island characters to seasons."
+    path: screenshots/theme-gallery.png
+  - description: "Material-free inputs, toggles and sliders with tactile motion."
+    path: screenshots/forms.png
+  - description: "Widgetbook catalog with 74 components and 146 use cases."
+    path: screenshots/widgetbook.png
 
 environment:
   sdk: ^3.10.0

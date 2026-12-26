@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -141,7 +143,10 @@ class _ACUISliderState extends State<ACUISlider> {
               cursor: enabled
                   ? SystemMouseCursors.click
                   : SystemMouseCursors.forbidden,
-              onEnter: (_) => setState(() => _hovered = true),
+              onEnter: (_) {
+                setState(() => _hovered = true);
+                if (enabled) ACUISounds.hover(context);
+              },
               onExit: (_) => setState(() {
                 _hovered = false;
                 _dragging = false;
@@ -151,6 +156,9 @@ class _ACUISliderState extends State<ACUISlider> {
                 onTapDown: enabled
                     ? (details) =>
                           _updateFromPosition(details.globalPosition, width)
+                    : null,
+                onTapUp: enabled
+                    ? (_) => ACUISounds.play(context, ACUISound.select)
                     : null,
                 onHorizontalDragStart: enabled
                     ? (details) {
@@ -163,7 +171,10 @@ class _ACUISliderState extends State<ACUISlider> {
                           _updateFromPosition(details.globalPosition, width)
                     : null,
                 onHorizontalDragEnd: enabled
-                    ? (_) => setState(() => _dragging = false)
+                    ? (_) {
+                        setState(() => _dragging = false);
+                        ACUISounds.play(context, ACUISound.select);
+                      }
                     : null,
                 onHorizontalDragCancel: enabled
                     ? () => setState(() => _dragging = false)

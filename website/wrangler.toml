@@ -1,0 +1,11 @@
+name = "animal-crossing-ui"
+compatibility_date = "2026-12-19"
+workers_dev = true
+
+routes = [
+  { pattern = "animal-crossing-ui.sazardev.stream", custom_domain = true }
+]
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"

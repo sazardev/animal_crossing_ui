@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -146,6 +148,7 @@ class _ACUITextFieldState extends State<ACUITextField> {
   }
 
   void _clear() {
+    ACUISounds.play(context, ACUISound.select);
     _controller.clear();
     widget.onChanged?.call('');
     widget.onClear?.call();

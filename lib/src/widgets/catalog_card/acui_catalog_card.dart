@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_spacing.dart';
@@ -62,7 +64,12 @@ class ACUICatalogCard extends StatelessWidget {
       child: ExcludeSemantics(
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: onTap,
+          onTap: onTap == null
+              ? null
+              : () {
+                  ACUISounds.play(context, ACUISound.tap);
+                  onTap!();
+                },
           child: Container(
             width: cardWidth,
             decoration: BoxDecoration(

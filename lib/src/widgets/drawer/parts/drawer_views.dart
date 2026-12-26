@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../../core/acui_app.dart';
+import '../../../feedback/acui_sound.dart';
+import '../../../feedback/acui_sound_scope.dart';
 import '../../../theme/acui_colors.dart';
 import '../../../theme/acui_reference_tokens.dart';
 import '../../../theme/acui_text_styles.dart';
@@ -53,14 +55,20 @@ class _DrawerItemTile extends StatefulWidget {
 class _DrawerItemTileState extends State<_DrawerItemTile> {
   bool _focused = false;
 
-  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+  void _activate() {
     final onTap = widget.item.onTap;
-    if (event is! KeyDownEvent || onTap == null) {
+    if (onTap == null) return;
+    ACUISounds.play(context, ACUISound.select);
+    onTap();
+  }
+
+  KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent || widget.item.onTap == null) {
       return KeyEventResult.ignored;
     }
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.space) {
-      onTap();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -160,7 +168,7 @@ class _DrawerItemTileState extends State<_DrawerItemTile> {
               onKeyEvent: _handleKey,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: item.onTap,
+                onTap: interactive ? _activate : null,
                 child: tile,
               ),
             ),

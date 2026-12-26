@@ -226,7 +226,7 @@ Curvas: `standard = cubic-bezier(0.4, 0, 0.2, 1)`, `drawer = cubic-bezier(0.2, 0
 - Feedback de press/hover inmediato; transiciones de contenido suaves, nunca bloqueantes.
 - Rebotes/overshoot solo en interacciones lúdicas (toasts, loaders, transiciones “bounce/star”); no en formularios/tablas.
 - Respetar `MediaQuery.disableAnimations`: los componentes nuevos deben reducir/eliminar animaciones no esenciales.
-- En ACNH el sonido es parte del delight (clicks, chimes, “animalese”); en ACUI no se empaquetan audios, pero los componentes deben tener **feedback visual equivalente** y dejar hooks para sonido de la app.
+- En ACNH el sonido es parte del delight (clicks, chimes, “animalese”); en ACUI el core no depende de plugins de audio, pero los componentes emiten **eventos semánticos** (`ACUISound`: `tap`, `select`, `toggle`, `open`, `close`, `success`, `warning`, `error`, `reward`, `bell`, `hover`) a través de `ACUISoundScope` / `ACUIApp.sounds`. Sin scope todo es no-op. El paquete compañero `packages/animal_crossing_ui_sounds` aporta un pack original sintetizado y un player sobre `audioplayers`; ver `doc/sound.md`.
 
 ### 3.7 Anatomía de componentes clave
 
@@ -342,7 +342,7 @@ Antes de cerrar un cambio de diseño/componente:
 2. **Emojis internos en componentes de juego**: `ACUIAchievementBadge`, `ACUISeasonalBanner`, `ACUICatalogCard`, `ACUIFossilDisplay`, `ACUIMessageBottle`, `ACUINookPhone` y `ACUIReactionWheel` aún renderizan glifos/emojis internos. Plan: migrarlos a slots `Widget? icon/artwork` con fallback sobrio, sin romper API.
 3. **Contraste en botones primarios**: blanco sobre `#19C8B9` (2.1:1) no cumple texto normal; ajustar `onPrimaryColor`/tono o exigir bold grande. Auditar todos los presets.
 4. **Reduced motion**: no todos los componentes consultan `disableAnimations`; agregar guardas en loaders, transiciones y animaciones decorativas.
-5. **Sonido**: ACNH integra audio como feedback; ACUI no incluye sonidos. Documentar hooks/API para que la app añada SFX sin acoplar la librería.
+5. **Sonido**: hooks implementados (`ACUISoundScope`, `ACUISoundPlayer`, `ACUISounds`) y pack original opcional en `packages/animal_crossing_ui_sounds` (`audioplayers`); el core sigue sin dependencias de audio. Ampliar el pack con variantes estacionales si se desea (`doc/sound.md`).
 6. **Texturas/patrones**: ampliar painters originales (papel, líneas onduladas, patrones de temporada) con tests de rendimiento.
 7. **Golden/visual audit**: `test/_visual_audit_test.dart` depende de `/tmp/opencode/shots` y tiene overflows/desajustes heredados; convertir una parte a goldens versionados en `test/goldens/` con tamaños y fuentes consistentes para CI.
 8. **Documentación viva**: cada nueva referencia o decisión de fidelidad debe añadirse a las tablas de este archivo y reflejarse en tokens/tests.

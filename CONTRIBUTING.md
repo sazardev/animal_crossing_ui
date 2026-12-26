@@ -60,6 +60,11 @@ lib/
     utils/                         # Responsive, layouts, validators, transitions
 example/                           # Interactive showcase app
 storybook/                         # Widgetbook catalog (stories, addons and knobs)
+website/                           # Showcase site source + build script (Cloudflare)
+bin/                               # `setup_agent` CLI entrypoint
+.opencode/                         # ACUI skill, designer subagent and screen command
+screenshots/                       # Real screenshots used on pub.dev and README
+doc/components/                   # Markdown component catalog (props, examples, a11y)
 test/                              # Widget and unit tests
 assets/                            # README banner and repository assets
 PHILOSOPHY.md                      # Design language guide
@@ -87,7 +92,8 @@ See [PHILOSOPHY.md](PHILOSOPHY.md) for the full reference.
 1. Create `lib/src/widgets/<component_name>/acui_<component_name>.dart`.
 2. Build it from Flutter primitives using the current theme tokens.
 3. Export it from `lib/animal_crossing_ui.dart` (alphabetical/grouped with related widgets).
-4. Document the public API with dartdoc comments and at least one usage example.
+4. Document the public API with dartdoc comments and at least one usage example, and add an entry
+   to the Markdown catalog in `doc/components/` (plus the index in `doc/components/README.md`).
 5. Add widget tests under `test/` covering the main states and interactions.
 6. Demo it in the example app under `example/lib/pages/`.
 7. Add or update its Widgetbook story under `storybook/lib/src/stories/` (playground, states or
@@ -136,10 +142,16 @@ instead.
 
 ## Maintainer Release Checklist
 
-1. Update the version in `pubspec.yaml` and `pubspec.lock` (via `flutter pub get`).
-2. Add the release notes to [CHANGELOG.md](CHANGELOG.md).
-3. Run `flutter analyze`, `flutter test`, and `flutter pub publish --dry-run`.
-4. Commit with `chore: release vX.Y.Z`, tag `vX.Y.Z`, and push the tag.
-5. Publish with `flutter pub publish`.
+1. Land user-facing changes as Conventional Commits (`feat:`, `fix:`, `perf:`, `refactor:`…).
+2. Bump the version in `pubspec.yaml` and refresh lockfiles with `flutter pub get` (root,
+   `example/` and `storybook/`).
+3. Generate the release notes from commits and update [CHANGELOG.md](CHANGELOG.md):
+   `dart tool/changelog.dart release X.Y.Z --write` (review the generated section and enrich it
+   when useful).
+4. Run `bash tool/check.sh` and `flutter pub publish --dry-run`.
+5. Commit with `chore: release vX.Y.Z`, tag `vX.Y.Z`, and push `master` and the tag.
+   Pushing the tag runs `.github/workflows/release.yml`, which regenerates the GitHub Release
+   notes from commits since the previous tag.
+6. Publish with `flutter pub publish`.
 
 Thank you for helping make Animal Crossing UI warmer and better for everyone!

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import 'acui_toast.dart';
 
 /// Global controller that inserts [ACUIToast] overlays anywhere in the app.
@@ -100,6 +102,7 @@ class ACUIToastController {
       return;
     }
 
+    ACUISounds.play(context, _soundForToast(type));
     final overlay = Overlay.of(context);
     late final OverlayEntry overlayEntry;
     overlayEntry = OverlayEntry(
@@ -121,6 +124,15 @@ class ACUIToastController {
     );
     _overlays.add(overlayEntry);
     overlay.insert(overlayEntry);
+  }
+
+  ACUISound _soundForToast(ACUIToastType type) {
+    return switch (type) {
+      ACUIToastType.success => ACUISound.success,
+      ACUIToastType.error => ACUISound.error,
+      ACUIToastType.warning => ACUISound.warning,
+      ACUIToastType.info => ACUISound.open,
+    };
   }
 
   /// Removes every active toast overlay.

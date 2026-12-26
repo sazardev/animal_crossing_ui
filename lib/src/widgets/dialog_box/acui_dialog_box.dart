@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -104,6 +106,7 @@ class _ACUIDialogBoxState extends State<ACUIDialogBox>
   }
 
   void _handleTap() {
+    ACUISounds.play(context, ACUISound.tap);
     if (!_isComplete) {
       _controller.value = 1;
     } else {

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../feedback/acui_sound.dart';
+import '../feedback/acui_sound_scope.dart';
 import '../theme/acui_colors.dart';
 import '../theme/acui_motion.dart';
 
@@ -89,6 +91,7 @@ Future<T?> showACUIModal<T>({
   String barrierLabel = 'Dismiss',
   Duration transitionDuration = ACUIAnimations.normal,
 }) {
+  ACUISounds.play(context, ACUISound.open);
   return Navigator.of(context).push<T>(
     ACUIModalRoute<T>(
       builder: builder,

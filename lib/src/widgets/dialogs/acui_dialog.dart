@@ -3,6 +3,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
 import '../../core/acui_modal_route.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_theme_data.dart';
@@ -174,11 +176,16 @@ class _ACUIDialogCloseButtonState extends State<ACUIDialogCloseButton> {
   bool _hovered = false;
   bool _focused = false;
 
+  void _activate() {
+    ACUISounds.play(context, ACUISound.close);
+    widget.onTap();
+  }
+
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.space) {
-      widget.onTap();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -226,11 +233,14 @@ class _ACUIDialogCloseButtonState extends State<ACUIDialogCloseButton> {
         onKeyEvent: _handleKey,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
+          onEnter: (_) {
+            setState(() => _hovered = true);
+            ACUISounds.hover(context);
+          },
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
+            onTap: _activate,
             child: button,
           ),
         ),

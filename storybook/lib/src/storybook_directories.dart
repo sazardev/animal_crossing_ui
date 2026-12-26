@@ -6,13 +6,23 @@ import 'stories/actions/range_stories.dart';
 import 'stories/actions/selection_stories.dart';
 import 'stories/display/collections_stories.dart';
 import 'stories/display/data_stories.dart';
+import 'stories/display/placeholder_stories.dart';
 import 'stories/display/primitives_stories.dart';
 import 'stories/display/surface_stories.dart';
+import 'stories/display/table_stories.dart';
 import 'stories/feedback/notice_stories.dart';
+import 'stories/feedback/overlay_stories.dart';
 import 'stories/feedback/progress_stories.dart';
+import 'stories/foundations/modal_control_stories.dart';
+import 'stories/foundations/primitives_stories.dart';
+import 'stories/foundations/theme_stories.dart';
 import 'stories/game/collection_stories.dart';
+import 'stories/game/collectible_stories.dart';
 import 'stories/game/world_stories.dart';
-import 'stories/navigation/navigation_stories.dart';
+import 'stories/navigation/drawers_and_menu_stories.dart';
+import 'stories/navigation/pickers_stories.dart';
+import 'stories/navigation/scaffold_stories.dart';
+import 'stories/navigation/tabs_and_bars_stories.dart';
 
 /// Navigation tree for the ACUI Widgetbook catalog.
 List<WidgetbookNode> buildStorybookDirectories() {
@@ -27,6 +37,7 @@ List<WidgetbookNode> buildStorybookDirectories() {
         buildSwitchStories(),
         buildCheckboxStories(),
         buildRadioStories(),
+        buildRadioListTileStories(),
         buildSliderStories(),
         buildStarRatingStories(),
       ],
@@ -44,12 +55,15 @@ List<WidgetbookNode> buildStorybookDirectories() {
         buildContainerStories(),
         buildSectionStories(),
         buildListViewStories(),
+        buildListViewBuilderStories(),
         buildGridViewStories(),
+        buildGridViewBuilderStories(),
         buildListTileStories(),
         buildExpansionPanelStories(),
         buildTableStories(),
         buildDataTableStories(),
         buildSkeletonStories(),
+        buildSkeletonTextStories(),
         buildEmptyStateStories(),
       ],
     ),
@@ -72,6 +86,7 @@ List<WidgetbookNode> buildStorybookDirectories() {
       name: 'Navigation & Pickers',
       children: [
         buildTabBarStories(),
+        buildTabViewStories(),
         buildAppBarStories(),
         buildBottomNavigationStories(),
         buildDrawerStories(),
@@ -98,6 +113,22 @@ List<WidgetbookNode> buildStorybookDirectories() {
         buildAchievementBadgeStories(),
         buildInventoryGridStories(),
         buildReactionWheelStories(),
+      ],
+    ),
+    WidgetbookCategory(
+      name: 'Foundations & Primitives',
+      children: [
+        buildAppStories(),
+        buildThemeStories(),
+        buildHoverBuilderStories(),
+        buildIconStories(),
+        buildBlobClipperStories(),
+        buildModalSurfaceStories(),
+        buildModalButtonStories(),
+        buildDialogCloseButtonStories(),
+        buildVerticalDividerStories(),
+        buildDrawerHeaderStories(),
+        buildNavigationDrawerItemStories(),
       ],
     ),
   ];

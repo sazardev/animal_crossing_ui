@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_motion.dart';
 import '../common/acui_notice.dart';
@@ -75,6 +77,11 @@ class _ACUIToastState extends State<ACUIToast>
     unawaited(_controller.reverse().then((_) => widget.onDismiss?.call()));
   }
 
+  void _handleTap() {
+    ACUISounds.play(context, ACUISound.tap);
+    _dismiss();
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
@@ -88,7 +95,7 @@ class _ACUIToastState extends State<ACUIToast>
       child: Semantics(
         liveRegion: true,
         child: GestureDetector(
-          onTap: _dismiss,
+          onTap: _handleTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: ACUISpacing.md,

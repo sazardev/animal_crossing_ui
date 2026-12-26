@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
@@ -7,7 +9,7 @@ import '../../theme/acui_text_styles.dart';
 /// Fruit types for the counter
 enum FruitType { apple, orange, pear, peach, cherry }
 
-/// A fruit counter widget with Animal Crossing style - count your harvest! 🍎
+/// A fruit counter widget with Animal Crossing style for counting your harvest.
 class ACUIFruitCounter extends StatelessWidget {
   const ACUIFruitCounter({
     required this.fruitType,
@@ -104,7 +106,12 @@ class ACUIFruitCounter extends StatelessWidget {
               : SystemMouseCursors.basic,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: onPressed,
+            onTap: onPressed == null
+                ? null
+                : () {
+                    ACUISounds.play(context, ACUISound.tap);
+                    onPressed();
+                  },
             child: Opacity(
               opacity: onPressed != null ? 1 : 0.5,
               child: Container(

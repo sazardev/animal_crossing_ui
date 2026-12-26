@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_palette.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -82,6 +84,7 @@ class _ACUITagState extends State<ACUITag> {
 
   void _activate() {
     if (widget.disabled) return;
+    ACUISounds.play(context, ACUISound.tap);
     widget.onTap?.call();
   }
 
@@ -165,7 +168,12 @@ class _ACUITagState extends State<ACUITag> {
               onExit: (_) => setState(() => _closeHovered = false),
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
-                onTap: widget.disabled ? null : widget.onClose,
+                onTap: widget.disabled
+                    ? null
+                    : () {
+                        ACUISounds.play(context, ACUISound.tap);
+                        widget.onClose?.call();
+                      },
                 child: SizedBox(
                   width: 18,
                   height: 18,
@@ -253,7 +261,10 @@ class _ACUITagState extends State<ACUITag> {
           onKeyEvent: _handleKey,
           child: MouseRegion(
             cursor: SystemMouseCursors.click,
-            onEnter: (_) => setState(() => _hovered = true),
+            onEnter: (_) {
+              setState(() => _hovered = true);
+              ACUISounds.hover(context);
+            },
             onExit: (_) => setState(() {
               _hovered = false;
               _pressed = false;

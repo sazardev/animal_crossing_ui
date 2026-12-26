@@ -16,6 +16,13 @@ export 'src/core/acui_app.dart';
 export 'src/core/acui_modal_route.dart';
 
 // ---------------------------------------------------------------------------
+// Sound feedback
+// ---------------------------------------------------------------------------
+export 'src/feedback/acui_sound.dart';
+export 'src/feedback/acui_sound_player.dart';
+export 'src/feedback/acui_sound_scope.dart';
+
+// ---------------------------------------------------------------------------
 // Theme & design tokens
 // ---------------------------------------------------------------------------
 export 'src/theme/acui_color_utils.dart';

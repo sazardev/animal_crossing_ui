@@ -5,6 +5,57 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-20
+
+### Added
+- **Cozy sound feedback hooks:** `ACUISound` semantic events (`hover`, `tap`, `select`, `toggle`, `open`, `close`, `success`, `warning`, `error`, `reward`, `bell`), `ACUISoundPlayer` / `ACUISilentSoundPlayer`, `ACUISoundConfig`, `ACUISoundScope` and `ACUISounds` helpers. `ACUIApp(sounds: ...)` wires the scope; without configuration every component stays silent.
+- **Semantic triggers across components:** buttons, modal buttons, tags/chips, cards, list tiles, checkbox/switch/radio, tabs, sliders, star ratings, text field clear, expansion panels, dialog box, bell/fruit/achievement/catalog/villager/inventory/reaction/message-bottle widgets, dialogs, alerts, pickers, snackbars, toasts, banners, drawers, menus and navigation bars emit sounds on real activation. Hover feedback is opt-in (`playOnHover`) and repeated triggers are throttled (60 ms).
+- **`animal_crossing_ui_sounds` companion package:** `ACUIAudioPlayersSoundPlayer` backed by `audioplayers` with a 3-voice pool, `preload()` and `dispose()`, plus `ACUISoundPack.island()` with 11 original synthesized WAV sounds (~350 KB) and the reproducible generator `tool/generate_sounds.dart`. The core package keeps zero audio dependencies.
+- **Demo & docs:** the example app plays sounds and adds a `Sound: on/off` app bar toggle; added `doc/sound.md`, updated README, component catalog, `DESIGN.md`, `ARCHITECTURE.md`, `STACK.md`, agent guides and landing page copy.
+- **Tests & tooling:** root widget tests for scope/throttle/errors/component triggers, companion package WAV/pack tests, and gate scripts extended to format, analyze, test and budget the new package.
+
+### Changed
+- Bumped version references to `0.9.0`.
+
+## [0.8.2] - 2026-12-20
+
+### Added
+- Expanded the Widgetbook catalog from 58 components / 76 stories to **74 components / 146 use cases**, covering every documented component plus `ACUIApp`, `ACUIThemePresets` and a new **Foundations & Primitives** category.
+- Added dedicated stories for `ACUIRadioListTile`, `ACUIListViewBuilder`, `ACUIGridViewBuilder`, `ACUISkeletonText`, `ACUITabView`, `ACUIVerticalDivider`, `ACUIDrawerHeader`, `ACUINavigationDrawerItem`, `ACUIHoverBuilder`, `ACUIIcon`, `ACUIBlobClipper`, `ACUIModalSurface`, `ACUIModalButton` and `ACUIDialogCloseButton`.
+- Theme add-on now exposes all 15 ACUI presets in light and dark variants (30 themes), plus palette/theme playgrounds showing every `ACUIIslandColor` and semantic token.
+- Story coverage for all 10 `ACUIScaffold` layouts, modal launchers (`showACUIAlert`, `showACUIDialog`, `showACUIDrawer`, `showACUIMenu`, etc.), all loading styles, achievement tiers, seasons, fruit types, progress edge cases, data-table states and shared primitive interactions.
+- Storybook interaction tests for alert/dialog modals, drawer overlay, toast controller and all scaffold layouts, plus a catalog test asserting all 74 component names are registered.
+
+### Changed
+- Reworked and split storybook story files into focused modules (<800 lines each) with consistent Playground/States/Gallery conventions, responsive previews and callback readouts.
+- Updated README, component catalog, architecture, storybook docs and website copy counts to 72 documented components / 146 stories.
+- Bumped version references to `0.8.2`.
+
+### Fixed
+- `ACUIScaffold(type: ACUIScaffoldType.withDrawer)` now scrolls tall content on short/mobile viewports instead of overflowing, with a regression test in `test/refactored_components_test.dart`.
+
+## [0.8.1] - 2026-12-19
+
+### Fixed
+- Resolved the three `avoid_types_on_closure_parameters` analyzer infos in `ACUIApp` and `ACUIBellCounter` so pub.dev static analysis scores 50/50 (160/160 pub points).
+- Removed an unresolved `[Nunito]` dartdoc reference in `ACUITextStyles`.
+
+### Changed
+- Updated root development lint tooling resolution (`very_good_analysis` 10.3.0, `lints` 6.1.0) and bumped version references to `0.8.1`.
+
+## [0.8.0] - 2026-12-19
+
+### Added
+- Showcase website at [animal-crossing-ui.sazardev.stream](https://animal-crossing-ui.sazardev.stream) with real app screenshots, interactive theme playground, live Flutter example app (`/demo/`) and Widgetbook (`/storybook/`), built with flat Animal Crossing styling and zero CSS gradients.
+- AI-agent onboarding: `dart run animal_crossing_ui:setup_agent` command (targets `auto`, `opencode`, `claude`, `cursor`, `codex`, `all`) that installs the `animal-crossing-ui` skill, `acui-designer` subagent, `/acui-screen` command and `AGENTS.md` guidance into any Flutter project.
+- Agent-ready documentation: `/llms.txt`, `/llms-full.txt`, `/agents.md`, hosted skill, `robots.txt` AI crawler policy, rich structured data/FAQ and GitHub component catalog under `doc/components/`.
+- pub.dev showcase metadata: stronger description/topics, homepage pointing to the website and four real screenshots.
+
+### Changed
+- Repositioned README and package metadata around the cozy, Material-free design-system value proposition, live demos and AI-agent setup.
+- Updated all component docs, scripts and website references to the new `doc/components/` layout.
+- Bumped package and website version references to `0.8.0`.
+
 ## [0.7.0] - 2026-12-19
 
 ### Added

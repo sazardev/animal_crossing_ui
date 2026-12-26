@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_color_utils.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_motion.dart';
@@ -89,6 +91,7 @@ class _ACUISwitchState extends State<ACUISwitch>
 
   void _toggle() {
     if (!_enabled) return;
+    ACUISounds.play(context, ACUISound.toggle);
     widget.onChanged!(!widget.value);
   }
 
@@ -193,7 +196,9 @@ class _ACUISwitchState extends State<ACUISwitch>
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic,
             onEnter: (_) {
-              if (_enabled) setState(() => _hovered = true);
+              if (!_enabled) return;
+              setState(() => _hovered = true);
+              ACUISounds.hover(context);
             },
             onExit: (_) => setState(() => _hovered = false),
             child: GestureDetector(

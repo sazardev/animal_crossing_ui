@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 /// Shared typography for Animal Crossing UI.
 ///
-/// Uses the bundled rounded [Nunito] typeface (weights 400/500/600/700/900)
+/// Uses the bundled rounded Nunito typeface (weights 400/500/600/700/900)
 /// with Noto Sans SC / system CJK fallbacks. Body text is 500, buttons and
 /// headings are 600–700, display numbers/titles are 900, placeholders 400.
 class ACUITextStyles {

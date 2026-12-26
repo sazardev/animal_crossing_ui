@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_theme_data.dart';
@@ -30,7 +32,10 @@ class ACUIMenu<T> extends StatelessWidget {
       children: [
         Positioned.fill(
           child: GestureDetector(
-            onTap: () => Navigator.of(context).pop(),
+            onTap: () {
+              ACUISounds.play(context, ACUISound.close);
+              Navigator.of(context).pop();
+            },
             child: const SizedBox.expand(),
           ),
         ),
@@ -90,6 +95,7 @@ class _MenuItemTile<T> extends StatelessWidget {
             ? ACUIReferenceColors.sidebarInk
             : theme.bodyTextColor;
         void activate() {
+          ACUISounds.play(context, ACUISound.select);
           Navigator.of(context).pop(item.value);
           item.onTap?.call();
         }

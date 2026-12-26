@@ -1,8 +1,12 @@
 # Arquitectura de Animal Crossing UI
 
 La librería está organizada por capas con dependencias en un solo sentido:
-`theme → utils → widgets → core/barrel`. Ningún widget define colores,
-duraciones o curvas mágicas inline: todo sale de tokens centrales.
+`theme → utils → feedback → widgets → core/barrel`. Ningún widget define
+colores, duraciones o curvas mágicas inline: todo sale de tokens centrales.
+La capa `feedback/` define eventos de sonido semánticos (`ACUISound`),
+`ACUISoundPlayer`, `ACUISoundScope` y el helper `ACUISounds`; el core no
+depende de ningún plugin de audio (el player opcional vive en
+`packages/animal_crossing_ui_sounds`).
 
 ## Capas
 
@@ -12,6 +16,7 @@ lib/
 ├── main.dart                    # demo mínima
 └── src/
     ├── core/                    # ACUIApp, ACUITheme y rutas modales compartidas
+    ├── feedback/                # ACUISound, ACUISoundPlayer, ACUISoundScope, ACUISounds
     ├── theme/                   # Design tokens y presets
     │   ├── acui_colors.dart             # paleta base + alias legacy
     │   ├── acui_palette.dart            # 12 tonos de isla (Card/Tag/Badge)
@@ -71,11 +76,13 @@ storybook/
 │   ├── main.dart                     # runApp(StorybookApp)
 │   └── src/
 │       ├── storybook_app.dart        # Widgetbook + header + directorios
-│       ├── storybook_addons.dart     # Viewport, Theme ACUI, TextScale, Zoom, Inspector
+│       ├── storybook_addons.dart     # Viewport, 30 temas ACUI (15 presets × light/dark), TextScale, Zoom, Inspector
 │       ├── storybook_canvas.dart     # StoryCanvas, StorySection, StoryWrap, StoryCaption
-│       ├── storybook_directories.dart# Árbol de navegación por categorías
-│       └── stories/<dominio>/        # Casos de uso por componente
-└── test/storybook_app_test.dart      # Smoke + render de todas las stories (desktop/móvil)
+│       ├── storybook_icons.dart      # Glifos MaterialIcons sin importar material.dart
+│       ├── storybook_labels.dart     # Etiquetas legibles para knobs
+│       ├── storybook_directories.dart# Árbol de 6 categorías (incluye Foundations & Primitives)
+│       └── stories/<dominio>/        # 74 componentes y 146 casos de uso
+└── test/storybook_app_test.dart      # Cobertura de catálogo + render desktop/móvil + interacciones
 ```
 
 - Los previews usan `ACUIApp` como `appBuilder` y `ThemeAddon<ACUIThemeData>` con presets ACUI;
@@ -94,3 +101,5 @@ storybook/
 5. Exportarlo en el grupo correspondiente de `animal_crossing_ui.dart`.
 6. Añadir su story en `storybook/lib/src/stories/` y registrarla en
    `storybook_directories.dart`.
+7. Documentarlo en `doc/components/` (página de su familia + índice en
+   `doc/components/README.md`).

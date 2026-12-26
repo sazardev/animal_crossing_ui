@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_colors.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
@@ -78,6 +80,9 @@ class _ACUITabBarState extends State<ACUITabBar> {
 
   void _select(int index) {
     if (index < 0 || index >= widget.tabs.length) return;
+    if (index != widget.currentIndex) {
+      ACUISounds.play(context, ACUISound.select);
+    }
     widget.onTabSelected(index);
   }
 
@@ -141,8 +146,10 @@ class _ACUITabBarState extends State<ACUITabBar> {
             onFocusChange: (focused) =>
                 setState(() => _focusedIndex = focused ? i : null),
             onKeyEvent: (node, event) => _handleKey(i, event),
-            onHover: (hovered) =>
-                setState(() => _hoveredIndex = hovered ? i : null),
+            onHover: (hovered) {
+              if (hovered) ACUISounds.hover(context);
+              setState(() => _hoveredIndex = hovered ? i : null);
+            },
             onTap: () => _select(i),
           ),
       ],

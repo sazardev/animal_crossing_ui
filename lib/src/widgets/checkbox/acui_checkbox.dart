@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_text_styles.dart';
 import '../common/acui_selection_box.dart';
 
@@ -41,7 +43,12 @@ class ACUICheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enabled = onChanged != null;
-    final toggle = enabled ? () => onChanged!(!value) : null;
+    final toggle = enabled
+        ? () {
+            ACUISounds.play(context, ACUISound.toggle);
+            onChanged!(!value);
+          }
+        : null;
 
     final box = ACUISelectionBox(
       selected: value,

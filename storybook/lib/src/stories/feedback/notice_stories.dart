@@ -31,11 +31,11 @@ WidgetbookComponent buildBannerStories() {
           return StoryCanvas(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
-              child: ACUIBanner(
+              child: _BannerPlayground(
                 type: type,
-                title: title.isEmpty ? null : title,
-                message: message.isEmpty ? 'Banner message' : message,
-                onDismiss: dismissible ? () {} : null,
+                title: title,
+                message: message,
+                dismissible: dismissible,
               ),
             ),
           );
@@ -46,29 +46,34 @@ WidgetbookComponent buildBannerStories() {
         builder: (context) {
           return StoryCanvas(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 520),
+              constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ACUIBanner(
-                    message: 'Info: new villagers arrived on the island.',
-                  ),
-                  SizedBox(height: 12),
-                  ACUIBanner(
-                    type: ACUIBannerType.success,
-                    message: 'Success: your fossils were donated.',
-                  ),
-                  SizedBox(height: 12),
-                  ACUIBanner(
-                    type: ACUIBannerType.warning,
-                    message: 'Warning: turnip prices change at noon.',
-                  ),
-                  SizedBox(height: 12),
-                  ACUIBanner(
-                    type: ACUIBannerType.error,
-                    message: 'Error: the island is full.',
-                  ),
+                  for (final type in ACUIBannerType.values) ...[
+                    ACUIBanner(
+                      type: type,
+                      title: switch (type) {
+                        ACUIBannerType.info => 'Island announcement',
+                        ACUIBannerType.warning => 'Turnip prices',
+                        ACUIBannerType.success => 'Donation complete',
+                        ACUIBannerType.error => 'Island full',
+                      },
+                      message: switch (type) {
+                        ACUIBannerType.info =>
+                          'New villagers arrived on the island.',
+                        ACUIBannerType.warning =>
+                          'Turnip prices change at noon.',
+                        ACUIBannerType.success =>
+                          'Your fossil was donated to Blathers.',
+                        ACUIBannerType.error =>
+                          'There is no room for another house.',
+                      },
+                    ),
+                    if (type != ACUIBannerType.values.last)
+                      const SizedBox(height: 12),
+                  ],
                 ],
               ),
             ),
@@ -77,6 +82,70 @@ WidgetbookComponent buildBannerStories() {
       ),
     ],
   );
+}
+
+class _BannerPlayground extends StatefulWidget {
+  const _BannerPlayground({
+    required this.type,
+    required this.title,
+    required this.message,
+    required this.dismissible,
+  });
+
+  final ACUIBannerType type;
+  final String title;
+  final String message;
+  final bool dismissible;
+
+  @override
+  State<_BannerPlayground> createState() => _BannerPlaygroundState();
+}
+
+class _BannerPlaygroundState extends State<_BannerPlayground> {
+  bool _dismissed = false;
+  int _dismissCount = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    if (_dismissed) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const ACUICard(child: Text('Banner dismissed by the user.')),
+          const SizedBox(height: 12),
+          ACUIButton(
+            size: ACUIButtonSize.small,
+            onPressed: () => setState(() => _dismissed = false),
+            child: const Text('Show banner again'),
+          ),
+          const SizedBox(height: 12),
+          StoryCaption('Dismissals: $_dismissCount'),
+        ],
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIBanner(
+          type: widget.type,
+          title: widget.title.isEmpty ? null : widget.title,
+          message: widget.message.isEmpty ? 'Banner message' : widget.message,
+          onDismiss: widget.dismissible
+              ? () => setState(() {
+                  _dismissed = true;
+                  _dismissCount++;
+                })
+              : null,
+        ),
+        const SizedBox(height: 12),
+        StoryCaption(
+          widget.dismissible
+              ? 'Tap the close button to dismiss · $_dismissCount dismissed'
+              : 'Dismissible is off · no close button rendered',
+        ),
+      ],
+    );
+  }
 }
 
 WidgetbookComponent buildAlertStories() {
@@ -138,14 +207,98 @@ WidgetbookComponent buildAlertStories() {
           );
         },
       ),
+      WidgetbookUseCase(
+        name: 'Modal',
+        builder: (context) {
+          return const StoryCanvas(child: _AlertModalLauncher());
+        },
+      ),
     ],
   );
+}
+
+class _AlertModalLauncher extends StatefulWidget {
+  const _AlertModalLauncher();
+
+  @override
+  State<_AlertModalLauncher> createState() => _AlertModalLauncherState();
+}
+
+class _AlertModalLauncherState extends State<_AlertModalLauncher> {
+  String _result = 'No interaction yet.';
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIButton(
+          onPressed: () async {
+            final result = await showACUIAlert(
+              context: context,
+              title: 'Move your house?',
+              message: 'Tom Nook will charge 30,000 Bells for the move.',
+              confirmText: 'Move',
+              cancelText: 'Cancel',
+            );
+            if (!mounted) return;
+            setState(() {
+              _result = result == null
+                  ? 'dismissed'
+                  : result
+                  ? 'confirmed'
+                  : 'cancelled';
+            });
+          },
+          child: const Text('Show alert'),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption('Result: $_result'),
+      ],
+    );
+  }
 }
 
 WidgetbookComponent buildDialogStories() {
   return WidgetbookComponent(
     name: 'ACUIDialog',
     useCases: [
+      WidgetbookUseCase(
+        name: 'Playground',
+        builder: (context) {
+          final variant = context.knobs.object.dropdown<ACUIDialogVariant>(
+            label: 'Variant',
+            options: ACUIDialogVariant.values,
+            initialOption: ACUIDialogVariant.game,
+          );
+          final title = context.knobs.string(
+            label: 'Title',
+            initialValue: 'Island invitation',
+          );
+          final content = context.knobs.string(
+            label: 'Content',
+            initialValue:
+                'Would you like to visit the island for a cup of tea?',
+          );
+          final showCloseButton = context.knobs.boolean(
+            label: 'Show close button',
+            initialValue: true,
+          );
+          final showActions = context.knobs.boolean(
+            label: 'Show actions',
+            initialValue: true,
+          );
+          return StoryCanvas(
+            child: _DialogPlayground(
+              variant: variant,
+              title: title,
+              content: content,
+              showCloseButton: showCloseButton,
+              showActions: showActions,
+            ),
+          );
+        },
+      ),
       WidgetbookUseCase(
         name: 'Gallery',
         builder: (context) {
@@ -191,13 +344,139 @@ WidgetbookComponent buildDialogStories() {
                     ],
                   ),
                 ),
+                StorySection(
+                  label: 'NO TITLE · NO ACTIONS · NO CLOSE',
+                  child: ACUIDialog(
+                    variant: ACUIDialogVariant.rounded,
+                    showCloseButton: false,
+                    content: const Text(
+                      'A minimal dialog body without header or footer.',
+                    ),
+                  ),
+                ),
               ],
             ),
           );
         },
       ),
+      WidgetbookUseCase(
+        name: 'Modal',
+        builder: (context) {
+          return const StoryCanvas(child: _DialogModalLauncher());
+        },
+      ),
     ],
   );
+}
+
+class _DialogPlayground extends StatefulWidget {
+  const _DialogPlayground({
+    required this.variant,
+    required this.title,
+    required this.content,
+    required this.showCloseButton,
+    required this.showActions,
+  });
+
+  final ACUIDialogVariant variant;
+  final String title;
+  final String content;
+  final bool showCloseButton;
+  final bool showActions;
+
+  @override
+  State<_DialogPlayground> createState() => _DialogPlaygroundState();
+}
+
+class _DialogPlaygroundState extends State<_DialogPlayground> {
+  int _closeTaps = 0;
+  int _actionTaps = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIDialog(
+          variant: widget.variant,
+          title: widget.title.isEmpty ? null : Text(widget.title),
+          content: widget.content.isEmpty ? null : Text(widget.content),
+          showCloseButton: widget.showCloseButton,
+          onClose: () => setState(() => _closeTaps++),
+          actions: widget.showActions
+              ? [
+                  ACUIModalButton(
+                    label: 'Decline',
+                    onPressed: () => setState(() => _actionTaps++),
+                  ),
+                  ACUIModalButton(
+                    label: 'Visit',
+                    primary: true,
+                    onPressed: () => setState(() => _actionTaps++),
+                  ),
+                ]
+              : const [],
+        ),
+        const SizedBox(height: 12),
+        StoryCaption('Close taps: $_closeTaps · action taps: $_actionTaps'),
+      ],
+    );
+  }
+}
+
+class _DialogModalLauncher extends StatefulWidget {
+  const _DialogModalLauncher();
+
+  @override
+  State<_DialogModalLauncher> createState() => _DialogModalLauncherState();
+}
+
+class _DialogModalLauncherState extends State<_DialogModalLauncher> {
+  String _result = 'No interaction yet.';
+
+  Future<void> _open(BuildContext context) async {
+    final result = await showACUIDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return ACUIDialog(
+          title: const Text('Island invitation'),
+          content: const Text(
+            'Would you like to visit the island for a cup of tea?',
+          ),
+          variant: ACUIDialogVariant.game,
+          onClose: () => Navigator.of(dialogContext).pop('closed'),
+          actions: [
+            ACUIModalButton(
+              label: 'Decline',
+              onPressed: () => Navigator.of(dialogContext).pop('declined'),
+            ),
+            ACUIModalButton(
+              label: 'Visit',
+              primary: true,
+              onPressed: () => Navigator.of(dialogContext).pop('visited'),
+            ),
+          ],
+        );
+      },
+    );
+    if (!mounted) return;
+    setState(() => _result = result ?? 'dismissed');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIButton(
+          onPressed: () => _open(context),
+          child: const Text('Open dialog'),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption('Result: $_result'),
+      ],
+    );
+  }
 }
 
 WidgetbookComponent buildDialogBoxStories() {
@@ -230,20 +509,43 @@ WidgetbookComponent buildDialogBoxStories() {
           return StoryCanvas(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
+              child: _DialogBoxPlayground(
+                character: character,
+                message: message,
+                speed: speed,
+                showCursor: showCursor,
+              ),
+            ),
+          );
+        },
+      ),
+      WidgetbookUseCase(
+        name: 'States',
+        builder: (context) {
+          return StoryCanvas(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
-                children: [
-                  ACUIDialogBox(
-                    character: character.isEmpty ? null : character,
-                    message: message.isEmpty ? 'Hello there!' : message,
-                    textSpeed: speed,
-                    showCursor: showCursor,
-                    onTap: () {},
+                children: const [
+                  StorySection(
+                    label: 'WITH CHARACTER & CURSOR',
+                    child: ACUIDialogBox(
+                      character: 'Isabelle',
+                      message: 'Welcome to the island!',
+                      textSpeed: TextSpeed.fast,
+                      showCursor: true,
+                      onTap: _noopDialogTap,
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                  const StoryCaption(
-                    'Tap once to finish typing, tap again to continue.',
+                  StorySection(
+                    label: 'NO CHARACTER · NO CURSOR',
+                    child: ACUIDialogBox(
+                      message: 'The museum is closed for renovations.',
+                      textSpeed: TextSpeed.slow,
+                      showCursor: false,
+                    ),
                   ),
                 ],
               ),
@@ -255,147 +557,62 @@ WidgetbookComponent buildDialogBoxStories() {
   );
 }
 
-WidgetbookComponent buildSnackbarStories() {
-  return WidgetbookComponent(
-    name: 'ACUISnackbar',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final message = context.knobs.string(
-            label: 'Message',
-            initialValue: 'Island saved to your dream address.',
-          );
-          final withAction = context.knobs.boolean(
-            label: 'Action button',
-            initialValue: true,
-          );
-          final theme = ACUITheme.of(context);
-          return StoryCanvas(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ACUIButton(
-                  onPressed: () {
-                    showACUISnackbar(
-                      context: context,
-                      message: message.isEmpty ? 'Notification' : message,
-                      action: withAction
-                          ? GestureDetector(
-                              onTap: () {},
-                              child: Text(
-                                'Undo',
-                                style: ACUITextStyles.labelLarge.copyWith(
-                                  color: theme.primaryColor,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            )
-                          : null,
-                    );
-                  },
-                  child: const Text('Show snackbar'),
-                ),
-                const SizedBox(height: 16),
-                const StoryCaption(
-                  'The snackbar is inserted into the preview overlay for 3s.',
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    ],
-  );
+void _noopDialogTap() {}
+
+class _DialogBoxPlayground extends StatefulWidget {
+  const _DialogBoxPlayground({
+    required this.character,
+    required this.message,
+    required this.speed,
+    required this.showCursor,
+  });
+
+  final String character;
+  final String message;
+  final TextSpeed speed;
+  final bool showCursor;
+
+  @override
+  State<_DialogBoxPlayground> createState() => _DialogBoxPlaygroundState();
 }
 
-WidgetbookComponent buildToastStories() {
-  return WidgetbookComponent(
-    name: 'ACUIToast',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final type = context.knobs.object.dropdown<ACUIToastType>(
-            label: 'Type',
-            options: ACUIToastType.values,
-            initialOption: ACUIToastType.success,
-          );
-          final title = context.knobs.string(
-            label: 'Title',
-            initialValue: 'Saved',
-          );
-          final message = context.knobs.string(
-            label: 'Message',
-            initialValue: 'Your outfit has been updated.',
-          );
-          final position = context.knobs.object.dropdown<ACUIToastPosition>(
-            label: 'Position',
-            options: ACUIToastPosition.values,
-            initialOption: ACUIToastPosition.bottom,
-          );
-          return StoryCanvas(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: ACUIToast(
-                type: type,
-                title: title.isEmpty ? null : title,
-                message: message.isEmpty ? 'Toast message' : message,
-                position: position,
-                duration: const Duration(days: 1),
-                onDismiss: () {},
-              ),
-            ),
-          );
-        },
-      ),
-    ],
-  );
-}
+class _DialogBoxPlaygroundState extends State<_DialogBoxPlayground> {
+  bool _complete = false;
+  int _continues = 0;
 
-WidgetbookComponent buildTooltipStories() {
-  return WidgetbookComponent(
-    name: 'ACUITooltip',
-    useCases: [
-      WidgetbookUseCase(
-        name: 'Playground',
-        builder: (context) {
-          final message = context.knobs.string(
-            label: 'Message',
-            initialValue: 'This is a hint from the island guide.',
-          );
-          final placement = context.knobs.object.dropdown<ACUITooltipPlacement>(
-            label: 'Placement',
-            options: ACUITooltipPlacement.values,
-            initialOption: ACUITooltipPlacement.top,
-          );
-          final bordered = context.knobs.boolean(
-            label: 'Bordered',
-            initialValue: true,
-          );
-          final island = context.knobs.boolean(
-            label: 'Island shape',
-            initialValue: false,
-          );
-          return StoryCanvas(
-            child: SizedBox(
-              height: 280,
-              child: Center(
-                child: ACUITooltip(
-                  message: message.isEmpty ? 'Tooltip' : message,
-                  placement: placement,
-                  bordered: bordered,
-                  island: island,
-                  child: ACUIButton(
-                    onPressed: () {},
-                    child: const Text('Hover or tap me'),
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    ],
-  );
+  @override
+  void didUpdateWidget(covariant _DialogBoxPlayground oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.message != widget.message ||
+        oldWidget.speed != widget.speed) {
+      _complete = false;
+      _continues = 0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ACUIDialogBox(
+          character: widget.character.isEmpty ? null : widget.character,
+          message: widget.message.isEmpty ? 'Hello there!' : widget.message,
+          textSpeed: widget.speed,
+          showCursor: widget.showCursor,
+          onComplete: () => setState(() => _complete = true),
+          onTap: () => setState(() => _continues++),
+        ),
+        const SizedBox(height: 16),
+        StoryCaption(
+          _complete
+              ? 'Typing complete · taps after completion: $_continues. '
+                    'Tap once to finish typing, then tap to continue.'
+              : 'Typing… tap to finish instantly. '
+                    'Tap again to continue.',
+        ),
+      ],
+    );
+  }
 }

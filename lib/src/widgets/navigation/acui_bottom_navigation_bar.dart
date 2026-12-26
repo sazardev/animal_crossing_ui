@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_text_styles.dart';
 import '../../theme/acui_motion.dart';
@@ -85,11 +87,16 @@ class _BottomNavItemState extends State<_BottomNavItem> {
   bool _hovered = false;
   bool _focused = false;
 
+  void _activate() {
+    ACUISounds.play(context, ACUISound.select);
+    widget.onTap();
+  }
+
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     if (event.logicalKey == LogicalKeyboardKey.enter ||
         event.logicalKey == LogicalKeyboardKey.space) {
-      widget.onTap();
+      _activate();
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
@@ -166,11 +173,14 @@ class _BottomNavItemState extends State<_BottomNavItem> {
         onKeyEvent: _handleKey,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
+          onEnter: (_) {
+            setState(() => _hovered = true);
+            ACUISounds.hover(context);
+          },
           onExit: (_) => setState(() => _hovered = false),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
+            onTap: _activate,
             child: Center(child: pill),
           ),
         ),

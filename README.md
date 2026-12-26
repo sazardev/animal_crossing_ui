@@ -1,49 +1,55 @@
 # Animal Crossing UI
 
-**Cozy, friendly Flutter interfaces inspired by island life.**
+**The cozy, Material-free Flutter design system inspired by island life.**
 
-A standalone design language and widget library for Flutter: flat, rounded, warm, and built entirely on Flutter primitives — no Material or Cupertino required.
+A standalone design language and widget library for Flutter: flat, rounded, warm and built
+entirely on Flutter primitives — no Material or Cupertino required. Ship interfaces that feel
+like a friendly island, not corporate software.
 
-[![CI](https://github.com/sazardev/animal_crossing_ui/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sazardev/animal_crossing_ui/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/showcase-animal--crossing--ui.sazardev.stream-19C8B9?style=flat-square)](https://animal-crossing-ui.sazardev.stream)
 [![pub package](https://img.shields.io/pub/v/animal_crossing_ui.svg)](https://pub.dev/packages/animal_crossing_ui)
+[![pub points](https://img.shields.io/pub/points/animal_crossing_ui)](https://pub.dev/packages/animal_crossing_ui/score)
+[![CI](https://github.com/sazardev/animal_crossing_ui/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sazardev/animal_crossing_ui/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.0%2B-blue.svg)](https://flutter.dev/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 ![Banner Logo](assets/banner.png)
 
-> **🌱 Status: actively revived.** After a quiet stretch, Animal Crossing UI is back in active development.
-> A refreshed design language is on the way — updated palette and tokens, bundled Nunito typography,
-> rebuilt core widgets, new data-display primitives, a widget test suite, and an updated example app.
-> Expect the `0.x` API to keep evolving until it stabilizes. Star or watch the repo to follow along,
-> and see the [roadmap](#roadmap--the-road-ahead) below.
+**Explore it live:** [Showcase website](https://animal-crossing-ui.sazardev.stream) ·
+[Example app](https://animal-crossing-ui.sazardev.stream/demo/) ·
+[Widgetbook catalog](https://animal-crossing-ui.sazardev.stream/storybook/) ·
+[Component catalog](doc/components/README.md) ·
+[AI guide](https://animal-crossing-ui.sazardev.stream/llms.txt)
 
-## The Idea
+## Why Animal Crossing UI?
 
-Most UI kits make apps look corporate. Animal Crossing UI starts from a different question:
+Most UI kits make apps look corporate. ACUI starts from a different question:
 *does this make the user feel welcome?*
 
-The project treats Animal Crossing's interface style as an **emotional design language**, not a skin:
+- **60+ handcrafted widgets** — from buttons and forms to navigation, dialogs, data tables and
+  island-themed components, all with one cohesive visual language.
+- **Zero Material or Cupertino dependency** — only `flutter_svg` is required at runtime, and
+  Nunito ships with the package (`uses-material-design: false`).
+- **15 palettes + custom builder** — character, seasonal and utility themes, each with light and
+  dark variants; build your own from one brand color.
+- **72 documented components · 146 Widgetbook stories** — every component, state and all 15
+  light/dark themes documented and browsable interactively in the live Demo and Storybook.
+- **Flat with soft depth** — cream parchment, 2px warm borders, generous radii, yellow focus rings
+  and tactile pixel-stacked shadows. No glossy effects, no Material skin.
+- **Accessible by default** — visible focus rings, Enter/Space activation, semantics, WCAG-aware
+  text contrast and 44px touch targets.
+- **Complete toolkit** — 10 screen architectures in `ACUIScaffold`, responsive helpers,
+  validators, layout presets, page transitions and full design tokens.
+- **Island-inspired extras** — bell counters, villager cards, speech boxes, inventory grids,
+  catalog cards, weather widgets, message bottles and more — custom-painted with `CustomPainter`.
+- **Agent-ready** — one command installs ACUI skills, a designer subagent, a screen command and
+  `AGENTS.md` guidance for your AI coding assistant.
 
-- **Flat, with soft depth cues** — clean paper-like surfaces, no glossy gradients, with crisp borders and gentle layered buttons.
-- **Rounded everything** — generous radii on every interactive element.
-- **Warm palette** — cream parchment, mint-teal, soft browns, and sunny focus rings.
-- **Friendly type** — Nunito at comfortable sizes, bundled with the package.
-- **Gentle motion** — short, eased transitions and clear hover, press, and focus feedback.
-- **Accessible by default** — focus rings, contrast-aware text, and semantic structure.
+### Who is it for?
 
-Every widget is built from scratch so the whole app shares one cohesive visual language, independent of
-Material Design and Cupertino. The full design guide lives in [PHILOSOPHY.md](PHILOSOPHY.md).
-
-## Why ACUI?
-
-- **60+ custom widgets** — from buttons and forms to navigation, dialogs, data tables, and island-themed components.
-- **15 built-in palettes + custom builder** — character, seasonal, and utility themes, each with light and dark variants.
-- **Zero Material/Cupertino dependency** — only `flutter_svg` is required at runtime, and Nunito ships with the package.
-- **Complete toolkit** — responsive helpers, validators, layout presets, page transitions, and design tokens (`ACUISpacing`, `ACUIBorderRadius`, `ACUITextStyles`).
-- **Island-inspired extras** — bell counters, villager cards, dialog boxes, inventory grids, and more for playful and game-like UIs.
-- **Example app included** — every component demonstrated in one interactive showcase.
+Cozy games and companion apps, indie products, playful dashboards, creative tools and any Flutter
+app that wants a warm, friendly identity without fighting Material defaults.
 
 ## Installation
 
@@ -51,16 +57,17 @@ Add the package to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  animal_crossing_ui: ^0.7.0
+  animal_crossing_ui: ^0.9.0
 ```
 
-Then run:
+Or install with Flutter's package manager:
 
 ```bash
-flutter pub get
+flutter pub add animal_crossing_ui
 ```
 
-**Requirements:** Dart SDK `^3.10.0`, Flutter `>=3.0.0`. Works on Android, iOS, web, Windows, macOS, and Linux.
+**Requirements:** Dart SDK `^3.10.0`, Flutter `>=3.0.0`. Works on Android, iOS, web, Windows,
+macOS and Linux.
 
 ## Quick Start
 
@@ -95,20 +102,21 @@ class MyApp extends StatelessWidget {
 ```
 
 `ACUIApp` follows the system brightness and picks `theme` or `darkTheme` automatically.
-`ACUIScaffold` ships 10 ready-made screen architectures: `simple`, `withDrawer`, `dashboard`, `form`,
-`list`, `split`, `gallery`, `chat`, `feed`, and `settings`.
+`ACUIScaffold` ships 10 ready-made screen architectures: `simple`, `withDrawer`, `dashboard`,
+`form`, `list`, `split`, `gallery`, `chat`, `feed` and `settings`.
 
 ## Themes
 
-Every preset is a function that accepts `dark: true`, and the built-in palettes cover:
+Every preset accepts `dark: true`. The built-in palettes cover:
 
 | Family | Presets |
 | --- | --- |
 | Character | `island`, `isabelle`, `tomNook`, `kkSlider`, `celeste`, `blathers`, `timmyTommy` |
 | Seasonal | `spring`, `summer`, `autumn`, `winter` |
-| Utility | `monochromatic` (from a base color), `highContrast`, `pastel`, `vibrant` |
+| Utility | `pastel`, `vibrant`, `highContrast`, plus `monochromatic` and `custom` builders |
 
-`island()` is the reference palette: cream parchment, mint-teal primary, warm brown text, and yellow focus rings.
+`island()` is the reference palette: cream parchment, mint-teal primary, warm brown text and sunny
+yellow focus rings.
 
 Create your own from a single brand color:
 
@@ -120,27 +128,79 @@ final brandTheme = ACUIThemePresets.custom(
 );
 ```
 
-Or pick a theme dynamically by name:
+Or pick a theme dynamically by name, then read tokens anywhere in the tree:
 
 ```dart
 final theme = ACUIThemePresets.getTheme('autumn', dark: false);
+final tokens = ACUITheme.of(context);
 ```
 
-Read the active theme anywhere in the tree:
+## Cozy sound feedback
+
+ACUI components can emit gentle, Animal Crossing-style sounds while keeping the core package
+dependency-free. Components report semantic events (`tap`, `select`, `toggle`, `open`, `close`,
+`success`, `warning`, `error`, `reward`, `bell`, `hover`) and your app decides how they sound:
 
 ```dart
-final theme = ACUITheme.of(context);
+import 'package:animal_crossing_ui_sounds/animal_crossing_ui_sounds.dart';
+
+final player = ACUIAudioPlayersSoundPlayer(); // audioplayers-backed, 3-voice pool
+await player.preload();
+
+ACUIApp(
+  sounds: ACUISoundConfig(
+    player: player,
+    enabled: true, // wire to an in-app mute switch
+    playOnHover: false,
+  ),
+  home: const MyHome(),
+);
 ```
+
+No scope means silence, so tests and existing apps are unaffected. The optional companion package
+[`packages/animal_crossing_ui_sounds`](packages/animal_crossing_ui_sounds) bundles an original,
+synthesized marimba/kalimba pack and a player; bring your own `ACUISoundPlayer` for any other audio
+backend. Full guide: [doc/sound.md](doc/sound.md).
+
+## Showcase
+
+The [showcase website](https://animal-crossing-ui.sazardev.stream) presents the library with real
+screenshots from the Flutter apps, an interactive theme playground using the actual preset values,
+and the complete component catalog — designed flat and Animal Crossing-inspired with **zero CSS
+gradients**.
+
+![Example app — game components](https://raw.githubusercontent.com/sazardev/animal_crossing_ui/master/screenshots/game-components.png)
+
+- **Live example app:** [animal-crossing-ui.sazardev.stream/demo](https://animal-crossing-ui.sazardev.stream/demo/)
+- **Live Widgetbook:** [animal-crossing-ui.sazardev.stream/storybook](https://animal-crossing-ui.sazardev.stream/storybook/)
+- **Component docs:** [doc/components](doc/components/README.md) — props, variants, examples and
+  accessibility notes for every component.
 
 ## What's Inside
 
-- **Core & layout** — `ACUIApp`, `ACUITheme`, `ACUIScaffold` (10 presets), `ACUICard`, `ACUIContainer`, `ACUISection`, `ACUIExpansionPanel`, `ACUIListView`, `ACUIGridView`, `ACUITitle`, `ACUITag`.
-- **Inputs & forms** — `ACUIButton`, `ACUITextField`, `ACUICheckbox`, `ACUISwitch`, `ACUIRadio`, `ACUISlider`, `ACUIDropdown`, `ACUISearchBar`, `ACUIDatePicker`, `ACUITimePicker`.
-- **Navigation** — `ACUIAppBar`, `ACUIBottomNavigationBar`, `ACUIDrawer`, `ACUINavigationDrawer`, `ACUITabBar`, `ACUITabView`, plus `ACUIPageTransition` routes.
-- **Feedback & overlays** — `ACUIDialog`, `ACUIAlert`, `ACUIMenu`, `ACUIBanner`, `ACUISnackbar`, `ACUIToast`, `ACUITooltip`, `ACUILoadingSpinner`, `ACUIProgressIndicator`, `ACUILinearProgress`, `ACUISkeleton`, `ACUIEmptyState`.
-- **Data display** — `ACUIListTile`, `ACUIChip`, `ACUIBadge`, `ACUIAvatar`, `ACUITable`, `ACUIDataTable` (pagination, search, selection, sorting).
-- **Island-inspired** — `ACUIBellCounter`, `ACUIDialogBox`, `ACUIStarRating`, `ACUIInventoryGrid`, `ACUICatalogCard`, `ACUIReactionWheel`, `ACUIWeatherWidget`, `ACUIFossilDisplay`, `ACUIFruitCounter`, `ACUIMessageBottle`, `ACUISeasonalBanner`, `ACUINookPhone`, `ACUIVillagerCard`, `ACUIProgressTracker`, `ACUIAchievementBadge`.
-- **Utilities** — `ACUIResponsive`, `ACUIValidators`, `ACUILayouts`, `ACUIPageTransition`, `ACUISpacing`, `ACUIBorderRadius`, `ACUITextStyles`, `ACUIColors`, `ACUIAnimations`, `ACUIShadows`.
+- **Core & layout** — `ACUIApp`, `ACUITheme`, `ACUIScaffold` (10 presets), `ACUICard`,
+  `ACUIContainer`, `ACUISection`, `ACUIExpansionPanel`, `ACUIListView`, `ACUIGridView`,
+  `ACUITitle`, `ACUITag`.
+- **Inputs & forms** — `ACUIButton`, `ACUITextField`, `ACUICheckbox`, `ACUISwitch`, `ACUIRadio`,
+  `ACUISlider`, `ACUIDropdown`, `ACUISearchBar`, `ACUIDatePicker`, `ACUITimePicker`.
+- **Navigation** — `ACUIAppBar`, `ACUIBottomNavigationBar`, `ACUIDrawer`,
+  `ACUINavigationDrawer`, `ACUITabBar`, `ACUITabView`, `ACUIMenu`, plus `ACUIPageTransition`
+  routes.
+- **Feedback & overlays** — `ACUIDialog`, `ACUIAlert`, `ACUIBanner`, `ACUISnackbar`, `ACUIToast`,
+  `ACUITooltip`, `ACUILoadingSpinner`, `ACUIProgressIndicator`, `ACUILinearProgress`,
+  `ACUISkeleton`, `ACUIEmptyState`.
+- **Cozy sound feedback (opt-in)** — `ACUISound`, `ACUISoundPlayer`, `ACUISoundScope`,
+  `ACUISoundConfig`, `ACUISounds`, plus the optional `animal_crossing_ui_sounds` companion package
+  with original synthesized sounds and an `audioplayers` player.
+- **Data display** — `ACUIListTile`, `ACUIChip`, `ACUIBadge`, `ACUIAvatar`, `ACUITable`,
+  `ACUIDataTable` (pagination, search, selection, sorting) and `ACUITableUtils`.
+- **Island-inspired** — `ACUIBellCounter`, `ACUIDialogBox`, `ACUIStarRating`, `ACUIInventoryGrid`,
+  `ACUICatalogCard`, `ACUIReactionWheel`, `ACUIWeatherWidget`, `ACUIFossilDisplay`,
+  `ACUIFruitCounter`, `ACUIMessageBottle`, `ACUISeasonalBanner`, `ACUINookPhone`,
+  `ACUIVillagerCard`, `ACUIProgressTracker`, `ACUIAchievementBadge`.
+- **Utilities** — `ACUIResponsive`, `ACUIValidators`, `ACUILayouts`, `ACUIPageTransition`,
+  `ACUISpacing`, `ACUIBorderRadius`, `ACUITextStyles`, `ACUIColors`, `ACUIAnimations`,
+  `ACUIShadows`.
 
 A few quick examples:
 
@@ -168,10 +228,52 @@ final error = ACUIValidators.email(input); // null when valid
 final strength = ACUIValidators.passwordStrength(password); // 0–4
 ```
 
+## AI Agents & LLM-ready
+
+Animal Crossing UI is built to be used well by both humans and coding agents. Run one command in
+your Flutter project to install ACUI guidance for your assistant:
+
+```bash
+dart run animal_crossing_ui:setup_agent
+```
+
+This idempotent command detects your existing agent setup (or defaults to OpenCode) and installs:
+
+- **Skill** — `.opencode/skills/animal-crossing-ui/SKILL.md` (or `.claude/skills/...`) with the
+  component map, tokens, theming, recipes, pitfalls and accessibility rules.
+- **Designer subagent** — `.opencode/agents/acui-designer.md` for implementing cozy ACUI screens.
+- **Screen command** — `.opencode/commands/acui-screen.md` (`/acui-screen <objective>`).
+- **AGENTS.md guidance** — a marked, idempotent section so Codex, Cursor and other agents follow
+  the same rules.
+
+Choose targets explicitly when needed:
+
+```bash
+# OpenCode + Claude + Cursor + AGENTS.md
+dart run animal_crossing_ui:setup_agent --target all
+
+# Single ecosystem
+dart run animal_crossing_ui:setup_agent --target opencode
+dart run animal_crossing_ui:setup_agent --target claude
+dart run animal_crossing_ui:setup_agent --target cursor
+dart run animal_crossing_ui:setup_agent --target codex
+
+# Preview changes without writing files
+dart run animal_crossing_ui:setup_agent --target all --dry-run
+```
+
+Machine-readable docs for LLMs and agents:
+
+- **LLM guide:** [animal-crossing-ui.sazardev.stream/llms.txt](https://animal-crossing-ui.sazardev.stream/llms.txt)
+  and [llms-full.txt](https://animal-crossing-ui.sazardev.stream/llms-full.txt)
+- **Agent guide:** [animal-crossing-ui.sazardev.stream/agents.md](https://animal-crossing-ui.sazardev.stream/agents.md)
+- **Hosted skill:** [skills/animal-crossing-ui/SKILL.md](https://animal-crossing-ui.sazardev.stream/skills/animal-crossing-ui/SKILL.md)
+- **Repository guide:** [AGENTS.md](AGENTS.md) and [doc/components](doc/components/README.md)
+
 ## Example App
 
 The repository includes a full showcase app with a theme switcher, component gallery, scaffolds,
-data tables, forms, dialogs, transitions, and utilities:
+data tables, forms, dialogs, transitions and utilities:
 
 ```bash
 cd example
@@ -191,38 +293,33 @@ flutter run -d chrome   # or: flutter run -d linux
 ```
 
 The catalog is grouped into **Actions & Inputs**, **Display**, **Feedback & Overlays**,
-**Navigation & Pickers** and **Game · Island**. Build a static web version with
+**Navigation & Pickers**, **Game · Island** and **Foundations & Primitives** (app shell, theme
+presets, shared primitives and responsive/visual tokens). Build a static web version with
 `flutter build web --release`.
 
 > The Widgetbook workbench is a development tool isolated in `storybook/`; the published package
 > in `lib/` remains Material/Cupertino-free.
 
-## Roadmap — The Road Ahead
+## Roadmap
 
-ACUI is in the middle of a revival, not a maintenance loop. Roughly in order:
-
-**In progress**
-- Reference palette and token overhaul across the component library
-- Bundled Nunito typography and self-contained SVG icons
-- New primitives: `ACUIDataTable`, `ACUISkeleton`, `ACUITag`, `ACUITitle`, and modal building blocks
-- Widget test coverage and an expanded example app (Linux and web included)
-
-**Next**
-- Finish migrating every widget to the reference tokens and motion system
-- Accessibility pass: semantics, keyboard focus, contrast, and reduced-motion support
-- Cookbook-style documentation with recipes for common screens
-- API stabilization on the road to `1.0`
+- **Now** — refine reference tokens, accessibility and docs; expand the test suite and example
+  app; keep the live showcase and Widgetbook catalog in sync with every release.
+- **Next** — cookbook recipes for common screens, more island widgets and motion polish.
+- **Toward 1.0** — API stabilization, semantic-versioning guarantees and a public deprecation
+  policy.
 
 **Get involved**
-- Try the example app and report rough edges or missing components in [Issues](https://github.com/sazardev/animal_crossing_ui/issues)
-- Ask questions, share ideas, and show your work in [Discussions](https://github.com/sazardev/animal_crossing_ui/discussions)
-- Open a PR with a fix, a theme, or a component — contributions are very welcome
-- Share the project with other Flutter developers who want their apps to feel warmer
+
+- Try the [live demo](https://animal-crossing-ui.sazardev.stream/demo/) and report rough edges or
+  missing components in [Issues](https://github.com/sazardev/animal_crossing_ui/issues).
+- Ask questions and share your work in [Discussions](https://github.com/sazardev/animal_crossing_ui/discussions).
+- Open a PR with a fix, theme or component — contributions are very welcome.
+- Share the project with Flutter developers who want their apps to feel warmer.
 
 ## Contributing
 
 Animal Crossing UI is open source and built in the open. Contributions of every size are welcome —
-bug reports, themes, widgets, docs, and tests.
+bug reports, themes, widgets, docs and tests.
 
 ```bash
 flutter pub get
@@ -231,13 +328,18 @@ flutter test
 cd example && flutter run
 ```
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, design guidelines, and the PR process.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, design guidelines and the PR process.
 Please follow our [Code of Conduct](CODE_OF_CONDUCT.md), and report security issues privately
 according to [SECURITY.md](SECURITY.md). See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Documentation & Links
 
+- **Showcase website:** [animal-crossing-ui.sazardev.stream](https://animal-crossing-ui.sazardev.stream)
+- **Live demo:** [animal-crossing-ui.sazardev.stream/demo](https://animal-crossing-ui.sazardev.stream/demo/)
+- **Live Widgetbook:** [animal-crossing-ui.sazardev.stream/storybook](https://animal-crossing-ui.sazardev.stream/storybook/)
 - **API reference:** [pub.dev/documentation/animal_crossing_ui](https://pub.dev/documentation/animal_crossing_ui/latest/)
+- **Component catalog:** [doc/components/README.md](doc/components/README.md)
+- **LLM guide:** [llms.txt](https://animal-crossing-ui.sazardev.stream/llms.txt)
 - **Design philosophy:** [PHILOSOPHY.md](PHILOSOPHY.md)
 - **Example app:** [example/](example/)
 - **Contributing guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
@@ -251,8 +353,5 @@ according to [SECURITY.md](SECURITY.md). See [CHANGELOG.md](CHANGELOG.md) for re
 
 MIT — see [LICENSE](LICENSE).
 
-This is an unofficial fan project inspired by Nintendo's Animal Crossing series. It is not affiliated with or endorsed by Nintendo.
-
----
-
-Built with care for the Flutter community. May your code be as delightful as a 5-star island.
+This is an unofficial fan project inspired by Nintendo's Animal Crossing series. It is not
+affiliated with or endorsed by Nintendo.

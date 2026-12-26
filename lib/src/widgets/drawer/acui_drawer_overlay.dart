@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_reference_tokens.dart';
 import '../../theme/acui_motion.dart';
 
@@ -10,6 +12,7 @@ Future<void> showACUIDrawer({
   bool barrierDismissible = true,
   Color? barrierColor,
 }) {
+  ACUISounds.play(context, ACUISound.open);
   return Navigator.of(context).push(
     PageRouteBuilder<void>(
       opaque: false,
@@ -38,7 +41,10 @@ class _DrawerOverlay extends StatelessWidget {
       children: [
         Positioned.fill(
           child: GestureDetector(
-            onTap: () => Navigator.of(context).pop(),
+            onTap: () {
+              ACUISounds.play(context, ACUISound.close);
+              Navigator.of(context).pop();
+            },
             child: const SizedBox.expand(),
           ),
         ),

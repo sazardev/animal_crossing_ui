@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_spacing.dart';
 import '../../theme/acui_text_styles.dart';
@@ -48,9 +50,9 @@ class _ACUIMessageBottleState extends State<ACUIMessageBottle>
   }
 
   void _handleTap() {
-    if (!widget.isOpened) {
-      widget.onOpen?.call();
-    }
+    if (widget.isOpened) return;
+    ACUISounds.play(context, ACUISound.open);
+    widget.onOpen?.call();
   }
 
   @override

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 import '../../core/acui_app.dart';
+import '../../feedback/acui_sound.dart';
+import '../../feedback/acui_sound_scope.dart';
 import '../../theme/acui_motion.dart';
 import '../../theme/acui_palette.dart';
 import '../../theme/acui_reference_tokens.dart';
@@ -295,17 +297,20 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
   @override
   void didUpdateWidget(ACUIBellCounter oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.amount != widget.amount && widget.animated) {
-      _previousAmount = oldWidget.amount;
-      _animation =
-          Tween<double>(
-            begin: _previousAmount.toDouble(),
-            end: widget.amount.toDouble(),
-          ).animate(
-            CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-          );
-      _controller.reset();
-      _controller.forward();
+    if (oldWidget.amount != widget.amount) {
+      ACUISounds.play(context, ACUISound.bell);
+      if (widget.animated) {
+        _previousAmount = oldWidget.amount;
+        _animation =
+            Tween<double>(
+              begin: _previousAmount.toDouble(),
+              end: widget.amount.toDouble(),
+            ).animate(
+              CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
+            );
+        _controller.reset();
+        _controller.forward();
+      }
     }
   }
 
@@ -318,7 +323,7 @@ class _ACUIBellCounterState extends State<ACUIBellCounter>
   String _formatBells(int amount) {
     return amount.toString().replaceAllMapped(
       RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
-      (Match m) => '${m[1]},',
+      (m) => '${m[1]},',
     );
   }
 

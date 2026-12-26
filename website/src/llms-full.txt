@@ -1,0 +1,505 @@
+# Animal Crossing UI (ACUI) — Full LLM Guide
+
+> Cozy, flat, Material-free Flutter design system inspired by Animal Crossing. 60+ handcrafted
+> widgets, 15 light/dark palettes, 10 screen architectures, custom-painted island components,
+> optional cozy sound feedback, a 72-component Widgetbook catalog with 146 stories, a live demo
+> and one-command AI-agent setup.
+
+- Package: `animal_crossing_ui` v0.9.0
+- Repository: https://github.com/sazardev/animal_crossing_ui
+- Website: https://animal-crossing-ui.sazardev.stream/
+- pub.dev: https://pub.dev/packages/animal_crossing_ui
+- API docs: https://pub.dev/documentation/animal_crossing_ui/latest/
+- License: MIT
+- Environment: Dart SDK `^3.10.0`, Flutter `>=3.0.0`
+- Platforms: Android, iOS, web, Windows, macOS, Linux
+- Runtime dependencies: `flutter` (SDK) and `flutter_svg` only
+
+## 1. What it is
+
+Animal Crossing UI is a standalone Flutter widget library and design language. Every widget is
+built from Flutter primitives (`widgets.dart`, `painting.dart`, etc.) rather than Material or
+Cupertino. The package bundles the Nunito typeface, ships a complete token system, and sets
+`uses-material-design: false`.
+
+Visual identity: flat solid surfaces with soft depth cues, cream parchment, mint-teal primary,
+warm brown ink, sunny yellow focus rings, 2px warm borders, generous rounded corners, tactile
+pixel-stacked shadows and short eased motion.
+
+Best fits: cozy games and companion apps, indie products, playful dashboards, creative tools and
+Flutter apps that want a welcoming, non-Material identity.
+
+## 2. Install and quick start
+
+```sh
+flutter pub add animal_crossing_ui
+```
+
+Or in `pubspec.yaml`:
+
+```yaml
+dependencies:
+  animal_crossing_ui: ^0.9.0
+```
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:animal_crossing_ui/animal_crossing_ui.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ACUIApp(
+      title: 'My Island',
+      theme: ACUIThemePresets.island(),
+      darkTheme: ACUIThemePresets.island(dark: true),
+      home: ACUIScaffold(
+        type: ACUIScaffoldType.simple,
+        title: 'Welcome',
+        child: Center(
+          child: ACUIButton(
+            onPressed: () {},
+            child: const Text('Get started'),
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+`ACUIApp` follows the system brightness and picks `theme` or `darkTheme` automatically.
+
+### Cozy sound feedback (opt-in)
+
+Components emit semantic `ACUISound` events (`hover`, `tap`, `select`, `toggle`, `open`, `close`,
+`success`, `warning`, `error`, `reward`, `bell`) without adding audio dependencies to
+`animal_crossing_ui`. Configure a player via `ACUIApp(sounds: ACUISoundConfig(player: ...))` or
+`ACUISoundScope`; without a scope everything is silent. The optional companion package
+`animal_crossing_ui_sounds` ships `ACUIAudioPlayersSoundPlayer` (`audioplayers`, 3-voice pool) and
+`ACUISoundPack.island()` with 11 original synthesized WAV sounds. Full guide:
+https://github.com/sazardev/animal_crossing_ui/blob/master/doc/sound.md
+
+## 3. Core rules for developers and agents
+
+1. Import ACUI once: `import 'package:animal_crossing_ui/animal_crossing_ui.dart';`
+2. Do not import Material or Cupertino into ACUI UI code. Use `flutter/widgets.dart`,
+   `flutter/services.dart` and ACUI widgets. There is no Material `Icon`/`Icons`; use `ACUIIcon`
+   with an available icon font, painted ACUI widgets or plain text glyphs.
+3. Wrap the app in `ACUIApp` or an `ACUITheme` ancestor. Read tokens with
+   `ACUITheme.of(context)`.
+4. Do not hardcode colors, spacing, radii, shadows or durations; use `ACUIThemeData`,
+   `ACUIColors`, `ACUIReferenceColors`, `ACUIIslandColor`, `ACUISpacing`, `ACUIBorderRadius`,
+   `ACUITextStyles`, `ACUIAnimations` and `ACUIShadows`. Per-widget color overrides are supported.
+5. Cover states: default, hover, pressed, focus, disabled, loading, error and empty. Controls
+   activate with Enter/Space, show visible focus rings and expose semantics.
+6. Keep touch targets at least 44 px. Verify layouts at 390×844 and 1440×900; use `Wrap`,
+   `Flexible`, `Expanded`, `LayoutBuilder` and `ACUIResponsive`.
+7. Respect `MediaQuery.of(context).disableAnimations` in new moving widgets.
+8. Do not edit lockfiles or generated files manually. Run format, analyzer and tests.
+
+## 4. Design tokens and theming
+
+`ACUITheme.of(context)` returns an `ACUIThemeData` with semantic tokens such as `primaryColor`,
+`secondaryColor`, `backgroundColor`, `surfaceColor`, `contentColor`, `textColor`,
+`bodyTextColor`, `textMutedColor`, `borderColor`, `borderLightColor`, `focusColor`,
+`secondaryBackgroundColor`, `errorColor`, `successColor`, `warningColor`, `infoColor` and more.
+
+Shared token helpers:
+
+- `ACUIColors` — base palette constants (legacy + reference aliases).
+- `ACUIReferenceColors` — semantic reference tokens used by components (borders, shadows, notice
+  tones, button surfaces, etc.).
+- `ACUIIslandColor` — shared 12-color island palette used by `ACUICard`, `ACUITag`, `ACUIBadge`,
+  `ACUIChip` and more (`appTeal`, `appGreen`, `appPink`, `appBlue`, `appRed`, `brown`, etc.).
+- `ACUISpacing` — `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, etc.
+- `ACUIBorderRadius` — `card`, `modal`, `table`, `drawer`, `lg`, `notification`, `referenceSm`, etc.
+- `ACUITextStyles` — `bodySmall`, `bodyMedium`, `bodyLarge`, `labelSmall`, `labelLarge`,
+  `titleMedium`, `titleLarge`, `headlineSmall`, `headlineMedium`, `headlineLarge`, etc.
+- `ACUIAnimations` — centralized durations and curves.
+- `ACUIShadows` — soft elevation and stacked shadow helpers.
+
+### Presets
+
+Every preset omits or accepts `dark: true`:
+
+- Character: `ACUIThemePresets.island()`, `isabelle()`, `tomNook()`, `kkSlider()`, `celeste()`,
+  `blathers()`, `timmyTommy()`
+- Seasonal: `spring()`, `summer()`, `autumn()`, `winter()`
+- Utility: `pastel()`, `vibrant()`, `highContrast()`
+
+Dynamic and custom construction:
+
+```dart
+final autumn = ACUIThemePresets.getTheme('autumn', dark: true);
+
+final brand = ACUIThemePresets.custom(
+  primaryColor: const Color(0xFF19C8B9),
+  backgroundColor: const Color(0xFFF8F8F0),
+  textColor: const Color(0xFF794F27),
+);
+
+final mono = ACUIThemePresets.monochromatic(
+  baseColor: const Color(0xFF4A90E2),
+);
+```
+
+The reference palette `island()` uses cream parchment, mint-teal primary, warm brown text and
+sunny yellow focus rings. Components expose color overrides when a one-off variation is needed.
+
+## 5. Component catalog
+
+The repository documents every public component in
+https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components with props, examples
+and accessibility notes. The Widgetbook catalog groups 72 documented components plus ACUIApp/ACUIThemePresets foundations and 146 use cases across six categories.
+
+### Actions & Inputs (10)
+
+- `ACUIButton` — variants `primary` (cream game surface, stacked 3D shadow), `secondary`
+  (outlined + soft elevation), `dashed`, `text`, `link`; sizes `small` (32px), `medium` (45px),
+  `large` (48px); props `onPressed`, `child`, `color`, `textColor`, `borderColor`, `fullWidth`,
+  `disabled`, `danger`, `ghost`, `loading`, `icon`. Keyboard activation (Enter/Space), focus ring,
+  button semantics.
+- `ACUITextField` — cream pill input; sizes `small`/`middle`/`large`; `placeholder`, `controller`,
+  `focusNode`, `onChanged`, `onSubmitted`, `enabled`, `obscureText`, `maxLines`, `autofocus`,
+  `keyboardType`, `textInputAction`, `textAlign`, `textStyle`, `placeholderStyle`, `padding`,
+  color overrides, `status` (`none`/`error`/`warning`), `shadow`, `prefix`, `suffix`, `allowClear`,
+  `onClear`.
+- `ACUISearchBar` — pill search input with painted magnifier, clear button, yellow focus ring;
+  `controller`, `onChanged`, `onSubmitted`, `placeholder`, colors, `showClearButton`, `padding`,
+  `autofocus`.
+- `ACUIDropdown<T>` — select trigger with rotating caret and butter-yellow overlay menu; keyboard
+  navigation, Enter, Escape, outside tap dismissal; `value`, `items` (`ACUIDropdownItem<T>`),
+  `onChanged`, `hint`, colors, `padding`.
+- `ACUISwitch` — pill toggle with inset track shadow, animated handle, optional inner labels,
+  `loading`, yellow focus ring, Enter/Space; `value`, `onChanged`, colors, `width`, `height`,
+  `activeText`, `inactiveText`, `semanticLabel`.
+- `ACUICheckbox` — circular cream box, mint fill, self-drawing white checkmark, splash burst;
+  `value`, `onChanged` (`null` disables), colors, `size`, `label`, `labelStyle`, `showSplash`,
+  `semanticLabel`.
+- `ACUIRadio<T>` / `ACUIRadioListTile<T>` — generic single choice with splash circle and checkmark;
+  `value`, `groupValue`, `onChanged`, colors, `size`, `label`, `labelStyle`, `showSplash`,
+  `semanticLabel`; list tile adds `title`, `subtitle`, `radioSize`, `padding`.
+- `ACUISlider` — outlined cream pill track, mint fill, flat cream thumb, drag/tap/keyboard and
+  screen-reader increase/decrease actions; `value`, `onChanged`, `min`, `max`, colors,
+  `thumbSize`, `trackHeight`, `semanticLabel`.
+- `ACUIStarRating` — golden stars with tiny faces, optional half-star support and spring pop;
+  `rating`, `maxStars`, `starSize`, `allowHalfStars`, `onRatingChanged`, colors, `showFace`.
+
+### Display (21)
+
+- `ACUICard` — cream parchment card, 20px radius; variants `standard`, `dashed`, `pattern`;
+  `child`, `padding`, `color`, `borderColor`, `borderRadius`, `width`, `height`, `islandColor`,
+  `hoverable`, `onTap`.
+- `ACUITitle` — 900-weight display title; sizes `small`/`middle`/`large`; variants `ribbon`,
+  `layer`, `tab`; `islandColor`, `frontColor`, `backColor`, `foldColor`, `textColor`.
+- `ACUITag` — pill tag; variants `solid`/`outlined`/`dashed`/`soft`; sizes `small`/`medium`/`large`;
+  `label`, `islandColor`, `closable`, `onClose`, `onTap`, `disabled`, colors, `leading`.
+- `ACUIChip` — legacy chip backed by `ACUITag`; parameters `label`, `onDeleted`, colors, `padding`,
+  `variant`, `size`, `islandColor`, `onTap`.
+- `ACUIBadge` — count/pill/dot badge anchored top-right or `standalone`; `child`, `label`, colors,
+  `offset`, `showBadge`, `islandColor`, `size` (`small`/`medium`), `isDot`, `standalone`,
+  `semanticLabel`.
+- `ACUIAvatar` — circle/square avatar with image, child or placeholder; `child`, colors,
+  `radius = 20`, `image`, `shape` (`circle`/`square`), `semanticLabel`.
+- `ACUIDivider` / `ACUIVerticalDivider` — decorative dividers; styles `dashedBrown`, `thin`,
+  `hairline`, `waveYellow`, `squiggle`; color/thickness/indent/height overrides.
+- `ACUIContainer` — lightweight styled box with ACUI defaults; `child`, `width`, `height`,
+  `padding`, `margin`, `color`, `borderRadius`, `alignment`.
+- `ACUISection` — labeled section with bold title, description, trailing action and content;
+  `title`, `content`, `description`, `action`, `padding`.
+- `ACUIListView` / `ACUIListViewBuilder` — vertical/horizontal spaced lists;
+  `children` or `itemCount`+`itemBuilder`, `spacing`, `padding`, `scrollDirection`.
+- `ACUIGridView` / `ACUIGridViewBuilder` — scrollable grid; `children` or `itemCount`+`itemBuilder`,
+  `crossAxisCount`, `mainAxisSpacing`, `crossAxisSpacing`, `padding`, `childAspectRatio`.
+- `ACUIListTile` — tappable row with hover, soft-blue selection, keyboard activation and semantics;
+  `leading`, `title`, `subtitle`, `trailing`, `onTap`, `padding`, colors, `selected`,
+  `selectedColor`, `enabled`.
+- `ACUIExpansionPanel` — accordion panel with rotating teal caret and 300ms reveal; `title`,
+  `subtitle`, `content`, `initiallyExpanded`, `onExpansionChanged`, `margin`, `enabled`.
+- `ACUITable<T>` — ledger table with headers, sortable columns, custom cells and row taps;
+  `columns` (`ACUITableColumn<T>` with `key`, `label`, `width`, `flex`, `alignment`, `sortable`,
+  `cellBuilder`, `headerBuilder`, `comparator`), `rows`, `rowBuilder`, `onRowTap`, `onSort`,
+  `sortColumnKey`, `sortDirection`, `striped`, `showHeader`, colors, `padding`, `headerPadding`,
+  `rowHeight`, `headerHeight`, `emptyWidget`, `borderRadius`, `showBorder`.
+- `ACUIDataTable<T>` — enhanced table with pagination, search, selection, bulk actions and
+  sorting; same core table props plus `paginated`, `pageSize`, `pageSizeOptions`, `onPageChanged`,
+  `searchable`, `searchHint`, `searchFilter`, `onSearch`, `selectable`, `multiSelect`,
+  `selectedRows`, `onSelectionChanged`, `bulkActions`, `toolbarPadding`, `showRowCount`.
+- `ACUISkeleton` / `ACUISkeletonText` — shimmer placeholders; `width`, `height`, `borderRadius`,
+  `circle`, colors; text takes `lines`, `lineHeight`, `spacing`, `lastLineWidthFactor`.
+- `ACUIEmptyState` — friendly empty placeholder; `message`, `title`, `icon`, `action`,
+  `actionLabel`, `bordered`, `size` (`small`/`medium`/`large`).
+
+Table helpers: `ACUITableUtils` provides `sort`, `sortBy`, `filter`, `search`, `paginate`,
+`pageCount`, `groupBy`, `count`, `distinct` and `process` (returns `ACUITableProcessResult<T>`).
+`ACUITableColumnBuilder<T>` provides fluent `add`, `addCustom`, `addActions` and `build`.
+
+### Feedback & Overlays (10)
+
+- `ACUIBanner` — inline banner; `message`, `type` (`info`/`warning`/`success`/`error`), `title`,
+  `leading`, `trailing`, `onDismiss`.
+- `ACUIAlert` + `showACUIAlert` — compact confirm alert in blob modal style. Helper params: `context`,
+  `title`, `message`, `confirmText = 'OK'`, `cancelText`, `confirmColor`, `cancelColor`; returns
+  `Future<bool?>` (confirm `true`, cancel `false`, dismissed `null`).
+- `ACUIDialog` + `showACUIDialog<T>` — modal dialog; variants `game` (blob) and `rounded`;
+  `title`, `content`, `actions`, `padding`, `backgroundColor`, `width`, `variant`, `onClose`,
+  `showCloseButton`; helper accepts `context`, `builder`, `barrierDismissible`, `barrierColor`.
+- `ACUIDialogBox` — classic speech box with typewriter text, name ribbon and bouncing cursor;
+  `message`, `character`, `characterColor`, `textSpeed` (`slow`/`normal`/`fast`), `onComplete`, colors,
+  `showCursor`, `onTap`.
+- `ACUISnackbar` + `showACUISnackbar` — notification-card snackbar; helper `context`, `message`,
+  `duration`, `backgroundColor`, `textColor`, `action`; live-region semantics.
+- `ACUIToast` + `ACUIToastController` — floating toast with auto-dismiss and position; `message`,
+  `type` (`success`/`error`/`warning`/`info`), `title`, `icon`, `duration`, `position`
+  (`top`/`center`/`bottom`), `onDismiss`; controller singleton `ACUIToastController.instance`
+  (`init(context)`, `showSuccess`, `showError`, `showWarning`, `showInfo`, `clearAll`).
+- `ACUITooltip` — overlay tooltip with hover delay and tap/long-press toggle; `message`, `child`,
+  colors, `waitDuration`, `placement` (`top`/`bottom`/`left`/`right`), `bordered`, `island`,
+  `maxWidth`.
+- `ACUILinearProgress` — outlined pill progress; `value` (`null` = indeterminate), colors, `height`,
+  `size` (`small`/`middle`/`large`), `tone` (`teal`/`yellow`/`green`/`brown`/`pink`), `showLabel`,
+  `labelPosition` (`left`/`right`), `semanticLabel`.
+- `ACUIProgressIndicator` — circular ring; `value` (`null` = indeterminate), colors, `strokeWidth`,
+  `size`, `semanticLabel`.
+- `ACUILoadingSpinner` — six styles: `spinner`, `dots`, `typing`, `fallingLetters`, `leaf`, `bells`;
+  `style`, `size`, `color`, `text`, `strokeWidth`.
+
+### Navigation & Pickers (12)
+
+- `ACUITabBar` — pill tab bar; `tabs`, `currentIndex`, `onTabSelected`, `icons`, colors,
+  `showContainer`, `activeShadow`.
+- `ACUIAppBar` — parchment app bar; `leading`, `title`, `actions`, `backgroundColor`, `height`,
+  `padding`, `centerTitle`, `borderColor`.
+- `ACUIBottomNavigationBar` — pill selected items; `items`
+  (`ACUIBottomNavigationBarItem(icon:, label:)`), `currentIndex`, `onTap`, colors, `height`.
+- `ACUIDrawer` + `ACUIDrawerHeader` + `showACUIDrawer` — sidebar with sections; `header`,
+  `sections` (`ACUIDrawerSection(items:, title:, showDivider:)`), `footer`, `width`,
+  `backgroundColor`, `elevation`; item model `ACUIDrawerItem(title:, subtitle:, leading:,
+  trailing:, onTap:, isSelected:)`; helper `showACUIDrawer(context:, drawer:,
+  barrierDismissible:, barrierColor:)`.
+- `ACUINavigationDrawer` + `ACUINavigationDrawerItem` — arbitrary sidebar children with soft-blue
+  selection; `children`, `header`, `footer`, `backgroundColor`, `width`; item `label`, `onTap`,
+  `icon`, `selected`.
+- `ACUIMenu` + `showACUIMenu<T>` — floating context menu; helper `context`, `items`
+  (`ACUIMenuItem(label:, value:, onTap:, leading:, trailing:)`), `position`; OR
+  `showACUIMenu` → `Future<T?>`; Escape/outside dismiss.
+- `ACUIScaffold` — 10 screen architectures via `ACUIScaffoldType`: `simple`, `withDrawer`,
+  `dashboard`, `form`, `list`, `split`, `gallery`, `chat`, `feed`, `settings`. Common props:
+  `type`, `title`, `appBar`, `drawer`, `bottomNavigationBar`, `children`, `child`,
+  `floatingActionButton`, `backgroundColor`, `padding`, `showAppBar`, `centerTitle`, `leading`,
+  `actions`, `onDrawerChanged`, `drawerWidth`. Type-specific: `dashboardColumns`,
+  `dashboardSpacing`, `sidebarWidth`, `sidebarContent`, `galleryColumns`, `gallerySpacing`,
+  `galleryAspectRatio`, `formMaxWidth`, `formPadding`, `chatInputBuilder`, `chatHeaderBuilder`,
+  `feedRefreshCallback`, `feedLoadMoreCallback`.
+- `ACUIDatePicker` + `showACUIDatePicker` — calendar modal with month navigation and circular day
+  selection; widget `initialDate`, `firstDate`, `lastDate`; helper accepts `context`,
+  `initialDate`, `firstDate`, `lastDate` and returns `Future<DateTime?>`.
+- `ACUITimePicker` + `showACUITimePicker` — stepper columns with AM/PM pill or 24h format; widget
+  `initialTime`, `use24HourFormat`; helper same + returns `Future<TimeOfDay?>` where `TimeOfDay`
+  is the package's own value object (`hour`, `minute`).
+
+Companion: `ACUITabView(children:, currentIndex:)` keeps tab state with `IndexedStack` and fades/lifts
+content on changes.
+
+### Game · Island (13)
+
+- `ACUIBellCounter` — animated bell currency counter; `amount`, `animated`, `showIcon`, `duration`,
+  `color`, `backgroundColor`, `padding`.
+- `ACUIWeatherWidget` — weather card with painted glyph; `condition` (`sunny`/`cloudy`/`rainy`/
+  `snowy`/`clear`), `temperature`, `location`, `showDetails`, `backgroundColor`.
+- `ACUISeasonalBanner` — seasonal card with painted motif; `season` (`spring`/`summer`/`autumn`/
+  `winter`), `message`, `showIcon`.
+- `ACUIVillagerCard` — villager profile card; `name`, `personality` (`lazy`/`jock`/`cranky`/
+  `smug`/`normal`/`peppy`/`snooty`/`sisterly`), `species`, `photo`, `catchphrase`, `isFavorite`,
+  `onTap`.
+- `ACUIFossilDisplay` — museum fossil tile; `name`, `isDonated`, `icon`, `onTap`, `size = 100`.
+- `ACUIFruitCounter` — fruit harvest counter; `fruitType` (`apple`/`orange`/`pear`/`peach`/
+  `cherry`), `count`, `onIncrement`, `onDecrement`, `showControls`.
+- `ACUICatalogCard` — catalog item card with price in Bells; `name`, `price`, `image`, `isOwned`,
+  `category`, `onTap`, `backgroundColor`, `ownedBadgeColor`.
+- `ACUIMessageBottle` — message-in-a-bottle card; `message`, `author`, `isOpened`, `onOpen`.
+- `ACUINookPhone` — flat NookPhone shell + app grid; `apps` (`ACUINookPhoneApp(id:, name:, icon:,
+  color:, badge:)`), `onAppTap`, `columns = 4`.
+- `ACUIProgressTracker` — collection progress card; `title`, `current`, `total`, `icon`
+  (legacy glyph string), `showPercentage`, `color`.
+- `ACUIAchievementBadge` — Nook Miles-style achievement; `title`, `description`, `tier`
+  (`bronze`/`silver`/`gold`/`platinum`), `progress`, `maxProgress`, `isUnlocked`, `reward`, `onTap`.
+- `ACUIInventoryGrid` — pocket-style grid with nullable slots; `items`
+  (`List<ACUIInventoryItem?>` with `id`, `name`, `icon`, `quantity`, `color`), `columns = 10`,
+  `onItemTap`, `onItemLongPress`, colors, `selectedIndex`.
+- `ACUIReactionWheel` — circular reaction picker with painted center smiley; `reactions`
+  (`ACUIReaction(id:, emoji:, label:)` where `emoji` is a caller-supplied glyph string),
+  `onReactionSelected`, `size`, `centerSize`.
+
+### Foundations & Primitives
+
+`ACUIApp`, `ACUIThemePresets` (15 presets in light & dark, palette swatches), and shared primitives `ACUIHoverBuilder`, `ACUIIcon`, `ACUIModalSurface`, `ACUIModalButton`, `ACUIBlobClipper`, `ACUIDialogCloseButton`, `ACUIVerticalDivider`, `ACUIDrawerHeader`, `ACUINavigationDrawerItem`.
+
+## 6. Common recipes
+
+### Drawer and screen scaffold
+
+```dart
+ACUIScaffold(
+  type: ACUIScaffoldType.withDrawer,
+  title: 'Home',
+  drawer: ACUIDrawer(
+    header: const ACUIDrawerHeader(child: Text('Menu')),
+    sections: [
+      ACUIDrawerSection(
+        title: 'General',
+        items: [
+          ACUIDrawerItem(title: 'Home', isSelected: true, onTap: () {}),
+          ACUIDrawerItem(title: 'Settings', onTap: () {}),
+        ],
+      ),
+    ],
+  ),
+  child: const Center(child: Text('Welcome')),
+)
+```
+
+### Data table
+
+```dart
+ACUIDataTable<Villager>(
+  columns: [
+    const ACUITableColumn<Villager>(key: 'name', label: 'Name', sortable: true),
+    ACUITableColumn<Villager>(
+      key: 'personality',
+      label: 'Personality',
+      cellBuilder: (v) => ACUITag(label: Text(v.personality.name)),
+    ),
+  ],
+  rows: villagers,
+  rowBuilder: (row, column) => row.name,
+  searchable: true,
+  searchFilter: (row, query) =>
+      row.name.toLowerCase().contains(query.toLowerCase()),
+  selectable: true,
+  onSelectionChanged: (rows) {},
+  onSort: (key, direction) {},
+)
+```
+
+### Feedback and alerts
+
+```dart
+final confirmed = await showACUIAlert(
+  context: context,
+  title: 'Move out?',
+  message: 'This villager will leave your island.',
+  confirmText: 'Move out',
+  cancelText: 'Stay',
+);
+
+showACUISnackbar(
+  context: context,
+  message: 'Fish added to your critterpedia.',
+);
+```
+
+### Game-style dialog
+
+```dart
+ACUIDialogBox(
+  character: 'Tom Nook',
+  message: 'Welcome to your new island!',
+  textSpeed: TextSpeed.normal,
+  onComplete: () {},
+)
+```
+
+## 7. One-command AI-agent setup
+
+```sh
+flutter pub add animal_crossing_ui
+dart run animal_crossing_ui:setup_agent --target all
+```
+
+The setup CLI is pure Dart, idempotent and writes only ACUI-owned files plus a marked `AGENTS.md`
+block. Options:
+
+- `--target auto|opencode|claude|cursor|codex|all` (default `auto` detects existing agent folders,
+  otherwise installs OpenCode files and updates `AGENTS.md`)
+- `--dir <path>` target project directory
+- `--dry-run` preview planned writes
+- `--no-agents-md` skip `AGENTS.md`
+- `--help`, `--version`
+
+Generated files per target:
+
+- **OpenCode:** `.opencode/skills/animal-crossing-ui/SKILL.md`,
+  `.opencode/agents/acui-designer.md`, `.opencode/commands/acui-screen.md`
+- **Claude:** `.claude/skills/animal-crossing-ui/SKILL.md`,
+  `.claude/commands/acui-screen.md`
+- **Cursor:** `.cursor/rules/animal-crossing-ui.mdc`
+- **Codex / other AGENTS.md agents:** marked section in `AGENTS.md`
+
+Hosted resources for assistants without repo access:
+
+- https://animal-crossing-ui.sazardev.stream/llms.txt
+- https://animal-crossing-ui.sazardev.stream/llms-full.txt
+- https://animal-crossing-ui.sazardev.stream/agents.md
+- https://animal-crossing-ui.sazardev.stream/skills/animal-crossing-ui/SKILL.md
+- https://animal-crossing-ui.sazardev.stream/.well-known/agents.json
+
+## 8. FAQ
+
+**What is Animal Crossing UI?**
+A standalone, Material-free Flutter widget library and design language with 60+ handcrafted
+components, 15 light/dark palettes, 10 scaffold layouts and custom-painted island widgets.
+
+**Is it free?**
+Yes. MIT licensed and open source; the full source, docs, example app, storybook and website are
+public.
+
+**Does it require Material or Cupertino?**
+No. The package uses Flutter primitives only and sets `uses-material-design: false`. Its sole
+runtime dependency is `flutter_svg`; Nunito is bundled.
+
+**Which platforms are supported?**
+Android, iOS, web, Windows, macOS and Linux (Dart `^3.10.0`, Flutter `>=3.0.0`).
+
+**How do I add dark mode?**
+Pass `dark: true` to any preset for `darkTheme` (or call `getTheme(name, dark: true)`); `ACUIApp`
+follows the system brightness automatically.
+
+**Can AI coding agents use it?**
+Yes. Run `dart run animal_crossing_ui:setup_agent --target all` or point your assistant to
+`/llms.txt`, `/agents.md` or the hosted skill.
+
+**Where can I see it running?**
+The live example app at https://animal-crossing-ui.sazardev.stream/demo/ and the Widgetbook at
+https://animal-crossing-ui.sazardev.stream/storybook/.
+
+**Where are the full docs?**
+Component catalog: https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components ·
+API reference: https://pub.dev/documentation/animal_crossing_ui/latest/ ·
+Source: https://github.com/sazardev/animal_crossing_ui.
+
+## 9. Links
+
+- Website: https://animal-crossing-ui.sazardev.stream/
+- Live demo: https://animal-crossing-ui.sazardev.stream/demo/
+- Live storybook: https://animal-crossing-ui.sazardev.stream/storybook/
+- pub.dev: https://pub.dev/packages/animal_crossing_ui
+- API reference: https://pub.dev/documentation/animal_crossing_ui/latest/
+- GitHub: https://github.com/sazardev/animal_crossing_ui
+- Component catalog: https://github.com/sazardev/animal_crossing_ui/tree/master/doc/components
+- Sound feedback guide: https://github.com/sazardev/animal_crossing_ui/blob/master/doc/sound.md
+- Changelog: https://github.com/sazardev/animal_crossing_ui/blob/master/CHANGELOG.md
+- Contributing: https://github.com/sazardev/animal_crossing_ui/blob/master/CONTRIBUTING.md
+- Security: https://github.com/sazardev/animal_crossing_ui/blob/master/SECURITY.md
+- Design philosophy: https://github.com/sazardev/animal_crossing_ui/blob/master/PHILOSOPHY.md
+- Robots: https://animal-crossing-ui.sazardev.stream/robots.txt
+- Sitemap: https://animal-crossing-ui.sazardev.stream/sitemap.xml
+- Agent manifest: https://animal-crossing-ui.sazardev.stream/.well-known/agents.json
+
+This is an unofficial fan project inspired by Nintendo's Animal Crossing series. Not affiliated
+with or endorsed by Nintendo. Code licensed under MIT.

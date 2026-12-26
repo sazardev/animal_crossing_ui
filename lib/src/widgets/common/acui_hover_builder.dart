@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../../feedback/acui_sound_scope.dart';
+
 /// Reusable hover-state builder that centralizes [MouseRegion] boilerplate.
 ///
 /// Keeps interaction state local to the hoverable subtree instead of
@@ -28,6 +30,7 @@ class _ACUIHoverBuilderState extends State<ACUIHoverBuilder> {
   void _setHovered(bool value) {
     if (_hovered == value) return;
     setState(() => _hovered = value);
+    if (value && widget.enabled) ACUISounds.hover(context);
     widget.onHoverChanged?.call(value);
   }
 
